@@ -1,0 +1,6 @@
+{
+  "name": "AI Freelance Kit",
+  "description": "Field-tested, copy-paste AI prompts for freelance proposals, fixed-fee pricing, follow-ups, and client work — free, no signup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
