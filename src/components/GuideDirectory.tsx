@@ -55,7 +55,8 @@ export function GuideDirectory({ onSelectGuide }: GuideDirectoryProps) {
               />
               <input
                 id="guide-search"
-                type="search"
+                type="text"
+                role="searchbox"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search 19 guides (e.g., Upwork, invoices, negotiation)..."
@@ -156,10 +157,13 @@ export function GuideDirectory({ onSelectGuide }: GuideDirectoryProps) {
 
                   <div className="lg:col-span-9 divide-y divide-[#E3E0D7] border-t border-b border-[#E3E0D7]">
                     {items.map((guide) => (
-                      <button
+                      <a
                         key={guide.id}
-                        type="button"
-                        onClick={() => onSelectGuide(guide)}
+                        href={guide.slug}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onSelectGuide(guide);
+                        }}
                         className="w-full text-left py-3.5 sm:py-4 px-2.5 -mx-2.5 rounded-md hover:bg-[#EFECE5]/70 transition-colors duration-150 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-6 group cursor-pointer"
                       >
                         <div className="min-w-0">
@@ -180,7 +184,7 @@ export function GuideDirectory({ onSelectGuide }: GuideDirectoryProps) {
                             aria-hidden="true"
                           />
                         </div>
-                      </button>
+                      </a>
                     ))}
                   </div>
                 </div>

@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GUIDES } from '../data/kitContent';
+import { GUIDE_ARTICLES } from '../data/guideArticles';
+import { GLOSSARY_TERMS, filterGlossaryTerms } from '../data/pagesContent';
 import { buildPromptForStage, calculateFixedQuote, filterGuides, formatCurrency } from './kitLogic';
+import { getPageTitle, normalizePath, resolveRoute } from './router';
 
 test('buildPromptForStage interpolates job summary and extra detail across stages', () => {
   const proposal = buildPromptForStage('proposal', 'B2B fintech landing page rewrite', 'Low trial conversion');
@@ -43,7 +46,6 @@ test('calculateFixedQuote computes clean $25-rounded package, 50% deposit, and s
     bufferPercent: 25,
   });
 
-  // 20 * 4.2 = 84 billable hrs/mo -> ceil(5000/84) = $60/hr -> base = 720 -> *1.25 = 900
   assert.equal(result.effectiveHourlyRate, 60);
   assert.equal(result.baseCost, 720);
   assert.equal(result.recommendedPackage, 900);
@@ -64,3 +66,112 @@ test('calculateFixedQuote clamps invalid or extreme inputs safely', () => {
   assert.ok(result.recommendedPackage >= 100);
   assert.equal(formatCurrency(result.recommendedPackage), `$${result.recommendedPackage}`);
 });
+
+test('every one of the 19 guides has full editorial article content and resolves cleanly via router', () => {
+  assert.equal(GUIDES.length, 19);
+  for (const guide of GUIDES) {
+    assert.ok(GUIDE_ARTICLES[guide.id], `Missing full article for ${guide.id}`);
+    assert.ok(GUIDE_ARTICLES[guide.id].prompts.length >= 1, `Missing prompts for ${guide.id}`);
+
+    const withSlash = resolveRoute(guide.slug);
+    assert.equal(withSlash.type, 'guide');
+    if (withSlash.type === 'guide') {
+      assert.equal(withSlash.guide.id, guide.id);
+    }
+
+    const withoutSlash = resolveRoute(guide.slug.replace(/\/$/, ''));
+    assert.equal(withoutSlash.type, 'guide');
+  }
+});
+
+test('router resolves glossary, about, legal pages, and safe fallback', () => {
+  assert.equal(normalizePath('/AI-Glossary'), '/ai-glossary/');
+  assert.equal(resolveRoute('/ai-glossary/').type, 'glossary');
+  assert.equal(resolveRoute('/about').type, 'about');
+
+  const disclosure = resolveRoute('/disclosure/');
+  assert.equal(disclosure.type, 'legal');
+  assert.match(getPageTitle(disclosure), /Affiliate Disclosure/);
+
+  assert.equal(resolveRoute('/unknown-path-123').type, 'home');
+});
+
+test('filterGlossaryTerms searches terms and freelance examples accurately', () => {
+  assert.equal(filterGlossaryTerms(GLOSSARY_TERMS, '').length, GLOSSARY_TERMS.length);
+  const hall = filterGlossaryTerms(GLOSSARY_TERMS, 'hallucination');
+  assert.equal(hall.length, 1);
+  assert.equal(hall[0].term, 'Hallucination');
+});
+
+test('the 4 upgraded money pages meet editorial QA rules (sections, table, 3 FAQs, live links, zero banned prose)', () => {
+  const moneyPageIds = ['unpaid-invoices', 'proposal-prompts', 'pricing-quote', 'contract-scope'];
+  const bannedProsePatterns = [
+    /\bdelve\b/i,
+    /\bunlock\b/i,
+    /\bleverage\b/i,
+    /\belevate\b/i,
+    /\brobust\b/i,
+    /\blandscape\b/i,
+    /\bgame-changer\b/i,
+    /in today['’]s fast-paced/i,
+    /at the end of the day/i,
+    /\bin conclusion\b/i,
+    /\[\[EVIDENCE/i,
+    /\[\[VERIFY/i,
+  ];
+
+  for (const id of moneyPageIds) {
+    const article = GUIDE_ARTICLES[id];
+    assert.ok(article, `Money page missing: ${id}`);
+    assert.ok((article.sections?.length ?? 0) >= 2, `${id} should have >= 2 editorial H2 sections`);
+    assert.ok(
+      (article.referenceTable?.rows.length ?? 0) >= 3,
+      `${id} should include a 3+ row operational reference table`
+    );
+    assert.equal(article.faqs?.length, 3, `${id} must have exactly 3 focused FAQs`);
+    assert.ok(
+      (article.relatedGuides?.length ?? 0) >= 2 && (article.relatedGuides?.length ?? 0) <= 4,
+      `${id} must have 2–4 contextual internal links`
+    );
+
+    for (const rel of article.relatedGuides ?? []) {
+      const route = resolveRoute(rel.slug);
+      assert.equal(route.type, 'guide', `Related link ${rel.slug} on ${id} must resolve to a live guide`);
+    }
+
+    const hasStructuredPrompt = article.prompts.some(
+      (p) =>
+        p.prompt.includes('Role:') &&
+        p.prompt.includes('Input:') &&
+        p.prompt.includes('Output:') &&
+        p.prompt.includes('Constraints:')
+    );
+    assert.ok(hasStructuredPrompt, `${id} must include at least one Role/Input/Output/Constraints prompt`);
+
+    const editorialProse = [
+      article.contextHeading,
+      ...article.contextParagraphs,
+      ...(article.sections ?? []).flatMap((s) => [
+        s.heading,
+        ...s.paragraphs,
+        ...(s.bullets ?? []).map((b) => `${b.lead} ${b.text}`),
+      ]),
+      ...(article.faqs ?? []).flatMap((f) => [f.question, f.answer]),
+      ...article.fieldChecklist,
+    ].join('\n');
+
+    assert.ok(
+      !article.contextParagraphs[0].startsWith('Most freelancers'),
+      `${id} must not open with "Most freelancers"`
+    );
+
+    for (const pattern of bannedProsePatterns) {
+      assert.doesNotMatch(
+        editorialProse,
+        pattern,
+        `${id} editorial prose matched banned pattern ${pattern}`
+      );
+    }
+  }
+});
+

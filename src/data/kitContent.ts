@@ -7,10 +7,10 @@ export type GuideCategory =
 
 export interface GuideItem {
   id: string;
+  slug: string;
   title: string;
   category: GuideCategory;
   meta: string;
-  url: string;
   readTime: string;
   summary: string;
   takeaway: string;
@@ -61,10 +61,10 @@ export const GUIDE_CATEGORIES: GuideCategory[] = [
 export const GUIDES: GuideItem[] = [
   {
     id: 'complete-guide',
+    slug: '/ai-for-freelancers/',
     title: 'AI for Freelancers: The Complete Guide',
     category: 'Win the pitch',
     meta: 'Pillar guide',
-    url: 'https://aifreelancekit.com/ai-for-freelancers/',
     readTime: '14 min read',
     summary:
       'Where AI genuinely saves hours across client acquisition, scoping, and delivery—and the parts of client work you should still write by hand.',
@@ -75,10 +75,10 @@ export const GUIDES: GuideItem[] = [
   },
   {
     id: 'proposal-prompts',
+    slug: '/ai-prompts-for-freelance-proposal-writing/',
     title: '7 Proposal Prompts That Win Clients',
     category: 'Win the pitch',
     meta: '7 prompts',
-    url: 'https://aifreelancekit.com/ai-prompts-for-freelance-proposal-writing/',
     readTime: '10 min read',
     summary:
       'One real SaaS blog job post rewritten section by section—from a 40-word opening that gets read to a scope paragraph that prevents unpaid extras.',
@@ -89,10 +89,10 @@ export const GUIDES: GuideItem[] = [
   },
   {
     id: 'proposal-generators',
+    slug: '/best-ai-proposal-generators/',
     title: 'Best AI Proposal Generators Compared',
     category: 'Win the pitch',
     meta: '4 tested',
-    url: 'https://aifreelancekit.com/best-ai-proposal-generators/',
     readTime: '9 min read',
     summary:
       'Four dedicated proposal tools run on the same live client brief to see whether paid templates beat a well-constrained plain-text prompt.',
@@ -103,10 +103,10 @@ export const GUIDES: GuideItem[] = [
   },
   {
     id: 'upwork-cover-letters',
+    slug: '/ai-prompts-for-upwork-cover-letter/',
     title: 'Upwork Cover Letters for Beginners',
     category: 'Win the pitch',
     meta: 'First client',
-    url: 'https://aifreelancekit.com/ai-prompts-for-upwork-cover-letter/',
     readTime: '8 min read',
     summary:
       'How to earn replies without a 50-review history by leading with a concrete 2-minute sample insight instead of apologizing for being new.',
@@ -117,10 +117,10 @@ export const GUIDES: GuideItem[] = [
   },
   {
     id: 'designer-bio',
+    slug: '/ai-prompts-for-designer-bio/',
     title: 'Prompts for a Freelance Designer Bio',
     category: 'Win the pitch',
     meta: 'One page',
-    url: 'https://aifreelancekit.com/ai-prompts-for-designer-bio/',
     readTime: '7 min read',
     summary:
       'Replace vague "passionate creative" portfolio bios with a clear, one-page positioning statement built around the clients you actually want.',
@@ -131,10 +131,10 @@ export const GUIDES: GuideItem[] = [
   },
   {
     id: 'discovery-call',
+    slug: '/ai-prompts-for-discovery-call/',
     title: 'Discovery Call: The 18-Minute Script',
     category: 'Win the pitch',
     meta: '18 minutes',
-    url: 'https://aifreelancekit.com/ai-prompts-for-discovery-call/',
     readTime: '11 min read',
     summary:
       'A structured 18-minute call guide that uncovers budget, decision-makers, and hidden risks without feeling like a scripted sales pitch.',
@@ -145,10 +145,10 @@ export const GUIDES: GuideItem[] = [
   },
   {
     id: 'pricing-quote',
+    slug: '/ai-prompts-for-freelance-pricing/',
     title: 'Pricing: Quote Without Fear',
     category: 'Price it',
     meta: '3 quote formats',
-    url: 'https://aifreelancekit.com/ai-prompts-for-freelance-pricing/',
     readTime: '12 min read',
     summary:
       'How to move off hourly estimates that invite micromanagement and present a clean fixed-fee package clients approve without haggling.',
@@ -159,10 +159,10 @@ export const GUIDES: GuideItem[] = [
   },
   {
     id: 'raising-rates',
+    slug: '/ai-prompts-for-raising-rates/',
     title: 'Raising Rates with Existing Clients',
     category: 'Price it',
     meta: 'Word for word',
-    url: 'https://aifreelancekit.com/ai-prompts-for-raising-rates/',
     readTime: '8 min read',
     summary:
       'Calm, zero-apology email templates for increasing retainer or project rates with 30 days notice while giving loyal clients clear options.',
@@ -173,10 +173,10 @@ export const GUIDES: GuideItem[] = [
   },
   {
     id: 'negotiation-scripts',
+    slug: '/ai-prompts-for-freelance-negotiation/',
     title: 'Negotiation Scripts: 5 Attacks, 5 Counters',
     category: 'Price it',
     meta: '5 + 5',
-    url: 'https://aifreelancekit.com/ai-prompts-for-freelance-negotiation/',
     readTime: '10 min read',
     summary:
       'Exact responses when a client says "your quote is too high", asks for free test work, or promises future exposure in exchange for a discount.',
@@ -187,10 +187,10 @@ export const GUIDES: GuideItem[] = [
   },
   {
     id: 'client-follow-up',
+    slug: '/ai-prompts-for-client-follow-up/',
     title: 'Client Follow-Up That Gets Replies',
     category: 'Get paid',
     meta: '5 templates',
-    url: 'https://aifreelancekit.com/ai-prompts-for-client-follow-up/',
     readTime: '7 min read',
     summary:
       'Five short follow-up emails for silent leads that never say "just checking in" and make replying effortless—even if the answer is no.',
@@ -201,10 +201,10 @@ export const GUIDES: GuideItem[] = [
   },
   {
     id: 'unpaid-invoices',
+    slug: '/ai-prompts-for-unpaid-invoices/',
     title: 'Unpaid Invoices: The 4-Email Ladder',
     category: 'Get paid',
     meta: '21 days',
-    url: 'https://aifreelancekit.com/ai-prompts-for-unpaid-invoices/',
     readTime: '9 min read',
     summary:
       'A calm, firm escalation sequence for Day 1, Day 7, Day 14, and Day 21 overdue invoices that gets bills paid without burning good relationships.',
@@ -215,10 +215,10 @@ export const GUIDES: GuideItem[] = [
   },
   {
     id: 'contract-scope',
+    slug: '/ai-prompts-for-contract-scope/',
     title: 'Contract Scope: 12 Clauses',
     category: 'Get paid',
     meta: '12 clauses',
-    url: 'https://aifreelancekit.com/ai-prompts-for-contract-scope/',
     readTime: '11 min read',
     summary:
       'Plain-English scope, revision cap, kill-fee, and pause clauses that protect both sides without reading like intimidating legalese.',
@@ -229,10 +229,10 @@ export const GUIDES: GuideItem[] = [
   },
   {
     id: 'onboarding-sequence',
+    slug: '/first-30-days-client-onboarding/',
     title: 'The First 30 Days: Onboarding Sequence',
     category: 'Run the work',
     meta: '30 days',
-    url: 'https://aifreelancekit.com/first-30-days-client-onboarding/',
     readTime: '10 min read',
     summary:
       'The kickoff email, asset checklist, and weekly Friday status update format that turn nervous first-time clients into repeat retainers.',
@@ -243,10 +243,10 @@ export const GUIDES: GuideItem[] = [
   },
   {
     id: 'three-emails-decoded',
+    slug: '/three-client-emails-decoded/',
     title: 'Three Client Emails, Decoded',
     category: 'Run the work',
     meta: 'Case notes',
-    url: 'https://aifreelancekit.com/three-client-emails-decoded/',
     readTime: '6 min read',
     summary:
       'Real subtext behind common client emails ("Can we hop on a quick call?", "Love it, just one small tweak") and how to answer calmly.',
@@ -257,10 +257,10 @@ export const GUIDES: GuideItem[] = [
   },
   {
     id: 'prompt-graveyard',
+    slug: '/prompt-graveyard/',
     title: 'The Prompt Graveyard: Five I Deleted',
     category: 'Run the work',
     meta: 'Field log',
-    url: 'https://aifreelancekit.com/prompt-graveyard/',
     readTime: '7 min read',
     summary:
       'Five popular freelance prompts that looked impressive on paper, failed on live client work, and were cut from the kit completely.',
@@ -271,10 +271,10 @@ export const GUIDES: GuideItem[] = [
   },
   {
     id: 'best-ai-tools-2026',
+    slug: '/best-ai-tools-for-freelancers/',
     title: 'Best AI Tools for Freelancers in 2026',
     category: 'Tools',
     meta: 'Full toolkit',
-    url: 'https://aifreelancekit.com/best-ai-tools-for-freelancers/',
     readTime: '13 min read',
     summary:
       'An honest, subscription-minimal stack tested on actual paid deliverables—covering writing, research, transcription, and invoicing.',
@@ -285,10 +285,10 @@ export const GUIDES: GuideItem[] = [
   },
   {
     id: 'jasper-copyai-chatgpt',
+    slug: '/jasper-vs-copy-ai-vs-chatgpt-for-freelancers/',
     title: 'Jasper vs Copy.ai vs ChatGPT',
     category: 'Tools',
     meta: '1 brief, 3 drafts',
-    url: 'https://aifreelancekit.com/jasper-vs-copy-ai-vs-chatgpt-for-freelancers/',
     readTime: '9 min read',
     summary:
       'The exact same B2B SaaS brief fed into three tools side by side, scored on editing time required before a client would actually approve it.',
@@ -299,10 +299,10 @@ export const GUIDES: GuideItem[] = [
   },
   {
     id: 'design-tools-test',
+    slug: '/best-ai-tools-for-freelance-designers/',
     title: 'Design Tools: A 7-Day Brand Test',
     category: 'Tools',
     meta: '7 days',
-    url: 'https://aifreelancekit.com/best-ai-tools-for-freelance-designers/',
     readTime: '10 min read',
     summary:
       'A real week-long brand identity sprint testing where AI accelerates moodboards and copy layout—and where manual typography still wins.',
@@ -313,10 +313,10 @@ export const GUIDES: GuideItem[] = [
   },
   {
     id: 'ai-agents-test',
+    slug: '/ai-agents-for-freelancers/',
     title: 'AI Agents: 3 Tested on One Real Job',
     category: 'Tools',
     meta: '3 agents',
-    url: 'https://aifreelancekit.com/ai-agents-for-freelancers/',
     readTime: '11 min read',
     summary:
       'Three autonomous workflow agents given the same research and outreach task—with timestamps, failure points, and actual time saved.',
