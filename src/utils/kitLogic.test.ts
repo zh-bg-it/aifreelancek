@@ -5,6 +5,13 @@ import { GUIDE_ARTICLES } from '../data/guideArticles';
 import { GLOSSARY_TERMS, filterGlossaryTerms } from '../data/pagesContent';
 import { buildPromptForStage, calculateFixedQuote, filterGuides, formatCurrency } from './kitLogic';
 import { getPageTitle, normalizePath, resolveRoute } from './router';
+import {
+  ALL_STATIC_ROUTES,
+  buildRobotsTxt,
+  buildSitemapXml,
+  getRouteSeo,
+  injectRouteHead,
+} from './seo';
 
 test('buildPromptForStage interpolates job summary and extra detail across stages', () => {
   const proposal = buildPromptForStage('proposal', 'B2B fintech landing page rewrite', 'Low trial conversion');
@@ -174,4 +181,45 @@ test('the 4 upgraded money pages meet editorial QA rules (sections, table, 3 FAQ
     }
   }
 });
+
+test('SEO metadata, JSON-LD, sitemap.xml, robots.txt, and HTML injection work across all 25 routes', () => {
+  assert.equal(ALL_STATIC_ROUTES.length, 25);
+  assert.equal(new Set(ALL_STATIC_ROUTES).size, 25);
+
+  const seenTitles = new Set<string>();
+  for (const path of ALL_STATIC_ROUTES) {
+    const seo = getRouteSeo(resolveRoute(path));
+    assert.ok(seo.title.length >= 20, `Title too short for ${path}`);
+    assert.ok(
+      seo.description.length >= 60 && seo.description.length <= 165,
+      `Description length out of bounds (${seo.description.length}) for ${path}`
+    );
+    assert.equal(seo.canonicalUrl, `https://aifreelancekit.com${path}`);
+    assert.ok(!seenTitles.has(seo.title), `Duplicate title "${seo.title}" on ${path}`);
+    seenTitles.add(seo.title);
+  }
+
+  const unpaidSeo = getRouteSeo(resolveRoute('/ai-prompts-for-unpaid-invoices/'));
+  assert.equal(unpaidSeo.ogType, 'article');
+  const graph = unpaidSeo.jsonLd['@graph'] as Array<Record<string, unknown>>;
+  assert.ok(graph.some((node) => node['@type'] === 'Article'));
+  assert.ok(graph.some((node) => node['@type'] === 'BreadcrumbList'));
+  assert.ok(graph.some((node) => node['@type'] === 'FAQPage'));
+
+  const template =
+    '<!doctype html><html><head><!--SEO_HEAD_START--><title>Old</title><!--SEO_HEAD_END--></head><body><div id="root"></div></body></html>';
+  const rendered = injectRouteHead(template, unpaidSeo, '<main><h1>Unpaid Invoices</h1></main>');
+  assert.match(rendered, /<link rel="canonical" href="https:\/\/aifreelancekit\.com\/ai-prompts-for-unpaid-invoices\/" \/>/);
+  assert.match(rendered, /<script id="route-jsonld" type="application\/ld\+json">/);
+  assert.match(rendered, /<div id="root"><main><h1>Unpaid Invoices<\/h1><\/main><\/div>/);
+
+  const sitemap = buildSitemapXml();
+  assert.match(sitemap, /<loc>https:\/\/aifreelancekit\.com\/<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/aifreelancekit\.com\/ai-prompts-for-unpaid-invoices\/<\/loc>/);
+  assert.equal((sitemap.match(/<url>/g) ?? []).length, 25);
+
+  const robots = buildRobotsTxt();
+  assert.match(robots, /Sitemap: https:\/\/aifreelancekit\.com\/sitemap\.xml/);
+});
+
 

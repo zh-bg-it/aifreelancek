@@ -1,0 +1,401 @@
+import { FAQ_ITEMS, GUIDES } from '../data/kitContent';
+import { GUIDE_ARTICLES } from '../data/guideArticles';
+import { GLOSSARY_TERMS } from '../data/pagesContent';
+import { getPageTitle, normalizePath, type AppRoute } from './router';
+
+export const SITE_ORIGIN = 'https://aifreelancekit.com';
+export const SITE_NAME = 'AI Freelance Kit';
+export const AUTHOR_NAME = 'Zhiwar Darogar';
+export const DEFAULT_OG_IMAGE_PATH = '/src/assets/images/hero_editorial_desk_1795166902687.jpg';
+export const ABOUT_OG_IMAGE_PATH = '/src/assets/images/editorial_notebook_detail_1795166902511.jpg';
+export const LAST_MOD_DATE = '2026-11-23';
+
+export interface RouteSeoMeta {
+  path: string;
+  title: string;
+  description: string;
+  canonicalUrl: string;
+  ogType: 'website' | 'article';
+  ogImage: string;
+  jsonLd: Record<string, unknown>;
+}
+
+const MONEY_PAGE_SLUGS = new Set([
+  '/ai-prompts-for-unpaid-invoices/',
+  '/ai-prompts-for-freelance-proposal-writing/',
+  '/ai-prompts-for-freelance-pricing/',
+  '/ai-prompts-for-contract-scope/',
+]);
+
+export const ALL_STATIC_ROUTES: string[] = [
+  '/',
+  ...GUIDES.map((g) => normalizePath(g.slug)),
+  '/ai-glossary/',
+  '/about/',
+  '/privacy-policy/',
+  '/terms/',
+  '/disclosure/',
+];
+
+function trimDescription(text: string, maxLen = 158): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  return `${(lastSpace > 90 ? sliced.slice(0, lastSpace) : sliced).replace(/[.,;:\-—]+$/, '')}.`;
+}
+
+export function getCanonicalPathForRoute(route: AppRoute): string {
+  switch (route.type) {
+    case 'home':
+      return '/';
+    case 'guide':
+      return normalizePath(route.guide.slug);
+    case 'glossary':
+      return '/ai-glossary/';
+    case 'about':
+      return '/about/';
+    case 'legal': {
+      const map = {
+        privacy: '/privacy-policy/',
+        terms: '/terms/',
+        disclosure: '/disclosure/',
+      };
+      return map[route.page];
+    }
+  }
+}
+
+export function getRouteSeo(route: AppRoute, origin = SITE_ORIGIN): RouteSeoMeta {
+  const cleanOrigin = origin.replace(/\/$/, '');
+  const path = getCanonicalPathForRoute(route);
+  const canonicalUrl = `${cleanOrigin}${path}`;
+  const title = getPageTitle(route);
+  const defaultImage = `${cleanOrigin}${DEFAULT_OG_IMAGE_PATH}`;
+
+  if (route.type === 'home') {
+    const description =
+      'Copy-paste AI prompts for freelance proposals, fixed-fee pricing, follow-ups, and unpaid invoices. Tested on real client jobs. Free, no signup.';
+
+    return {
+      path,
+      title,
+      description,
+      canonicalUrl,
+      ogType: 'website',
+      ogImage: defaultImage,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebSite',
+            '@id': `${cleanOrigin}/#website`,
+            url: `${cleanOrigin}/`,
+            name: SITE_NAME,
+            description,
+            inLanguage: 'en-US',
+          },
+          {
+            '@type': 'Organization',
+            '@id': `${cleanOrigin}/#organization`,
+            name: SITE_NAME,
+            url: `${cleanOrigin}/`,
+            founder: {
+              '@type': 'Person',
+              name: AUTHOR_NAME,
+            },
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: FAQ_ITEMS.map((item) => ({
+              '@type': 'Question',
+              name: item.question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: item.answer,
+              },
+            })),
+          },
+        ],
+      },
+    };
+  }
+
+  if (route.type === 'guide') {
+    const { guide } = route;
+    const detail = GUIDE_ARTICLES[guide.id];
+    const description = trimDescription(guide.summary);
+
+    const graph: Array<Record<string, unknown>> = [
+      {
+        '@type': 'Article',
+        headline: guide.title,
+        description,
+        image: defaultImage,
+        author: {
+          '@type': 'Person',
+          name: AUTHOR_NAME,
+          url: `${cleanOrigin}/about/`,
+        },
+        publisher: {
+          '@type': 'Organization',
+          name: SITE_NAME,
+          url: `${cleanOrigin}/`,
+        },
+        dateModified: LAST_MOD_DATE,
+        mainEntityOfPage: {
+          '@type': 'WebPage',
+          '@id': canonicalUrl,
+        },
+        articleSection: guide.category,
+        inLanguage: 'en-US',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: `${cleanOrigin}/`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: guide.category,
+            item: `${cleanOrigin}/#guides`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: guide.title,
+            item: canonicalUrl,
+          },
+        ],
+      },
+    ];
+
+    if (detail?.faqs && detail.faqs.length > 0) {
+      graph.push({
+        '@type': 'FAQPage',
+        mainEntity: detail.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      });
+    }
+
+    return {
+      path,
+      title,
+      description,
+      canonicalUrl,
+      ogType: 'article',
+      ogImage: defaultImage,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': graph,
+      },
+    };
+  }
+
+  if (route.type === 'glossary') {
+    const description =
+      'Plain-English AI glossary for solo freelancers: twelve practical terms like negative constraint, hallucination, and scope creep with client-work examples.';
+    return {
+      path,
+      title,
+      description,
+      canonicalUrl,
+      ogType: 'website',
+      ogImage: defaultImage,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'DefinedTermSet',
+            name: 'AI Glossary for Freelancers',
+            description,
+            url: canonicalUrl,
+            hasDefinedTerm: GLOSSARY_TERMS.map((item) => ({
+              '@type': 'DefinedTerm',
+              name: item.term,
+              description: item.plainDefinition,
+            })),
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${cleanOrigin}/` },
+              { '@type': 'ListItem', position: 2, name: 'AI Glossary', item: canonicalUrl },
+            ],
+          },
+        ],
+      },
+    };
+  }
+
+  if (route.type === 'about') {
+    const description =
+      'How Zhiwar Darogar tests every prompt, script, and AI tool on AI Freelance Kit using real freelance client jobs—with zero sponsored placements.';
+    return {
+      path,
+      title,
+      description,
+      canonicalUrl,
+      ogType: 'website',
+      ogImage: `${cleanOrigin}${ABOUT_OG_IMAGE_PATH}`,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'AboutPage',
+            name: 'About AI Freelance Kit',
+            description,
+            url: canonicalUrl,
+          },
+          {
+            '@type': 'Person',
+            name: AUTHOR_NAME,
+            url: canonicalUrl,
+            jobTitle: 'Independent Freelance Writer & Editorial Tester',
+            worksFor: {
+              '@type': 'Organization',
+              name: SITE_NAME,
+            },
+          },
+        ],
+      },
+    };
+  }
+
+  const legalDescriptions = {
+    privacy:
+      'Privacy policy for AI Freelance Kit: zero accounts, zero tracking cookies, and client-side calculators that keep your numbers in your browser.',
+    terms:
+      'Terms of use for AI Freelance Kit: free copy-paste use of every prompt, script, and calculator on client projects.',
+    disclosure:
+      'Affiliate disclosure for AI Freelance Kit: how independent tool reviews stay free of sponsored rankings or pay-to-play placements.',
+  };
+
+  const description = legalDescriptions[route.page];
+  return {
+    path,
+    title,
+    description,
+    canonicalUrl,
+    ogType: 'website',
+    ogImage: defaultImage,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      name: title,
+      description,
+      url: canonicalUrl,
+      inLanguage: 'en-US',
+    },
+  };
+}
+
+export function escapeHtmlAttr(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+export function escapeJsonLd(data: Record<string, unknown>): string {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
+export function buildHeadTags(seo: RouteSeoMeta): string {
+  const safeTitle = escapeHtmlAttr(seo.title);
+  const safeDesc = escapeHtmlAttr(seo.description);
+  const safeCanonical = escapeHtmlAttr(seo.canonicalUrl);
+  const safeImage = escapeHtmlAttr(seo.ogImage);
+  const safeSiteName = escapeHtmlAttr(SITE_NAME);
+  const safeJsonLd = escapeJsonLd(seo.jsonLd);
+
+  return [
+    `<title>${safeTitle}</title>`,
+    `<meta name="description" content="${safeDesc}" />`,
+    `<link rel="canonical" href="${safeCanonical}" />`,
+    `<meta property="og:type" content="${seo.ogType}" />`,
+    `<meta property="og:site_name" content="${safeSiteName}" />`,
+    `<meta property="og:title" content="${safeTitle}" />`,
+    `<meta property="og:description" content="${safeDesc}" />`,
+    `<meta property="og:url" content="${safeCanonical}" />`,
+    `<meta property="og:image" content="${safeImage}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${safeTitle}" />`,
+    `<meta name="twitter:description" content="${safeDesc}" />`,
+    `<meta name="twitter:image" content="${safeImage}" />`,
+    `<script id="route-jsonld" type="application/ld+json">${safeJsonLd}</script>`,
+  ].join('\n    ');
+}
+
+export function injectRouteHead(templateHtml: string, seo: RouteSeoMeta, appHtml: string): string {
+  const headBlock = buildHeadTags(seo);
+  const withHead = templateHtml.replace(
+    /<!--SEO_HEAD_START-->[\s\S]*?<!--SEO_HEAD_END-->/,
+    `<!--SEO_HEAD_START-->\n    ${headBlock}\n    <!--SEO_HEAD_END-->`
+  );
+
+  return withHead.replace(
+    /<div id="root">[\s\S]*?<\/div>/,
+    `<div id="root">${appHtml}</div>`
+  );
+}
+
+export function buildSitemapXml(origin = SITE_ORIGIN): string {
+  const cleanOrigin = origin.replace(/\/$/, '');
+  const urls = ALL_STATIC_ROUTES.map((routePath) => {
+    const loc = `${cleanOrigin}${routePath}`;
+    let priority = '0.8';
+    let changefreq = 'monthly';
+
+    if (routePath === '/') {
+      priority = '1.0';
+      changefreq = 'weekly';
+    } else if (MONEY_PAGE_SLUGS.has(routePath)) {
+      priority = '0.9';
+      changefreq = 'weekly';
+    } else if (routePath === '/about/') {
+      priority = '0.5';
+    } else if (
+      routePath === '/privacy-policy/' ||
+      routePath === '/terms/' ||
+      routePath === '/disclosure/'
+    ) {
+      priority = '0.3';
+      changefreq = 'yearly';
+    }
+
+    return [
+      '  <url>',
+      `    <loc>${escapeHtmlAttr(loc)}</loc>`,
+      `    <lastmod>${LAST_MOD_DATE}</lastmod>`,
+      `    <changefreq>${changefreq}</changefreq>`,
+      `    <priority>${priority}</priority>`,
+      '  </url>',
+    ].join('\n');
+  });
+
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...urls,
+    '</urlset>',
+    '',
+  ].join('\n');
+}
+
+export function buildRobotsTxt(origin = SITE_ORIGIN): string {
+  const cleanOrigin = origin.replace(/\/$/, '');
+  return ['User-agent: *', 'Allow: /', '', `Sitemap: ${cleanOrigin}/sitemap.xml`, ''].join('\n');
+}

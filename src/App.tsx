@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { GuideItem } from './data/kitContent';
-import { getPageTitle, normalizePath, resolveRoute } from './utils/router';
+import { normalizePath, resolveRoute } from './utils/router';
+import { getRouteSeo, SITE_ORIGIN } from './utils/seo';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { PromptWorkbench } from './components/PromptWorkbench';
@@ -13,12 +14,61 @@ import { GlossaryPage } from './components/GlossaryPage';
 import { AboutPage } from './components/AboutPage';
 import { LegalPage } from './components/LegalPage';
 
-export default function App() {
-  const [pathname, setPathname] = useState<string>(() => window.location.pathname || '/');
+function upsertMeta(attr: 'name' | 'property', key: string, content: string): void {
+  let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+interface AppProps {
+  initialPath?: string;
+}
+
+export default function App({ initialPath }: AppProps) {
+  const [pathname, setPathname] = useState<string>(
+    () => initialPath ?? (typeof window !== 'undefined' ? window.location.pathname || '/' : '/')
+  );
   const route = resolveRoute(pathname);
 
   useEffect(() => {
-    document.title = getPageTitle(route);
+    const activeOrigin =
+      window.location.hostname === 'aifreelancekit.com' ||
+      window.location.hostname === 'www.aifreelancekit.com'
+        ? SITE_ORIGIN
+        : window.location.origin;
+    const seo = getRouteSeo(route, activeOrigin);
+
+    document.title = seo.title;
+    upsertMeta('name', 'description', seo.description);
+    upsertMeta('property', 'og:type', seo.ogType);
+    upsertMeta('property', 'og:title', seo.title);
+    upsertMeta('property', 'og:description', seo.description);
+    upsertMeta('property', 'og:url', seo.canonicalUrl);
+    upsertMeta('property', 'og:image', seo.ogImage);
+    upsertMeta('name', 'twitter:title', seo.title);
+    upsertMeta('name', 'twitter:description', seo.description);
+    upsertMeta('name', 'twitter:image', seo.ogImage);
+
+    let canonical = document.head.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', seo.canonicalUrl);
+
+    let jsonLdScript = document.getElementById('route-jsonld');
+    if (!jsonLdScript) {
+      jsonLdScript = document.createElement('script');
+      jsonLdScript.id = 'route-jsonld';
+      jsonLdScript.setAttribute('type', 'application/ld+json');
+      document.head.appendChild(jsonLdScript);
+    }
+    jsonLdScript.textContent = JSON.stringify(seo.jsonLd);
   }, [route]);
 
   useEffect(() => {
