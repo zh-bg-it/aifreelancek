@@ -20,6 +20,8 @@ export interface GuideReferenceTable {
   caption?: string;
   columns: string[];
   rows: string[][];
+  /** Optional outbound links, keyed by exact cell text (e.g. a tool name -> its official pricing page). */
+  links?: Record<string, string>;
 }
 
 export interface GuideArticleFaq {
@@ -116,6 +118,79 @@ export const GUIDE_ARTICLES: Record<string, GuideArticleDetail> = {
       label: 'Trimmed plain-text email',
       text: '“Scope: 4 researched SaaS articles (1,500 words each), 2 consolidated edit rounds, delivered in Google Docs within 12 days. Package fee: $900 (50% to start, 50% on delivery).”',
       whyItWins: 'Everything a busy buyer needs to approve fits inside one visible viewport on mobile or desktop.',
+    },
+    referenceTable: {
+      heading: 'Proposal tools compared — public prices, December 2026',
+      caption:
+        'Public list prices checked December 2026. Tools that were not in the editor's hands-on test are included for price comparison and described by their public positioning, not by test results.',
+      columns: ['Tool', 'Price (Dec 2026)', 'Free plan', 'Best for', 'Kit verdict'],
+      rows: [
+        [
+          'ChatGPT / Claude + kit prompts',
+          'Included in a plan you may already have',
+          'Free tiers available',
+          'Freelancers who want control of tone and length',
+          'Start here. Won the same-brief test; the prompts on this site are free.',
+        ],
+        [
+          'GigUp',
+          'From $9/mo',
+          'No',
+          'Finding jobs and drafting in one place',
+          'Consider if job-hunting is your bottleneck, not writing.',
+        ],
+        [
+          'ProposalLift',
+          '$15/mo',
+          '14-day trial',
+          'Proposals built from your portfolio',
+          'Consider if you have a strong portfolio to mine.',
+        ],
+        [
+          'UpworkScribe',
+          'Free / Starter $9/mo',
+          '10 proposals/week',
+          'Staying inside the Upwork page',
+          'Reasonable free starting point.',
+        ],
+        [
+          'Proposal Genie',
+          '$4.99/mo',
+          '20 proposals',
+          'Lowest paid entry',
+          'Cheapest way to test the category.',
+        ],
+        [
+          'Upwex',
+          '$7.99/mo',
+          '7 days / 20 credits',
+          'Cover letters + CRM and analytics',
+          'Consider if you want tracking, not just drafts.',
+        ],
+        [
+          'Vollna',
+          'From $24/mo',
+          '14-day trial',
+          'High proposal volume with job filters',
+          'Built for volume; overkill under ~50 proposals/month.',
+        ],
+        [
+          'Upwork Uma',
+          'Included with Upwork',
+          '~10 messages/week on Basic',
+          'No third-party tool at all',
+          'Fine for a first draft; still run the Human Voice Pass.',
+        ],
+      ],
+      links: {
+        'ChatGPT / Claude + kit prompts': 'https://chatgpt.com/pricing',
+        GigUp: 'https://giguphq.com/',
+        ProposalLift: 'https://proposallift.com/pricing',
+        UpworkScribe: 'https://www.upworkscribe.com/',
+        'Proposal Genie': 'https://www.proposalgenie.ai/#pricing',
+        Upwex: 'https://upwex.io/pricing/',
+        Vollna: 'https://www.vollna.com/pricing',
+      },
     },
     prompts: [
       {
@@ -467,6 +542,39 @@ export const GUIDE_ARTICLES: Record<string, GuideArticleDetail> = {
       text: 'One primary frontier LLM with saved project prompts + automated discovery call transcription + clean invoicing.',
       whyItWins: 'Lower overhead, consistent brand voice across deliverables, and zero template lock-in.',
     },
+    referenceTable: {
+      heading: 'The tested core and the market — public prices, December 2026',
+      caption:
+        'Public list prices checked December 2026. Specialist rows that are still being documented from the test notes are omitted rather than guessed.',
+      columns: ['Job', 'Tool', 'Price (Dec 2026)', 'Free plan', 'Kit verdict'],
+      rows: [
+        [
+          'Writing & proposals (core)',
+          'Claude or ChatGPT Plus',
+          '$20–40/mo for the 2-tool core (the tested stack)',
+          'Free tiers',
+          'The core. Constrained prompts beat wrappers in every test on this site.',
+        ],
+        [
+          'Proposal generation',
+          'See the proposal generators comparison',
+          '$4.99–24/mo market range',
+          'Several',
+          'Optional. Only after the free prompts stop being enough.',
+        ],
+        [
+          'AI copywriting wrapper',
+          'Jasper',
+          'See the Jasper comparison guide',
+          'Trial',
+          'Lost the editing-minutes test (28–35 vs 14). Buy only for team workflows.',
+        ],
+      ],
+      links: {
+        'Claude or ChatGPT Plus': 'https://claude.com/pricing',
+        Jasper: 'https://www.jasper.ai/pricing',
+      },
+    },
     prompts: [
       {
         label: '01. Quarterly subscription audit',
@@ -498,6 +606,22 @@ export const GUIDE_ARTICLES: Record<string, GuideArticleDetail> = {
       label: 'Voice-matched constrained draft',
       text: '“Most B2B trial users drop off between account creation and connecting their first data source. Cutting setup from five screens to one raised week-one activation by 18%.”',
       whyItWins: 'Specific, concrete, and requires minimal cleanup before sharing with a technical founder.',
+    },
+    referenceTable: {
+      heading: 'Editing minutes to a sendable draft — same B2B SaaS brief',
+      caption:
+        'Timed in the editor's same-brief test. The two wrappers landed in the published 28–35 minute range; the exact per-tool minutes are still being pulled from the test notes.',
+      columns: ['Tool', 'Editing minutes to sendable draft', 'Verdict'],
+      rows: [
+        ['ChatGPT + constrained prompt', '14', 'Winner for solo freelancers'],
+        ['Jasper', '28–35', 'Team workflows only'],
+        ['Copy.ai', '28–35', 'Team workflows only'],
+      ],
+      links: {
+        'ChatGPT + constrained prompt': 'https://chatgpt.com/pricing',
+        Jasper: 'https://www.jasper.ai/pricing',
+        'Copy.ai': 'https://www.copy.ai/pricing',
+      },
     },
     prompts: [
       {

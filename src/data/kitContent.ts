@@ -508,7 +508,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'really-free',
     question: 'Are these prompts really free—what is the catch?',
     answer:
-      'Yes. Every prompt on the site copies free with no email gate, no account, and no upsell course. The site earns modest revenue only when you click an affiliate link inside the tool reviews—and affiliate programs never change which tools get recommended.',
+      'Yes. Every prompt on the site copies free with no email gate and no account. If you want the same prompts collected in one PDF, the free Proposal Prompt Pack is delivered by email—optional, and the prompts stay free on the site either way. The site earns modest revenue only when you click an affiliate link inside the tool reviews—and affiliate programs never change which tools get recommended.',
   },
   {
     id: 'which-tool',

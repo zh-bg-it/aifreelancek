@@ -5,6 +5,7 @@ import { getRouteSeo, SITE_ORIGIN } from './utils/seo';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { PromptWorkbench } from './components/PromptWorkbench';
+import { EmailCapture } from './components/EmailCapture';
 import { GuideDirectory } from './components/GuideDirectory';
 import { CaseStudyLedger } from './components/CaseStudyLedger';
 import { RateSanityCheck } from './components/RateSanityCheck';
@@ -119,6 +120,7 @@ export default function App({ initialPath }: AppProps) {
           <>
             <HeroSection onStartProposals={() => navigate('/', 'workbench')} />
             <PromptWorkbench />
+            <EmailCapture />
             <GuideDirectory onSelectGuide={handleSelectGuide} />
             <CaseStudyLedger />
             <RateSanityCheck />
