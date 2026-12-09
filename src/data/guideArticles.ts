@@ -122,7 +122,7 @@ export const GUIDE_ARTICLES: Record<string, GuideArticleDetail> = {
     referenceTable: {
       heading: 'Proposal tools compared — public prices, December 2026',
       caption:
-        'Public list prices checked December 2026. Tools that were not in the editor's hands-on test are included for price comparison and described by their public positioning, not by test results.',
+        'Public list prices checked December 2026. Tools that were not in the editor\'s hands-on test are included for price comparison and described by their public positioning, not by test results.',
       columns: ['Tool', 'Price (Dec 2026)', 'Free plan', 'Best for', 'Kit verdict'],
       rows: [
         [
@@ -610,7 +610,7 @@ export const GUIDE_ARTICLES: Record<string, GuideArticleDetail> = {
     referenceTable: {
       heading: 'Editing minutes to a sendable draft — same B2B SaaS brief',
       caption:
-        'Timed in the editor's same-brief test. The two wrappers landed in the published 28–35 minute range; the exact per-tool minutes are still being pulled from the test notes.',
+        'Timed in the editor\'s same-brief test. The two wrappers landed in the published 28–35 minute range; the exact per-tool minutes are still being pulled from the test notes.',
       columns: ['Tool', 'Editing minutes to sendable draft', 'Verdict'],
       rows: [
         ['ChatGPT + constrained prompt', '14', 'Winner for solo freelancers'],
