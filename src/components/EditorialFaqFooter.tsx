@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ChevronDown, NotebookPen } from 'lucide-react';
 import { FAQ_ITEMS } from '../data/kitContent';
+import { EmailCapture } from './EmailCapture';
 
 const NOTEBOOK_IMAGE = '/src/assets/images/editorial_notebook_detail_1795166902511.jpg';
 
@@ -125,6 +126,7 @@ export function SiteFooter({ onNavigate }: NavigationProps) {
   return (
     <footer className="bg-[#132219] text-[#C4D1C8] py-14">
       <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
+        <EmailCapture variant="footer" />
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#25382C]">
           <div className="md:col-span-5 space-y-3">
             <a
@@ -135,8 +137,8 @@ export function SiteFooter({ onNavigate }: NavigationProps) {
               AI Freelance Kit
             </a>
             <p className="text-sm leading-relaxed text-[#B0C0B5] max-w-[44ch]">
-              Real tests, no fluff, no signup. Copy-paste prompts and honestly tested AI tools for
-              solo freelancers.
+              Real tests, no fluff. Copy-paste prompts and honestly tested AI tools for solo
+              freelancers — every prompt copies free, no account needed.
             </p>
           </div>
 
@@ -194,7 +196,7 @@ export function SiteFooter({ onNavigate }: NavigationProps) {
           <div className="md:col-span-3 space-y-3">
             <p className="text-xs font-semibold text-[#FFFFFF]">Start right now</p>
             <p className="text-xs text-[#9EB0A4] leading-relaxed">
-              19 guides · 100% free · 0 signups
+              19 guides · 100% free · No account needed
             </p>
             <a
               href="/ai-prompts-for-freelance-proposal-writing/"

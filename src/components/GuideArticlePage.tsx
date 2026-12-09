@@ -2,11 +2,21 @@ import { useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Copy } from 'lucide-react';
 import { GUIDES, type GuideItem } from '../data/kitContent';
 import { GUIDE_ARTICLES } from '../data/guideArticles';
+import { EmailCapture } from './EmailCapture';
 
 interface GuideArticlePageProps {
   guide: GuideItem;
   onNavigate: (path: string, hash?: string) => void;
 }
+
+// Guide pages that compare or review tools carry the earnings disclosure box.
+const TOOL_GUIDE_IDS = new Set([
+  'proposal-generators',
+  'best-ai-tools-2026',
+  'jasper-copyai-chatgpt',
+  'design-tools-test',
+  'ai-agents-test',
+]);
 
 export function GuideArticlePage({ guide, onNavigate }: GuideArticlePageProps) {
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
@@ -68,6 +78,30 @@ export function GuideArticlePage({ guide, onNavigate }: GuideArticlePageProps) {
             {guide.readTime}
           </p>
         </header>
+
+        {/* Earnings disclosure — tool comparison pages only */}
+        {TOOL_GUIDE_IDS.has(guide.id) && (
+          <div className="mt-8 bg-[#F1EFE9] border border-[#E3E0D7] rounded-lg p-5">
+            <p className="text-sm text-[#36423B] leading-relaxed">
+              <strong className="font-semibold text-[#151D18]">How this page earns:</strong>{' '}
+              Some links below are affiliate links. If you buy through them, AI Freelance Kit
+              earns a small commission at no extra cost to you. Commissions never decide the
+              verdicts — every tool here was tested by the editor on real client work, and
+              several recommendations below point to free options. Full disclosure:{' '}
+              <a
+                href="/disclosure/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/disclosure/');
+                }}
+                className="font-semibold text-[#143625] underline underline-offset-4 hover:text-[#2E6645]"
+              >
+                Affiliate Disclosure
+              </a>
+              .
+            </p>
+          </div>
+        )}
 
         {/* Core Field Rule */}
         <div className="my-8 bg-[#FFFFFF] border border-[#E3E0D7] rounded-lg p-6">
@@ -160,18 +194,32 @@ export function GuideArticlePage({ guide, onNavigate }: GuideArticlePageProps) {
                   <tbody className="divide-y divide-[#E3E0D7] text-sm">
                     {detail.referenceTable.rows.map((row) => (
                       <tr key={row[0]} className="align-top">
-                        {row.map((cell, cellIdx) => (
-                          <td
-                            key={`${row[0]}-${cellIdx}`}
-                            className={`py-3.5 px-4 leading-relaxed ${
-                              cellIdx === 0
-                                ? 'font-semibold text-[#151D18] whitespace-nowrap'
-                                : 'text-[#36423B]'
-                            }`}
-                          >
-                            {cell}
-                          </td>
-                        ))}
+                        {row.map((cell, cellIdx) => {
+                          const cellHref = detail.referenceTable.links?.[cell];
+                          return (
+                            <td
+                              key={`${row[0]}-${cellIdx}`}
+                              className={`py-3.5 px-4 leading-relaxed ${
+                                cellIdx === 0
+                                  ? 'font-semibold text-[#151D18] whitespace-nowrap'
+                                  : 'text-[#36423B]'
+                              }`}
+                            >
+                              {cellHref ? (
+                                <a
+                                  href={cellHref}
+                                  target="_blank"
+                                  rel="noopener"
+                                  className="font-semibold text-[#143625] underline underline-offset-4 decoration-[#2E6645]/40 hover:decoration-[#143625] transition-colors"
+                                >
+                                  {cell}
+                                </a>
+                              ) : (
+                                cell
+                              )}
+                            </td>
+                          );
+                        })}
                       </tr>
                     ))}
                   </tbody>
@@ -340,6 +388,11 @@ export function GuideArticlePage({ guide, onNavigate }: GuideArticlePageProps) {
             </ol>
           </section>
         )}
+
+        {/* Email capture — end of guide */}
+        <div className="mb-14">
+          <EmailCapture variant="embedded" />
+        </div>
 
         {/* Prev / Next Editorial Guide Navigation */}
         <nav
