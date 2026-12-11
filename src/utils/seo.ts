@@ -6,7 +6,7 @@ import { getPageTitle, normalizePath, type AppRoute } from './router';
 export const SITE_ORIGIN = 'https://aifreelancekit.com';
 export const SITE_NAME = 'AI Freelance Kit';
 export const AUTHOR_NAME = 'Zhiwar Darogar';
-export const DEFAULT_OG_IMAGE_PATH = '/src/assets/images/hero_editorial_desk_1795166902687.jpg';
+export const DEFAULT_OG_IMAGE_PATH = '/images/og.jpg';
 export const ABOUT_OG_IMAGE_PATH = '/src/assets/images/editorial_notebook_detail_1795166902511.jpg';
 export const LAST_MOD_DATE = '2026-11-23';
 
@@ -331,6 +331,13 @@ export function buildHeadTags(seo: RouteSeoMeta): string {
     `<meta property="og:description" content="${safeDesc}" />`,
     `<meta property="og:url" content="${safeCanonical}" />`,
     `<meta property="og:image" content="${safeImage}" />`,
+    ...(safeImage.endsWith('/images/og.jpg')
+      ? [
+          `<meta property="og:image:width" content="1200" />`,
+          `<meta property="og:image:height" content="630" />`,
+        ]
+      : []),
+    `<meta property="og:image:alt" content="${safeSiteName}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${safeTitle}" />`,
     `<meta name="twitter:description" content="${safeDesc}" />`,
