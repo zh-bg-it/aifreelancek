@@ -120,4 +120,4 @@ export function filterGlossaryTerms(terms: GlossaryTerm[], query: string): Gloss
 // free Proposal Prompt Pack here. While this is an empty string, the
 // EmailCapture component renders a "signup opening shortly" state and never
 // fakes a signup.
-export const EMAIL_FORM_ACTION_URL = 'https://ai-freelance-kit.kit.com/851403ef89';
+export const EMAIL_FORM_ACTION_URL = 'https://ai-freelance.kit.com/851403ef89';
