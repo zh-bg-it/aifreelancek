@@ -11,6 +11,7 @@ const PACK_BULLETS = [
   'No course, no drip sequence. One PDF, plus a short email when a new guide or field test is published.',
 ];
 
+
 /**
  * Email capture for the free Proposal Prompt Pack.
  * The signup target lives in EMAIL_FORM_ACTION_URL (src/data/pagesContent.ts).
@@ -20,6 +21,7 @@ const PACK_BULLETS = [
 export function EmailCapture({ variant = 'section' }: EmailCaptureProps) {
   const isFooter = variant === 'footer';
   const hasFormUrl = EMAIL_FORM_ACTION_URL.trim().length > 0;
+  const HeadingTag = isFooter ? 'h3' : 'h2';
 
   const content = (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -27,13 +29,13 @@ export function EmailCapture({ variant = 'section' }: EmailCaptureProps) {
         <p className={`text-xs font-medium mb-2 ${isFooter ? 'text-[#9EB0A4]' : 'text-[#2E6645]'}`}>
           Free PDF
         </p>
-        <h2
+        <HeadingTag
           className={`font-editorial text-2xl sm:text-3xl font-medium tracking-tight ${
             isFooter ? 'text-[#FFFFFF]' : 'text-[#151D18]'
           }`}
         >
           The Proposal Prompt Pack — free
-        </h2>
+        </HeadingTag>
         <p
           className={`mt-3 text-sm sm:text-base leading-relaxed ${
             isFooter ? 'text-[#B0C0B5]' : 'text-[#4E5B53]'
