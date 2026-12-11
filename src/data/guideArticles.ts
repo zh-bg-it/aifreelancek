@@ -165,7 +165,7 @@ export const GUIDE_ARTICLES: Record<string, GuideArticleDetail> = {
           '$7.99/mo',
           '7 days / 20 credits',
           'Cover letters + CRM and analytics',
-          'Consider if you want tracking, not just drafts.',
+          'Consider if you want .',
         ],
         [
           'Vollna',
