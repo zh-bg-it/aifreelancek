@@ -51,7 +51,7 @@ export function resolveRoute(pathname: string): AppRoute {
 export function getPageTitle(route: AppRoute): string {
   switch (route.type) {
     case 'home':
-      return 'AI Freelance Kit — Field-Tested Prompts for Proposals, Pricing & Client Work';
+      return 'AI Freelance Kit — Prompts for Proposals & Pricing';
     case 'guide':
       return `${route.guide.title} | AI Freelance Kit`;
     case 'glossary':
