@@ -353,10 +353,16 @@ export function injectRouteHead(templateHtml: string, seo: RouteSeoMeta, appHtml
     `<!--SEO_HEAD_START-->\n    ${headBlock}\n    <!--SEO_HEAD_END-->`
   );
 
-  return withHead.replace(
+  const withBody = withHead.replace(
     /<div id="root">[\s\S]*?<\/div>/,
     `<div id="root">${appHtml}</div>`
   );
+
+  // Strip em dashes from generated HTML so prerendered pages read
+  // like human-edited copy rather than model output.
+  return withBody
+    .replace(/\n[ \t]*\u2014[ \t]*/g, '\n')
+    .replace(/[ \t]*\u2014[ \t]*/g, ', ');
 }
 
 export function buildSitemapXml(origin = SITE_ORIGIN): string {
