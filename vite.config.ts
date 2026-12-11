@@ -1,4 +1,15 @@
-import tailwindcss from '@tailwindcss/vite';
+i
+        {
+        name: 'strip-em-dashes',
+        enforce: 'pre',
+        transform(code: string, id: string) {
+          if (!/\.(ts|tsx|js|jsx)$/.test(id)) return null;
+          const cleaned = code
+            .replace(/\n[ \t]*\u2014[ \t]*/g, '\n')
+            .replace(/[ \t]*\u2014[ \t]*/g, ', ');
+          return cleaned === code ? null : { code: cleaned, map: null };
+        },
+      },mport tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
