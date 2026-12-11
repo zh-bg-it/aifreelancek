@@ -1,5 +1,16 @@
-i
-        {
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import fs from 'fs';
+import path from 'path';
+import {defineConfig} from 'vite';
+
+
+export default defineConfig(() => {
+  return {
+    plugins: [
+      react(),
+      tailwindcss(),
+      {
         name: 'strip-em-dashes',
         enforce: 'pre',
         transform(code: string, id: string) {
@@ -9,17 +20,7 @@ i
             .replace(/[ \t]*\u2014[ \t]*/g, ', ');
           return cleaned === code ? null : { code: cleaned, map: null };
         },
-      },mport tailwindcss from '@tailwindcss/vite';
-import react from '@vitejs/plugin-react';
-import fs from 'fs';
-import path from 'path';
-import {defineConfig} from 'vite';
-
-export default defineConfig(() => {
-  return {
-    plugins: [
-      react(),
-      tailwindcss(),
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
