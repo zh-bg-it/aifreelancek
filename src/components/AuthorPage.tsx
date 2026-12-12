@@ -1,0 +1,209 @@
+import { ArrowLeft, ArrowRight } from "lucide-react";
+
+interface AuthorPageProps {
+  lang: "en" | "fa";
+  onNavigate: (path: string, hash?: string) => void;
+}
+
+interface PortfolioEntry {
+  name: string;
+  url: string;
+  text: string;
+}
+
+const EN_PORTFOLIO: PortfolioEntry[] = [
+  {
+    name: "GoldenSite.am",
+    url: "https://www.goldensite.am",
+    text: "Web design & AI automation agency site; lead web developer and main author of its SEO/web-design guides. Design, development, SEO and AI prompt systems.",
+  },
+  {
+    name: "GoldenEstate.am",
+    url: "https://goldenestate.am",
+    text: "Multilingual real-estate platform for Armenia (1,000+ sale and 900+ rental listings); design, SEO, content and AI/WhatsApp automation. Ranks #1 organically on Google for the Persian rental queries «اجاره خانه در ارمنستان», «اجاره آپارتمان در ارمنستان» and «اجاره آپارتمان در ایروان» (renting a home / apartment in Armenia / Yerevan; #1 and #2 on the Yerevan query), and is cited in Google's AI Overview for the rent and buy queries, checked 2026-12-12.",
+  },
+  {
+    name: "Govazdner.am",
+    url: "https://govazdner.am",
+    text: "Online classifieds marketplace for Armenians worldwide; design, SEO and prompt systems.",
+  },
+  {
+    name: "Iranian.am",
+    url: "https://iranian.am",
+    text: "New Persian-language community portal and classifieds for Iranians in Armenia; design, SEO and content.",
+  },
+  {
+    name: "Baharestangro.ir",
+    url: "https://baharestangro.ir",
+    text: "Corporate site for a Sanandaj laboratory and medical supply company; design and SEO. First page of Google for its trade keyword «خرید لوازم آزمایشگاهی سنندج» and named first among Sanandaj suppliers in Google's AI Overview for «لوازم آزمایشگاهی در سنندج», checked 2026-12-12.",
+  },
+  {
+    name: "AI Freelance Kit",
+    url: "https://aifreelancekit.com",
+    text: "Founder and editor; 19 field-tested guides, Prompt Workbench and rate calculator, built and written end to end.",
+  },
+];
+
+const FA_PORTFOLIO: PortfolioEntry[] = [
+  {
+    name: "GoldenSite.am",
+    url: "https://www.goldensite.am",
+    text: "سایت آژانس طراحی وب و اتوماسیون هوش مصنوعی؛ توسعه‌دهنده ارشد وب و نویسنده اصلی راهنماهای سئو و طراحی وب آن. طراحی، توسعه، سئو و سیستم‌های پرامپت هوش مصنوعی.",
+  },
+  {
+    name: "GoldenEstate.am",
+    url: "https://goldenestate.am",
+    text: "پلتفرم ملکی چندزبانه ارمنستان (بیش از ۱۰۰۰ آگهی فروش و ۹۰۰ آگهی اجاره)؛ طراحی، سئو، محتوا و اتوماسیون هوش مصنوعی و واتساپ. رتبه یک ارگانیک گوگل برای جستجوهای فارسی «اجاره خانه در ارمنستان»، «اجاره آپارتمان در ارمنستان» و «اجاره آپارتمان در ایروان» (در جستجوی ایروان رتبه یک و دو) و منبع AI Overview گوگل برای جستجوهای اجاره و خرید، بررسی‌شده در ۲۰۲۶-۱۲-۱۲.",
+  },
+  {
+    name: "Govazdner.am",
+    url: "https://govazdner.am",
+    text: "بازار آگهی آنلاین برای ارمنی‌های سراسر جهان؛ طراحی، سئو و سیستم‌های پرامپت.",
+  },
+  {
+    name: "Iranian.am",
+    url: "https://iranian.am",
+    text: "پرتال تازه فارسی‌زبان و آگهی‌های ایرانیان ارمنستان؛ طراحی، سئو و محتوا.",
+  },
+  {
+    name: "Baharestangro.ir",
+    url: "https://baharestangro.ir",
+    text: "سایت شرکتی تجهیزات آزمایشگاهی و پزشکی سنندج؛ طراحی و سئو. صفحه اول گوگل برای کلمه کلیدی شغلش «خرید لوازم آزمایشگاهی سنندج» و اولین نام در میان تأمین‌کنندگان سنندج در AI Overview گوگل برای «لوازم آزمایشگاهی در سنندج»، بررسی‌شده در ۲۰۲۶-۱۲-۱۲.",
+  },
+  {
+    name: "AI Freelance Kit",
+    url: "https://aifreelancekit.com",
+    text: "بنیان‌گذار و ویراستار؛ ۱۹ راهنمای تست‌شده در میدان، Workbench پرامپت و ماشین‌حساب نرخ، ساخته و نوشته‌شده از ابتدا تا انتها.",
+  },
+];
+
+export function AuthorPage({ lang, onNavigate }: AuthorPageProps) {
+  const fa = lang === "fa";
+  const portfolio = fa ? FA_PORTFOLIO : EN_PORTFOLIO;
+
+  return (
+    <article dir={fa ? "rtl" : "ltr"} lang={fa ? "fa" : "en"} className="py-12 lg:py-16">
+      <div className="max-w-[820px] mx-auto px-6 sm:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <button
+            type="button"
+            onClick={() => onNavigate("/")}
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4E5B53] hover:text-[#143625] transition-colors cursor-pointer"
+          >
+            {fa ? (
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+            ) : (
+              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            )}
+            {fa ? "بازگشت به صفحه اصلی" : "Back to overview"}
+          </button>
+          <a
+            href={fa ? "/author/zhiwar-darogar/" : "/fa/author/zhiwar-darogar/"}
+            hrefLang={fa ? "en" : "fa"}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate(fa ? "/author/zhiwar-darogar/" : "/fa/author/zhiwar-darogar/");
+            }}
+            className="text-xs font-semibold text-[#143625] underline underline-offset-4 hover:text-[#2E6645]"
+          >
+            {fa ? "English version" : "نسخه فارسی"}
+          </a>
+        </div>
+
+        <header className="pb-8 border-b border-[#E3E0D7]">
+          <p className="text-xs font-semibold text-[#2E6645] mb-2">
+            {fa ? "ژیوار دروگر" : "Zhiwar Darogar"}
+          </p>
+          <p className="text-sm font-medium text-[#4E5B53] mb-4">
+            {fa
+              ? "توسعه‌دهنده ارشد وب، متخصص سئو و اتوماسیون و پرامپت هوش مصنوعی — بنیان‌گذار و ویراستار AI Freelance Kit"
+              : "Lead Web Developer, SEO & AI Automation & Prompt Specialist — Founder & Editor, AI Freelance Kit"}
+          </p>
+          <h1
+            className="font-editorial text-3xl sm:text-5xl font-medium tracking-tight text-[#151D18] leading-[1.15]"
+            style={{ textWrap: "balance" }}
+          >
+            {fa
+              ? "سه جستجوی فارسی. سه رتبه یک. یک نفر پشت طراحی، سئو و پرامپت‌ها."
+              : "Three Persian searches. Three #1 rankings. One person behind the design, the SEO and the prompts."}
+          </h1>
+          <p className="mt-5 text-base sm:text-lg text-[#4E5B53] leading-relaxed">
+            {fa
+              ? "ژیوار دروگر توسعه‌دهنده ارشد وب، متخصص سئو و اتوماسیون و پرامپت هوش مصنوعی پشت پلتفرم‌هایی است که برای جستجوهای اصلی فارسی‌شان رتبه یک گوگل را دارند — GoldenEstate.am نتیجه اول اجاره خانه و آپارتمان در ارمنستان و ایروان است و در AI Overview گوگل منبع است. از صوفیه بلغارستان پلتفرم‌های چندزبانه بازار ارمنستان را سرتاسر خودش می‌سازد و اداره می‌کند و AI Freelance Kit را برای انتشار سیستم‌های پرامپتی که روی کار واقعی مشتری تست می‌کند بنیان گذاشته. هیچ ادعایی بدون مدرک نیست: هر رتبه‌ای اینجا عبارت و تاریخش را دارد."
+              : "Zhiwar Darogar is the lead web developer, SEO and AI automation & prompt specialist behind platforms that rank #1 on Google for their core Persian searches — GoldenEstate.am holds the top result for renting a home or apartment in Armenia and Yerevan, and is cited in Google's AI Overview. Based in Sofia, Bulgaria, he builds and runs multilingual platforms for the Armenian market end to end, and founded AI Freelance Kit to publish the prompt systems he tests on real client work. No claims without evidence: every ranking here names its query and date."}
+          </p>
+        </header>
+
+        <div className="mt-10 space-y-5 text-base text-[#36423B] leading-[1.75]">
+          {fa ? (
+            <>
+              <p>
+                من ژیوار دروگر هستم، توسعه‌دهنده ارشد وب، متخصص سئو و اتوماسیون و پرامپت هوش
+                مصنوعی، مستقر در صوفیه بلغارستان.
+              </p>
+              <p>
+                کار روزانه‌ام ساخت و اداره پلتفرم‌های وب چندزبانه برای بازار ارمنستان است —
+                املاک، آگهی و پرتال‌های اجتماعی به ارمنی، انگلیسی، روسی و فارسی. کار را
+                سرتاسر خودم انجام می‌دهم: طراحی، توسعه، سئوی فنی و محتوایی، و سیستم‌های
+                پرامپت هوش مصنوعی پشت محتوا و اتوماسیون مشتری.
+              </p>
+              <p>
+                AI Freelance Kit نشریه و پورتفولیوی خودم است. هرچه اینجاست — راهنماها،
+                Workbench پرامپت و ماشین‌حساب نرخ — را خودم می‌سازم و روی کار واقعی مشتری
+                تست می‌کنم، بعد منتشر می‌کنم. بخش‌های بی‌زرق‌وبرق فریلنسری اصل ماجراست:
+                شروع پروپوزال، قیمت ثابت، گفت‌وگوی محدوده کار، پیگیری و فاکتور پرداخت‌نشده.
+              </p>
+            </>
+          ) : (
+            <>
+              <p>
+                I&apos;m Zhiwar Darogar, a lead web developer, SEO and AI automation &amp; prompt
+                specialist based in Sofia, Bulgaria.
+              </p>
+              <p>
+                My day work is building and running multilingual web platforms for the Armenian
+                market — real estate, classifieds and community portals in Armenian, English,
+                Russian and Persian. I handle the work end to end: design, development, technical
+                and content SEO, and the AI prompt systems behind content and customer automation.
+              </p>
+              <p>
+                AI Freelance Kit is my own publication and portfolio. Everything here — the
+                guides, the Prompt Workbench, the rate calculator — is built and tested by me, on
+                real client jobs, before it is published. The unglamorous parts of freelancing
+                are the point: proposal openers, fixed-fee pricing, scope conversations,
+                follow-ups and unpaid invoices.
+              </p>
+            </>
+          )}
+        </div>
+
+        <section className="mt-12">
+          <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-[#151D18] mb-6">
+            {fa ? "پورتفولیو" : "Portfolio"}
+          </h2>
+          <ul className="space-y-4">
+            {portfolio.map((entry) => (
+              <li
+                key={entry.name}
+                className="bg-[#FFFFFF] border border-[#E3E0D7] rounded-lg px-5 py-4"
+              >
+                <a
+                  href={entry.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-[#143625] underline underline-offset-4 hover:text-[#2E6645]"
+                  dir="ltr"
+                >
+                  {entry.name}
+                </a>
+                <p className="mt-1.5 text-sm sm:text-base text-[#36423B] leading-relaxed">
+                  {entry.text}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </article>
+  );
+}

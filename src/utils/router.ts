@@ -5,6 +5,7 @@ export type AppRoute =
   | { type: 'guide'; guide: GuideItem }
   | { type: 'glossary' }
   | { type: 'about' }
+  | { type: 'author'; lang: 'en' | 'fa' }
   | { type: 'legal'; page: 'privacy' | 'terms' | 'disclosure' };
 
 export function normalizePath(pathname: string): string {
@@ -26,6 +27,14 @@ export function resolveRoute(pathname: string): AppRoute {
 
   if (path === '/about/') {
     return { type: 'about' };
+  }
+
+  if (path === '/author/zhiwar-darogar/') {
+    return { type: 'author', lang: 'en' };
+  }
+
+  if (path === '/fa/author/zhiwar-darogar/') {
+    return { type: 'author', lang: 'fa' };
   }
 
   if (path === '/privacy-policy/' || path === '/privacy/') {
@@ -58,6 +67,10 @@ export function getPageTitle(route: AppRoute): string {
       return 'AI Glossary for Freelancers | AI Freelance Kit';
     case 'about':
       return 'About & Editorial Method | AI Freelance Kit';
+    case 'author':
+      return route.lang === 'fa'
+        ? 'ژیوار دروگر | توسعه‌دهنده ارشد وب، متخصص سئو و اتوماسیون و پرامپت هوش مصنوعی'
+        : 'Zhiwar Darogar | Lead Web Developer, SEO & AI Automation & Prompt Specialist';
     case 'legal': {
       const names = {
         privacy: 'Privacy Policy',

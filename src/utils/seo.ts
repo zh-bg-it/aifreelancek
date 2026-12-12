@@ -18,6 +18,8 @@ export interface RouteSeoMeta {
   ogType: 'website' | 'article';
   ogImage: string;
   jsonLd: Record<string, unknown>;
+  lang: 'en' | 'fa';
+  alternates: Array<{ hreflang: string; href: string }>;
 }
 
 const MONEY_PAGE_SLUGS = new Set([
@@ -32,6 +34,8 @@ export const ALL_STATIC_ROUTES: string[] = [
   ...GUIDES.map((g) => normalizePath(g.slug)),
   '/ai-glossary/',
   '/about/',
+  '/author/zhiwar-darogar/',
+  '/fa/author/zhiwar-darogar/',
   '/privacy-policy/',
   '/terms/',
   '/disclosure/',
@@ -55,6 +59,8 @@ export function getCanonicalPathForRoute(route: AppRoute): string {
       return '/ai-glossary/';
     case 'about':
       return '/about/';
+    case 'author':
+      return route.lang === 'fa' ? '/fa/author/zhiwar-darogar/' : '/author/zhiwar-darogar/';
     case 'legal': {
       const map = {
         privacy: '/privacy-policy/',
@@ -67,6 +73,26 @@ export function getCanonicalPathForRoute(route: AppRoute): string {
 }
 
 export function getRouteSeo(route: AppRoute, origin = SITE_ORIGIN): RouteSeoMeta {
+  const meta = getRouteSeoInner(route, origin);
+  const cleanOrigin = origin.replace(/\/$/, '');
+  return {
+    ...meta,
+    lang: route.type === 'author' ? route.lang : 'en',
+    alternates:
+      route.type === 'author'
+        ? [
+            { hreflang: 'en', href: `${cleanOrigin}/author/zhiwar-darogar/` },
+            { hreflang: 'fa', href: `${cleanOrigin}/fa/author/zhiwar-darogar/` },
+            { hreflang: 'x-default', href: `${cleanOrigin}/author/zhiwar-darogar/` },
+          ]
+        : [],
+  };
+}
+
+function getRouteSeoInner(
+  route: AppRoute,
+  origin = SITE_ORIGIN
+): Omit<RouteSeoMeta, 'lang' | 'alternates'> {
   const cleanOrigin = origin.replace(/\/$/, '');
   const path = getCanonicalPathForRoute(route);
   const canonicalUrl = `${cleanOrigin}${path}`;
@@ -135,7 +161,7 @@ export function getRouteSeo(route: AppRoute, origin = SITE_ORIGIN): RouteSeoMeta
         author: {
           '@type': 'Person',
           name: AUTHOR_NAME,
-          url: `${cleanOrigin}/about/`,
+          url: `${cleanOrigin}/author/zhiwar-darogar/`,
         },
         publisher: {
           '@type': 'Organization',
@@ -273,7 +299,52 @@ export function getRouteSeo(route: AppRoute, origin = SITE_ORIGIN): RouteSeoMeta
     };
   }
 
-  const legalDescriptions = {
+  if (route.type === 'author') {
+    const fa = route.lang === 'fa';
+    const description = fa
+      ? 'ژیوار دروگر، توسعه‌دهنده ارشد وب، متخصص سئو و اتوماسیون و پرامپت هوش مصنوعی؛ سه جستجوی فارسی، سه رتبه یک گوگل برای GoldenEstate.am، بررسی‌شده در ۲۰۲۶-۱۲-۱۲.'
+      : 'Zhiwar Darogar, lead web developer, SEO and AI automation & prompt specialist. Three Persian searches, three #1 Google rankings for GoldenEstate.am, checked 2026-12-12.';
+    return {
+      path,
+      title,
+      description,
+      canonicalUrl,
+      ogType: 'website',
+      ogImage: defaultImage,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'ProfilePage',
+            name: title,
+            description,
+            url: canonicalUrl,
+            inLanguage: fa ? 'fa' : 'en',
+            mainEntity: { '@id': `${cleanOrigin}/author/zhiwar-darogar/#person` },
+          },
+          {
+            '@type': 'Person',
+            '@id': `${cleanOrigin}/author/zhiwar-darogar/#person`,
+            name: AUTHOR_NAME,
+            alternateName: 'ژیوار دروگر',
+            url: `${cleanOrigin}/author/zhiwar-darogar/`,
+            jobTitle:
+              'Lead Web Developer, SEO & AI Automation & Prompt Specialist',
+            description,
+            homeLocation: { '@type': 'Place', name: 'Sofia, Bulgaria' },
+            worksFor: { '@type': 'Organization', name: SITE_NAME, url: `${cleanOrigin}/` },
+            sameAs: [
+              'https://www.connectively.us/p/zhiwar-darogar',
+              'https://about.me/zhiwar',
+            ],
+          },
+        ],
+      },
+    };
+  }
+
+  if (route.type === 'legal') {
+    const legalDescriptions = {
     privacy:
       'Privacy policy for AI Freelance Kit: zero accounts, zero tracking cookies, and client-side calculators that keep your numbers in your browser.',
     terms:
@@ -299,6 +370,8 @@ export function getRouteSeo(route: AppRoute, origin = SITE_ORIGIN): RouteSeoMeta
       inLanguage: 'en-US',
     },
   };
+  }
+  throw new Error('Unknown route');
 }
 
 export function escapeHtmlAttr(value: string): string {
@@ -326,6 +399,11 @@ export function buildHeadTags(seo: RouteSeoMeta): string {
     `<meta name="description" content="${safeDesc}" />`,
     `<link rel="canonical" href="${safeCanonical}" />`,
     `<meta property="og:type" content="${seo.ogType}" />`,
+    `<meta property="og:locale" content="${seo.lang === 'fa' ? 'fa_IR' : 'en_US'}" />`,
+    ...seo.alternates.map(
+      (alt) =>
+        `<link rel="alternate" hreflang="${escapeHtmlAttr(alt.hreflang)}" href="${escapeHtmlAttr(alt.href)}" />`
+    ),
     `<meta property="og:site_name" content="${safeSiteName}" />`,
     `<meta property="og:title" content="${safeTitle}" />`,
     `<meta property="og:description" content="${safeDesc}" />`,
@@ -353,7 +431,12 @@ export function injectRouteHead(templateHtml: string, seo: RouteSeoMeta, appHtml
     `<!--SEO_HEAD_START-->\n    ${headBlock}\n    <!--SEO_HEAD_END-->`
   );
 
-  const withBody = withHead.replace(
+  const withLang = withHead.replace(
+    /<html lang="[^"]*"( dir="[^"]*")?>/,
+    `<html lang="${seo.lang}" dir="${seo.lang === 'fa' ? 'rtl' : 'ltr'}">`
+  );
+
+  const withBody = withLang.replace(
     /<div id="root">[\s\S]*?<\/div>/,
     `<div id="root">${appHtml}</div>`
   );
@@ -378,6 +461,10 @@ export function buildSitemapXml(origin = SITE_ORIGIN): string {
     } else if (MONEY_PAGE_SLUGS.has(routePath)) {
       priority = '0.9';
       changefreq = 'weekly';
+    } else if (routePath === '/author/zhiwar-darogar/') {
+      priority = '0.8';
+    } else if (routePath === '/fa/author/zhiwar-darogar/') {
+      priority = '0.7';
     } else if (routePath === '/about/') {
       priority = '0.5';
     } else if (
