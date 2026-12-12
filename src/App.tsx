@@ -13,6 +13,7 @@ import { EditorialFaqSection, SiteFooter } from './components/EditorialFaqFooter
 import { GuideArticlePage } from './components/GuideArticlePage';
 import { GlossaryPage } from './components/GlossaryPage';
 import { AboutPage } from './components/AboutPage';
+import { AuthorPage } from './components/AuthorPage';
 import { LegalPage } from './components/LegalPage';
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string): void {
@@ -70,6 +71,19 @@ export default function App({ initialPath }: AppProps) {
       document.head.appendChild(jsonLdScript);
     }
     jsonLdScript.textContent = JSON.stringify(seo.jsonLd);
+
+    document.documentElement.lang = seo.lang;
+    document.documentElement.dir = seo.lang === 'fa' ? 'rtl' : 'ltr';
+    document.head
+      .querySelectorAll('link[rel="alternate"][hreflang]')
+      .forEach((el) => el.remove());
+    for (const alt of seo.alternates) {
+      const link = document.createElement('link');
+      link.setAttribute('rel', 'alternate');
+      link.setAttribute('hreflang', alt.hreflang);
+      link.setAttribute('href', alt.href);
+      document.head.appendChild(link);
+    }
   }, [route]);
 
   useEffect(() => {
@@ -135,6 +149,8 @@ export default function App({ initialPath }: AppProps) {
         {route.type === 'glossary' && <GlossaryPage onNavigate={navigate} />}
 
         {route.type === 'about' && <AboutPage onNavigate={navigate} />}
+
+        {route.type === 'author' && <AuthorPage lang={route.lang} onNavigate={navigate} />}
 
         {route.type === 'legal' && <LegalPage page={route.page} onNavigate={navigate} />}
       </main>

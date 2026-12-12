@@ -190,6 +190,15 @@ export function SiteFooter({ onNavigate }: NavigationProps) {
                   About & Testing Method
                 </a>
               </li>
+              <li>
+                <a
+                  href="/author/zhiwar-darogar/"
+                  onClick={linkClick('/author/zhiwar-darogar/')}
+                  className="text-[#C4D1C8] hover:text-[#FFFFFF] transition-colors"
+                >
+                  Author: Zhiwar Darogar
+                </a>
+              </li>
             </ul>
           </nav>
 
