@@ -8,7 +8,7 @@ export const SITE_NAME = 'AI Freelance Kit';
 export const AUTHOR_NAME = 'Zhiwar Darogar';
 export const DEFAULT_OG_IMAGE_PATH = '/images/og.jpg';
 export const ABOUT_OG_IMAGE_PATH = '/src/assets/images/editorial_notebook_detail_1795166902511.jpg';
-export const LAST_MOD_DATE = '2026-11-23';
+export const LAST_MOD_DATE = '2026-12-12';
 
 export interface RouteSeoMeta {
   path: string;
@@ -75,7 +75,7 @@ export function getRouteSeo(route: AppRoute, origin = SITE_ORIGIN): RouteSeoMeta
 
   if (route.type === 'home') {
     const description =
-      'Copy-paste AI prompts for freelance proposals, fixed-fee pricing, follow-ups, and unpaid invoices. Tested on real client jobs. Free, no signup.';
+      'Copy-paste AI prompts for freelance proposals, fixed-fee pricing, follow-ups, and unpaid invoices. Tested on real client jobs. Free to copy, no account needed.';
 
     return {
       path,
