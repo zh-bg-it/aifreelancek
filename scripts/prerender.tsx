@@ -61,6 +61,8 @@ const LEGACY_REDIRECTS: Record<string, string> = {
   '/category/prompts/feed/': '/',
   '/category/guides/feed/': '/',
   '/category/uncategorized/feed/': '/',
+  '/feed/': '/',
+  '/comments/feed/': '/',
   '/category/prompts/pricing-prompts/feed/': '/ai-prompts-for-freelance-pricing/',
   '/category/prompts/client-communication/feed/': '/ai-prompts-for-client-follow-up/',
   '/category/prompts/discovery-call/feed/': '/ai-prompts-for-discovery-call/',

@@ -21,6 +21,8 @@ RedirectMatch 301 ^/category/uncategorized/?$ /
 RedirectMatch 301 ^/sitemap_index\.xml$ /sitemap.xml
 RedirectMatch 301 ^/post-sitemap\.xml$ /sitemap.xml
 # Old WordPress feeds -> the page itself
+RedirectMatch 301 ^/feed/?$ /
+RedirectMatch 301 ^/comments/feed/?$ /
 RedirectMatch 301 ^/category/prompts/pricing-prompts/feed/?$ /ai-prompts-for-freelance-pricing/
 RedirectMatch 301 ^/category/prompts/client-communication/feed/?$ /ai-prompts-for-client-follow-up/
 RedirectMatch 301 ^/category/prompts/discovery-call/feed/?$ /ai-prompts-for-discovery-call/
