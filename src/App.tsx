@@ -155,9 +155,9 @@ export default function App({ initialPath }: AppProps) {
 
         {route.type === 'legal' && <LegalPage page={route.page} onNavigate={navigate} />}
 
-        {route.type === 'toronto-visibility' && <TorontoVisibilityLanding />}
+        {route.type === 'toronto-visibility' && <TorontoVisibilityLanding lang={route.lang} />}
 
-        {route.type === 'toronto-visibility-article' && <TorontoVisibilityArticle />}
+        {route.type === 'toronto-visibility-article' && <TorontoVisibilityArticle lang={route.lang} />}
       </main>
 
       {route.type !== 'toronto-visibility' && <SiteFooter onNavigate={navigate} />}
