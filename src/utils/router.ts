@@ -91,11 +91,11 @@ export function getPageTitle(route: AppRoute): string {
         : 'Zhiwar Darogar | Lead Web Developer, SEO & AI Automation & Prompt Specialist';
     case 'toronto-visibility':
       return route.lang === 'fa'
-        ? 'دیده‌شدن فارسی در هوش مصنوعی برای وکیل‌های مهاجرت تورنتو | AI Freelance Kit'
+        ? 'مهاجرت به کانادا؛ مشتری فارسی‌زبان اسم دفتر شما را پیدا می‌کند؟ | AI Freelance Kit'
         : 'Persian AI Visibility for Toronto Immigration Lawyers & RCICs | AI Freelance Kit';
     case 'toronto-visibility-article':
       return route.lang === 'fa'
-        ? 'مشتری فارسی‌زبان چطور وکیل مهاجرت تورنتو پیدا می‌کند | AI Freelance Kit'
+        ? 'مهاجرت به کانادا؛ مشتری وکیلش را چطور پیدا می‌کند؟ | AI Freelance Kit'
         : 'How Persian-Speaking Clients Find Toronto Immigration Lawyers | AI Freelance Kit';
     case 'legal': {
       const names = {
