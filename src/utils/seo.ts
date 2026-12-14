@@ -39,6 +39,8 @@ export const ALL_STATIC_ROUTES: string[] = [
   '/privacy-policy/',
   '/terms/',
   '/disclosure/',
+  '/toronto-persian-immigration-ai-visibility/',
+  '/how-persian-speaking-clients-find-toronto-immigration-lawyers/',
 ];
 
 function trimDescription(text: string, maxLen = 158): string {
@@ -61,6 +63,10 @@ export function getCanonicalPathForRoute(route: AppRoute): string {
       return '/about/';
     case 'author':
       return route.lang === 'fa' ? '/fa/author/zhiwar-darogar/' : '/author/zhiwar-darogar/';
+    case 'toronto-visibility':
+      return '/toronto-persian-immigration-ai-visibility/';
+    case 'toronto-visibility-article':
+      return '/how-persian-speaking-clients-find-toronto-immigration-lawyers/';
     case 'legal': {
       const map = {
         privacy: '/privacy-policy/',
@@ -343,6 +349,38 @@ function getRouteSeoInner(
     };
   }
 
+  if (route.type === 'toronto-visibility') {
+    const description = 'Seven-day Persian-English AI visibility sprint for Toronto/GTA immigration lawyers and RCICs: 20 buyer prompts, dated evidence, Google profile check and five shipped fixes. $199 founding.';
+    return {
+      path, title, description, canonicalUrl, ogType: 'website', ogImage: defaultImage,
+      jsonLd: { '@context': 'https://schema.org', '@graph': [
+        { '@type': 'Service', name: 'Persian-English AI Visibility Sprint', description, url: canonicalUrl,
+          provider: { '@type': 'Person', name: AUTHOR_NAME, url: `${cleanOrigin}/author/zhiwar-darogar/` },
+          areaServed: { '@type': 'Place', name: 'Toronto/GTA, Canada' },
+          audience: { '@type': 'Audience', audienceType: 'Immigration lawyers and RCIC consultants' },
+          offers: { '@type': 'Offer', price: '199', priceCurrency: 'USD', availability: 'https://schema.org/LimitedAvailability', url: canonicalUrl } },
+        { '@type': 'FAQPage', mainEntity: [
+          { '@type': 'Question', name: 'Do you guarantee rankings or AI recommendations?', acceptedAnswer: { '@type': 'Answer', text: 'No. The guarantee is that the listed fixes are shipped within seven days after access and deposit, or the balance is waived.' } },
+          { '@type': 'Question', name: 'What is the price?', acceptedAnswer: { '@type': 'Answer', text: '$199 founding price for a maximum of five practices, then $349. A 50% deposit reserves a spot.' } },
+        ] },
+      ] },
+    };
+  }
+
+  if (route.type === 'toronto-visibility-article') {
+    const description = 'How Persian-speaking clients find Toronto immigration lawyers in Google and AI answers, and six visibility defects that keep Farsi-speaking practices out of the answer.';
+    return {
+      path, title, description, canonicalUrl, ogType: 'article', ogImage: defaultImage,
+      jsonLd: { '@context': 'https://schema.org', '@graph': [
+        { '@type': 'Article', headline: 'How Persian-speaking clients find Toronto immigration lawyers in Google and AI answers', description, image: defaultImage,
+          author: { '@type': 'Person', name: AUTHOR_NAME, url: `${cleanOrigin}/author/zhiwar-darogar/` },
+          publisher: { '@type': 'Organization', name: SITE_NAME, url: `${cleanOrigin}/` },
+          datePublished: '2026-12-14', dateModified: LAST_MOD_DATE,
+          mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl }, inLanguage: 'en-US' },
+      ] },
+    };
+  }
+
   if (route.type === 'legal') {
     const legalDescriptions = {
     privacy:
@@ -459,6 +497,9 @@ export function buildSitemapXml(origin = SITE_ORIGIN): string {
       priority = '1.0';
       changefreq = 'weekly';
     } else if (MONEY_PAGE_SLUGS.has(routePath)) {
+      priority = '0.9';
+      changefreq = 'weekly';
+    } else if (routePath === '/toronto-persian-immigration-ai-visibility/') {
       priority = '0.9';
       changefreq = 'weekly';
     } else if (routePath === '/author/zhiwar-darogar/') {

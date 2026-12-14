@@ -15,6 +15,7 @@ import { GlossaryPage } from './components/GlossaryPage';
 import { AboutPage } from './components/AboutPage';
 import { AuthorPage } from './components/AuthorPage';
 import { LegalPage } from './components/LegalPage';
+import { TorontoVisibilityArticle, TorontoVisibilityLanding } from './components/TorontoVisibilityPages';
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string): void {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`);
@@ -127,7 +128,7 @@ export default function App({ initialPath }: AppProps) {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8F7F4] text-[#151D18]">
-      <Header currentRoute={route} onNavigate={navigate} />
+      {route.type !== 'toronto-visibility' && <Header currentRoute={route} onNavigate={navigate} />}
 
       <main className="flex-1">
         {route.type === 'home' && (
@@ -153,9 +154,13 @@ export default function App({ initialPath }: AppProps) {
         {route.type === 'author' && <AuthorPage lang={route.lang} onNavigate={navigate} />}
 
         {route.type === 'legal' && <LegalPage page={route.page} onNavigate={navigate} />}
+
+        {route.type === 'toronto-visibility' && <TorontoVisibilityLanding />}
+
+        {route.type === 'toronto-visibility-article' && <TorontoVisibilityArticle />}
       </main>
 
-      <SiteFooter onNavigate={navigate} />
+      {route.type !== 'toronto-visibility' && <SiteFooter onNavigate={navigate} />}
     </div>
   );
 }
