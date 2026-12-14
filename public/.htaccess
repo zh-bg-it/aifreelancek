@@ -1,3 +1,35 @@
+# Legacy WordPress-era URLs -> current pages (Search Console 404 cleanup, 2026-12-14)
+RedirectMatch 301 ^/cookie-policy/?$ /privacy-policy/
+RedirectMatch 301 ^/privacy/?$ /privacy-policy/
+RedirectMatch 301 ^/press/?$ /about/
+RedirectMatch 301 ^/how-we-test/?$ /about/
+RedirectMatch 301 ^/editorial-policy/?$ /about/
+RedirectMatch 301 ^/contact/?$ /about/
+RedirectMatch 301 ^/homepage/?$ /
+RedirectMatch 301 ^/freelance-rate-calculator/?$ /
+RedirectMatch 301 ^/rate-calculator/?$ /
+RedirectMatch 301 ^/glossary/?$ /ai-glossary/
+RedirectMatch 301 ^/author/admin/?$ /author/zhiwar-darogar/
+RedirectMatch 301 ^/category/reviews/?$ /best-ai-tools-for-freelancers/
+RedirectMatch 301 ^/category/prompts/pricing-prompts/?$ /ai-prompts-for-freelance-pricing/
+RedirectMatch 301 ^/category/prompts/client-communication/?$ /ai-prompts-for-client-follow-up/
+RedirectMatch 301 ^/category/prompts/proposal-prompts/?$ /ai-prompts-for-freelance-proposal-writing/
+RedirectMatch 301 ^/category/prompts/discovery-call/?$ /ai-prompts-for-discovery-call/
+RedirectMatch 301 ^/category/prompts/?$ /
+RedirectMatch 301 ^/category/guides/?$ /
+RedirectMatch 301 ^/category/uncategorized/?$ /
+RedirectMatch 301 ^/sitemap_index\.xml$ /sitemap.xml
+RedirectMatch 301 ^/post-sitemap\.xml$ /sitemap.xml
+# Old WordPress feeds -> the page itself
+RedirectMatch 301 ^/category/prompts/pricing-prompts/feed/?$ /ai-prompts-for-freelance-pricing/
+RedirectMatch 301 ^/category/prompts/client-communication/feed/?$ /ai-prompts-for-client-follow-up/
+RedirectMatch 301 ^/category/prompts/discovery-call/feed/?$ /ai-prompts-for-discovery-call/
+RedirectMatch 301 ^/category/(prompts|guides|uncategorized)/feed/?$ /
+RedirectMatch 301 ^/(.+)/feed/?$ /$1/
+# Gone for good: Complianz template CSS and the old WP REST API
+RedirectMatch 410 ^/wp-content/uploads/complianz/.*$
+RedirectMatch 410 ^/wp-json/.*$
+
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType text/css "access plus 1 year"
