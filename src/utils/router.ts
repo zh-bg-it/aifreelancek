@@ -6,7 +6,9 @@ export type AppRoute =
   | { type: 'glossary' }
   | { type: 'about' }
   | { type: 'author'; lang: 'en' | 'fa' }
-  | { type: 'legal'; page: 'privacy' | 'terms' | 'disclosure' };
+  | { type: 'legal'; page: 'privacy' | 'terms' | 'disclosure' }
+  | { type: 'toronto-visibility' }
+  | { type: 'toronto-visibility-article' };
 
 export function normalizePath(pathname: string): string {
   const clean = pathname.split('?')[0].split('#')[0].trim().toLowerCase();
@@ -35,6 +37,14 @@ export function resolveRoute(pathname: string): AppRoute {
 
   if (path === '/fa/author/zhiwar-darogar/') {
     return { type: 'author', lang: 'fa' };
+  }
+
+  if (path === '/toronto-persian-immigration-ai-visibility/') {
+    return { type: 'toronto-visibility' };
+  }
+
+  if (path === '/how-persian-speaking-clients-find-toronto-immigration-lawyers/') {
+    return { type: 'toronto-visibility-article' };
   }
 
   if (path === '/privacy-policy/' || path === '/privacy/') {
@@ -71,6 +81,10 @@ export function getPageTitle(route: AppRoute): string {
       return route.lang === 'fa'
         ? 'ژیوار دروگر | توسعه‌دهنده ارشد وب، متخصص سئو و اتوماسیون و پرامپت هوش مصنوعی'
         : 'Zhiwar Darogar | Lead Web Developer, SEO & AI Automation & Prompt Specialist';
+    case 'toronto-visibility':
+      return 'Persian AI Visibility for Toronto Immigration Lawyers & RCICs | AI Freelance Kit';
+    case 'toronto-visibility-article':
+      return 'How Persian-Speaking Clients Find Toronto Immigration Lawyers | AI Freelance Kit';
     case 'legal': {
       const names = {
         privacy: 'Privacy Policy',
