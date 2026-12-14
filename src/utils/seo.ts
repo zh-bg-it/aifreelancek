@@ -369,19 +369,19 @@ function getRouteSeoInner(
   if (route.type === 'toronto-visibility') {
     const fa = route.lang === 'fa';
     const description = fa
-      ? 'اسپرینت هفت‌روزه دیده‌شدن فارسی و انگلیسی در هوش مصنوعی برای وکیل‌های مهاجرت و مشاوران RCIC تورنتو: ۲۰ پرسش مشتری، مدرک تاریخ‌دار، بررسی پروفایل گوگل و پنج اصلاح منتشرشده. قیمت شروع ۱۹۹ دلار.'
+      ? 'برای وکیل‌ها و مشاوران مهاجرت تورنتو: ۲۰ سؤال واقعی مشتری درباره مهاجرت به کانادا و پناهندگی در کانادا را به فارسی و انگلیسی امتحان می‌کنم و پنج ایراد مهم سایت را در هفت روز درست می‌کنم. برای پنج دفتر اول ۱۹۹ دلار.'
       : 'Seven-day Persian-English AI visibility sprint for Toronto/GTA immigration lawyers and RCICs: 20 buyer prompts, dated evidence, Google profile check and five shipped fixes. $199 founding.';
     return {
       path, title, description, canonicalUrl, ogType: 'website', ogImage: defaultImage,
       jsonLd: { '@context': 'https://schema.org', '@graph': [
-        { '@type': 'Service', name: fa ? 'اسپرینت دیده‌شدن فارسی و انگلیسی در هوش مصنوعی' : 'Persian-English AI Visibility Sprint', description, url: canonicalUrl, inLanguage: fa ? 'fa' : 'en',
+        { '@type': 'Service', name: fa ? 'بررسی و اصلاح هفت‌روزه سایت دفتر مهاجرت تورنتو' : 'Persian-English AI Visibility Sprint', description, url: canonicalUrl, inLanguage: fa ? 'fa' : 'en',
           provider: { '@type': 'Person', name: fa ? 'ژیوار دروگر' : AUTHOR_NAME, alternateName: fa ? AUTHOR_NAME : 'ژیوار دروگر', url: `${cleanOrigin}${fa ? '/fa/author/zhiwar-darogar/' : '/author/zhiwar-darogar/'}` },
           areaServed: { '@type': 'Place', name: fa ? 'تورنتو و GTA، کانادا' : 'Toronto/GTA, Canada' },
           audience: { '@type': 'Audience', audienceType: fa ? 'وکیل‌های مهاجرت و مشاوران RCIC' : 'Immigration lawyers and RCIC consultants' },
           offers: { '@type': 'Offer', price: '199', priceCurrency: 'USD', availability: 'https://schema.org/LimitedAvailability', url: canonicalUrl } },
         { '@type': 'FAQPage', inLanguage: fa ? 'fa' : 'en', mainEntity: fa ? [
-          { '@type': 'Question', name: 'آیا رتبه یا پیشنهادشدن در پاسخ هوش مصنوعی را تضمین می‌کنید؟', acceptedAnswer: { '@type': 'Answer', text: 'نه. تضمین این است که اصلاح‌های مشخص هفت روز پس از دسترسی و پیش‌پرداخت منتشر شوند، وگرنه مانده مبلغ بخشیده می‌شود.' } },
-          { '@type': 'Question', name: 'قیمت چقدر است؟', acceptedAnswer: { '@type': 'Answer', text: 'قیمت شروع ۱۹۹ دلار برای حداکثر پنج دفتر، بعد از آن ۳۴۹ دلار. پیش‌پرداخت ۵۰٪ جا را رزرو می‌کند.' } },
+          { '@type': 'Question', name: 'قول می‌دهید در گوگل اول شویم یا هوش مصنوعی اسم ما را بیاورد؟', acceptedAnswer: { '@type': 'Answer', text: 'نه. قول من این است که کارهای مشخص‌شده در هفت روز انجام شود؛ اگر نشد، بقیه پول را نمی‌پردازید.' } },
+          { '@type': 'Question', name: 'قیمت چقدر است؟', acceptedAnswer: { '@type': 'Answer', text: 'برای پنج دفتر اول ۱۹۹ دلار است و بعد از آن ۳۴۹ دلار. نصف مبلغ را اول می‌پردازید.' } },
         ] : [
           { '@type': 'Question', name: 'Do you guarantee rankings or AI recommendations?', acceptedAnswer: { '@type': 'Answer', text: 'No. The guarantee is that the listed fixes are shipped within seven days after access and deposit, or the balance is waived.' } },
           { '@type': 'Question', name: 'What is the price?', acceptedAnswer: { '@type': 'Answer', text: '$199 founding price for a maximum of five practices, then $349. A 50% deposit reserves a spot.' } },
@@ -393,12 +393,12 @@ function getRouteSeoInner(
   if (route.type === 'toronto-visibility-article') {
     const fa = route.lang === 'fa';
     const description = fa
-      ? 'مشتری فارسی‌زبان چطور در گوگل و پاسخ‌های هوش مصنوعی وکیل مهاجرت تورنتو پیدا می‌کند و شش نقص دیده‌شدن که دفترهای فارسی‌زبان را از پاسخ بیرون نگه می‌دارد.'
+      ? 'کسی که در گوگل می‌نویسد مهاجرت به کانادا یا پناهندگی در کانادا، وکیلش را چطور پیدا می‌کند؟ شش ایراد رایج در سایت دفترهای مهاجرت تورنتو.'
       : 'How Persian-speaking clients find Toronto immigration lawyers in Google and AI answers, and six visibility defects that keep Farsi-speaking practices out of the answer.';
     return {
       path, title, description, canonicalUrl, ogType: 'article', ogImage: defaultImage,
       jsonLd: { '@context': 'https://schema.org', '@graph': [
-        { '@type': 'Article', headline: fa ? 'مشتری فارسی‌زبان چطور در گوگل و پاسخ‌های هوش مصنوعی وکیل مهاجرت تورنتو پیدا می‌کند' : 'How Persian-speaking clients find Toronto immigration lawyers in Google and AI answers', description, image: defaultImage,
+        { '@type': 'Article', headline: fa ? 'کسی که می‌نویسد مهاجرت به کانادا، وکیلش را چطور پیدا می‌کند؟' : 'How Persian-speaking clients find Toronto immigration lawyers in Google and AI answers', description, image: defaultImage,
           author: { '@type': 'Person', name: fa ? 'ژیوار دروگر' : AUTHOR_NAME, alternateName: fa ? AUTHOR_NAME : 'ژیوار دروگر', url: `${cleanOrigin}${fa ? '/fa/author/zhiwar-darogar/' : '/author/zhiwar-darogar/'}` },
           publisher: { '@type': 'Organization', name: SITE_NAME, url: `${cleanOrigin}/` },
           datePublished: '2026-12-14', dateModified: LAST_MOD_DATE,
