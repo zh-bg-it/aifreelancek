@@ -7,8 +7,8 @@ export type AppRoute =
   | { type: 'about' }
   | { type: 'author'; lang: 'en' | 'fa' }
   | { type: 'legal'; page: 'privacy' | 'terms' | 'disclosure' }
-  | { type: 'toronto-visibility' }
-  | { type: 'toronto-visibility-article' };
+  | { type: 'toronto-visibility'; lang: 'en' | 'fa' }
+  | { type: 'toronto-visibility-article'; lang: 'en' | 'fa' };
 
 export function normalizePath(pathname: string): string {
   const clean = pathname.split('?')[0].split('#')[0].trim().toLowerCase();
@@ -40,11 +40,19 @@ export function resolveRoute(pathname: string): AppRoute {
   }
 
   if (path === '/toronto-persian-immigration-ai-visibility/') {
-    return { type: 'toronto-visibility' };
+    return { type: 'toronto-visibility', lang: 'en' };
+  }
+
+  if (path === '/fa/toronto-persian-immigration-ai-visibility/') {
+    return { type: 'toronto-visibility', lang: 'fa' };
   }
 
   if (path === '/how-persian-speaking-clients-find-toronto-immigration-lawyers/') {
-    return { type: 'toronto-visibility-article' };
+    return { type: 'toronto-visibility-article', lang: 'en' };
+  }
+
+  if (path === '/fa/how-persian-speaking-clients-find-toronto-immigration-lawyers/') {
+    return { type: 'toronto-visibility-article', lang: 'fa' };
   }
 
   if (path === '/privacy-policy/' || path === '/privacy/') {
@@ -82,9 +90,13 @@ export function getPageTitle(route: AppRoute): string {
         ? 'ژیوار دروگر | توسعه‌دهنده ارشد وب، متخصص سئو و اتوماسیون و پرامپت هوش مصنوعی'
         : 'Zhiwar Darogar | Lead Web Developer, SEO & AI Automation & Prompt Specialist';
     case 'toronto-visibility':
-      return 'Persian AI Visibility for Toronto Immigration Lawyers & RCICs | AI Freelance Kit';
+      return route.lang === 'fa'
+        ? 'دیده‌شدن فارسی در هوش مصنوعی برای وکیل‌های مهاجرت تورنتو | AI Freelance Kit'
+        : 'Persian AI Visibility for Toronto Immigration Lawyers & RCICs | AI Freelance Kit';
     case 'toronto-visibility-article':
-      return 'How Persian-Speaking Clients Find Toronto Immigration Lawyers | AI Freelance Kit';
+      return route.lang === 'fa'
+        ? 'مشتری فارسی‌زبان چطور وکیل مهاجرت تورنتو پیدا می‌کند | AI Freelance Kit'
+        : 'How Persian-Speaking Clients Find Toronto Immigration Lawyers | AI Freelance Kit';
     case 'legal': {
       const names = {
         privacy: 'Privacy Policy',

@@ -40,7 +40,9 @@ export const ALL_STATIC_ROUTES: string[] = [
   '/terms/',
   '/disclosure/',
   '/toronto-persian-immigration-ai-visibility/',
+  '/fa/toronto-persian-immigration-ai-visibility/',
   '/how-persian-speaking-clients-find-toronto-immigration-lawyers/',
+  '/fa/how-persian-speaking-clients-find-toronto-immigration-lawyers/',
 ];
 
 function trimDescription(text: string, maxLen = 158): string {
@@ -64,9 +66,13 @@ export function getCanonicalPathForRoute(route: AppRoute): string {
     case 'author':
       return route.lang === 'fa' ? '/fa/author/zhiwar-darogar/' : '/author/zhiwar-darogar/';
     case 'toronto-visibility':
-      return '/toronto-persian-immigration-ai-visibility/';
+      return route.lang === 'fa'
+        ? '/fa/toronto-persian-immigration-ai-visibility/'
+        : '/toronto-persian-immigration-ai-visibility/';
     case 'toronto-visibility-article':
-      return '/how-persian-speaking-clients-find-toronto-immigration-lawyers/';
+      return route.lang === 'fa'
+        ? '/fa/how-persian-speaking-clients-find-toronto-immigration-lawyers/'
+        : '/how-persian-speaking-clients-find-toronto-immigration-lawyers/';
     case 'legal': {
       const map = {
         privacy: '/privacy-policy/',
@@ -81,17 +87,28 @@ export function getCanonicalPathForRoute(route: AppRoute): string {
 export function getRouteSeo(route: AppRoute, origin = SITE_ORIGIN): RouteSeoMeta {
   const meta = getRouteSeoInner(route, origin);
   const cleanOrigin = origin.replace(/\/$/, '');
+  const pairs: Record<string, [string, string]> = {
+    author: ['/author/zhiwar-darogar/', '/fa/author/zhiwar-darogar/'],
+    'toronto-visibility': [
+      '/toronto-persian-immigration-ai-visibility/',
+      '/fa/toronto-persian-immigration-ai-visibility/',
+    ],
+    'toronto-visibility-article': [
+      '/how-persian-speaking-clients-find-toronto-immigration-lawyers/',
+      '/fa/how-persian-speaking-clients-find-toronto-immigration-lawyers/',
+    ],
+  };
+  const pair = pairs[route.type];
   return {
     ...meta,
-    lang: route.type === 'author' ? route.lang : 'en',
-    alternates:
-      route.type === 'author'
-        ? [
-            { hreflang: 'en', href: `${cleanOrigin}/author/zhiwar-darogar/` },
-            { hreflang: 'fa', href: `${cleanOrigin}/fa/author/zhiwar-darogar/` },
-            { hreflang: 'x-default', href: `${cleanOrigin}/author/zhiwar-darogar/` },
-          ]
-        : [],
+    lang: 'lang' in route ? route.lang : 'en',
+    alternates: pair
+      ? [
+          { hreflang: 'en', href: `${cleanOrigin}${pair[0]}` },
+          { hreflang: 'fa', href: `${cleanOrigin}${pair[1]}` },
+          { hreflang: 'x-default', href: `${cleanOrigin}${pair[0]}` },
+        ]
+      : [],
   };
 }
 
@@ -350,16 +367,22 @@ function getRouteSeoInner(
   }
 
   if (route.type === 'toronto-visibility') {
-    const description = 'Seven-day Persian-English AI visibility sprint for Toronto/GTA immigration lawyers and RCICs: 20 buyer prompts, dated evidence, Google profile check and five shipped fixes. $199 founding.';
+    const fa = route.lang === 'fa';
+    const description = fa
+      ? 'اسپرینت هفت‌روزه دیده‌شدن فارسی و انگلیسی در هوش مصنوعی برای وکیل‌های مهاجرت و مشاوران RCIC تورنتو: ۲۰ پرسش مشتری، مدرک تاریخ‌دار، بررسی پروفایل گوگل و پنج اصلاح منتشرشده. قیمت شروع ۱۹۹ دلار.'
+      : 'Seven-day Persian-English AI visibility sprint for Toronto/GTA immigration lawyers and RCICs: 20 buyer prompts, dated evidence, Google profile check and five shipped fixes. $199 founding.';
     return {
       path, title, description, canonicalUrl, ogType: 'website', ogImage: defaultImage,
       jsonLd: { '@context': 'https://schema.org', '@graph': [
-        { '@type': 'Service', name: 'Persian-English AI Visibility Sprint', description, url: canonicalUrl,
-          provider: { '@type': 'Person', name: AUTHOR_NAME, url: `${cleanOrigin}/author/zhiwar-darogar/` },
-          areaServed: { '@type': 'Place', name: 'Toronto/GTA, Canada' },
-          audience: { '@type': 'Audience', audienceType: 'Immigration lawyers and RCIC consultants' },
+        { '@type': 'Service', name: fa ? 'اسپرینت دیده‌شدن فارسی و انگلیسی در هوش مصنوعی' : 'Persian-English AI Visibility Sprint', description, url: canonicalUrl, inLanguage: fa ? 'fa' : 'en',
+          provider: { '@type': 'Person', name: fa ? 'ژیوار دروگر' : AUTHOR_NAME, alternateName: fa ? AUTHOR_NAME : 'ژیوار دروگر', url: `${cleanOrigin}${fa ? '/fa/author/zhiwar-darogar/' : '/author/zhiwar-darogar/'}` },
+          areaServed: { '@type': 'Place', name: fa ? 'تورنتو و GTA، کانادا' : 'Toronto/GTA, Canada' },
+          audience: { '@type': 'Audience', audienceType: fa ? 'وکیل‌های مهاجرت و مشاوران RCIC' : 'Immigration lawyers and RCIC consultants' },
           offers: { '@type': 'Offer', price: '199', priceCurrency: 'USD', availability: 'https://schema.org/LimitedAvailability', url: canonicalUrl } },
-        { '@type': 'FAQPage', mainEntity: [
+        { '@type': 'FAQPage', inLanguage: fa ? 'fa' : 'en', mainEntity: fa ? [
+          { '@type': 'Question', name: 'آیا رتبه یا پیشنهادشدن در پاسخ هوش مصنوعی را تضمین می‌کنید؟', acceptedAnswer: { '@type': 'Answer', text: 'نه. تضمین این است که اصلاح‌های مشخص هفت روز پس از دسترسی و پیش‌پرداخت منتشر شوند، وگرنه مانده مبلغ بخشیده می‌شود.' } },
+          { '@type': 'Question', name: 'قیمت چقدر است؟', acceptedAnswer: { '@type': 'Answer', text: 'قیمت شروع ۱۹۹ دلار برای حداکثر پنج دفتر، بعد از آن ۳۴۹ دلار. پیش‌پرداخت ۵۰٪ جا را رزرو می‌کند.' } },
+        ] : [
           { '@type': 'Question', name: 'Do you guarantee rankings or AI recommendations?', acceptedAnswer: { '@type': 'Answer', text: 'No. The guarantee is that the listed fixes are shipped within seven days after access and deposit, or the balance is waived.' } },
           { '@type': 'Question', name: 'What is the price?', acceptedAnswer: { '@type': 'Answer', text: '$199 founding price for a maximum of five practices, then $349. A 50% deposit reserves a spot.' } },
         ] },
@@ -368,15 +391,18 @@ function getRouteSeoInner(
   }
 
   if (route.type === 'toronto-visibility-article') {
-    const description = 'How Persian-speaking clients find Toronto immigration lawyers in Google and AI answers, and six visibility defects that keep Farsi-speaking practices out of the answer.';
+    const fa = route.lang === 'fa';
+    const description = fa
+      ? 'مشتری فارسی‌زبان چطور در گوگل و پاسخ‌های هوش مصنوعی وکیل مهاجرت تورنتو پیدا می‌کند و شش نقص دیده‌شدن که دفترهای فارسی‌زبان را از پاسخ بیرون نگه می‌دارد.'
+      : 'How Persian-speaking clients find Toronto immigration lawyers in Google and AI answers, and six visibility defects that keep Farsi-speaking practices out of the answer.';
     return {
       path, title, description, canonicalUrl, ogType: 'article', ogImage: defaultImage,
       jsonLd: { '@context': 'https://schema.org', '@graph': [
-        { '@type': 'Article', headline: 'How Persian-speaking clients find Toronto immigration lawyers in Google and AI answers', description, image: defaultImage,
-          author: { '@type': 'Person', name: AUTHOR_NAME, url: `${cleanOrigin}/author/zhiwar-darogar/` },
+        { '@type': 'Article', headline: fa ? 'مشتری فارسی‌زبان چطور در گوگل و پاسخ‌های هوش مصنوعی وکیل مهاجرت تورنتو پیدا می‌کند' : 'How Persian-speaking clients find Toronto immigration lawyers in Google and AI answers', description, image: defaultImage,
+          author: { '@type': 'Person', name: fa ? 'ژیوار دروگر' : AUTHOR_NAME, alternateName: fa ? AUTHOR_NAME : 'ژیوار دروگر', url: `${cleanOrigin}${fa ? '/fa/author/zhiwar-darogar/' : '/author/zhiwar-darogar/'}` },
           publisher: { '@type': 'Organization', name: SITE_NAME, url: `${cleanOrigin}/` },
           datePublished: '2026-12-14', dateModified: LAST_MOD_DATE,
-          mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl }, inLanguage: 'en-US' },
+          mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl }, inLanguage: fa ? 'fa' : 'en-US' },
       ] },
     };
   }
@@ -499,7 +525,7 @@ export function buildSitemapXml(origin = SITE_ORIGIN): string {
     } else if (MONEY_PAGE_SLUGS.has(routePath)) {
       priority = '0.9';
       changefreq = 'weekly';
-    } else if (routePath === '/toronto-persian-immigration-ai-visibility/') {
+    } else if (routePath === '/toronto-persian-immigration-ai-visibility/' || routePath === '/fa/toronto-persian-immigration-ai-visibility/') {
       priority = '0.9';
       changefreq = 'weekly';
     } else if (routePath === '/author/zhiwar-darogar/') {
