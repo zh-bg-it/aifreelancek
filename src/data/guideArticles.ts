@@ -269,6 +269,52 @@ export const GUIDE_ARTICLES: Record<string, GuideArticleDetail> = {
         prompt:
           'Write a 90-word bio for a freelance designer using my notes below. Include: (1) exact client/product niche, (2) two concrete project outcomes, and (3) how new engagements start. Strictly ban: passionate, pixel-perfect, seamless, elevate, craft, guru, holistic.\n\nMY NOTES:\n[paste your niche, 2 projects, and typical starter sprint]',
       },
+      {
+        label: '02. Short 40-word version for marketplace profiles',
+        whenToUse: 'Use for marketplace profiles and your email signature.',
+        prompt:
+          'Turn my 90-word designer bio below into a 40-word version for a marketplace profile.\nKeep: (1) who I help, (2) one concrete outcome, (3) how a project starts.\nCut adjectives first. Ban: passionate, seamless, pixel-perfect, elevate, guru.\nMY BIO: [paste]',
+      },
+      {
+        label: '03. LinkedIn headline options',
+        whenToUse: 'Pick one headline under 120 characters for your LinkedIn profile.',
+        prompt:
+          'Write 5 LinkedIn headline options under 120 characters for a freelance designer.\nFormat each as: [who I help] + [outcome] + [starter format].\nNo buzzwords: passionate, creative, guru, ninja, rockstar.\nMY NOTES: [niche, 2 project outcomes, starter sprint]',
+      },
+    ],
+    faqs: [
+      {
+        question: 'How long should a freelance designer bio be?',
+        answer:
+          '90 words for your About page or homepage intro; 40 words for marketplace profiles. Longer than that and buyers skim past the proof.',
+      },
+      {
+        question: 'Should I list every tool I use?',
+        answer:
+          'No. Buyers hire outcomes, not software. Name a tool only when the client asked for it by name.',
+      },
+      {
+        question: 'Can I use the same bio on LinkedIn and my portfolio?',
+        answer:
+          'Use the same positioning, different lengths: headline under 120 characters on LinkedIn, 90 words on your site. Same niche, same proof, same starter format.',
+      },
+    ],
+    relatedGuides: [
+      {
+        slug: '/ai-prompts-for-freelance-proposal-writing/',
+        anchor: '7 Proposal Prompts That Win Clients',
+        note: 'Your bio states the positioning; the proposal proves it on one job.',
+      },
+      {
+        slug: '/ai-prompts-for-upwork-cover-letter/',
+        anchor: 'Upwork Cover Letters for Beginners',
+        note: 'The first two lines clients read before they ever reach your profile.',
+      },
+      {
+        slug: '/ai-prompts-for-discovery-call/',
+        anchor: 'Discovery Call: The 18-Minute Script',
+        note: 'Turn a profile view into a scoped, paid first step.',
+      },
     ],
     fieldChecklist: [
       'Lead with who you help and what changes—move personal hobbies to the final sentence or remove them.',

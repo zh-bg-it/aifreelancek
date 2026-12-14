@@ -373,6 +373,11 @@ export const MONEY_PAGE_ARTICLES: Record<string, GuideArticleDetail> = {
         anchor: 'Raising Rates with Existing Clients',
         note: '30-day calm notice templates when legacy clients sit below your current floor.',
       },
+      {
+        slug: '/ai-prompts-for-unpaid-invoices/',
+        anchor: 'Unpaid Invoices: The 4-Email Ladder',
+        note: 'A 50% deposit halves the risk; this ladder collects the rest.',
+      },
     ],
     fieldChecklist: [
       'Never display hourly math inside a fixed-fee quote. Keep hour estimates strictly private.',
