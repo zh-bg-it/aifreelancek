@@ -432,9 +432,9 @@ function getRouteSeoInner(
       ['Do you guarantee rankings?', 'No. The guarantee is that the listed fixes ship in seven days after access.'],
     ];
     return {
-      path, title, description, canonicalUrl, ogType: 'article', ogImage: `${cleanOrigin}/images/toronto-best-lawyer-search-cover.webp`,
+      path, title, description, canonicalUrl, ogType: 'article', ogImage: `${cleanOrigin}/images/toronto-best-lawyer-search-cover.svg`,
       jsonLd: { '@context': 'https://schema.org', '@graph': [
-        { '@type': 'Article', headline: fa ? 'بهترین وکیل مهاجرت در تورنتو؛ مشتری فارسی‌زبان واقعاً چه چیزی جستجو می‌کند؟' : 'Best immigration lawyer in Toronto: what Persian-speaking clients actually search', description, image: `${cleanOrigin}/images/toronto-best-lawyer-search-cover.webp`,
+        { '@type': 'Article', headline: fa ? 'بهترین وکیل مهاجرت در تورنتو؛ مشتری فارسی‌زبان واقعاً چه چیزی جستجو می‌کند؟' : 'Best immigration lawyer in Toronto: what Persian-speaking clients actually search', description, image: `${cleanOrigin}/images/toronto-best-lawyer-search-cover.svg`,
           author: { '@type': 'Person', name: fa ? 'ژیوار دروگر' : AUTHOR_NAME, alternateName: fa ? AUTHOR_NAME : 'ژیوار دروگر', url: `${cleanOrigin}${fa ? '/fa/author/zhiwar-darogar/' : '/author/zhiwar-darogar/'}` },
           publisher: { '@type': 'Organization', name: SITE_NAME, url: `${cleanOrigin}/` },
           datePublished: '2026-12-15', dateModified: '2026-12-15',
