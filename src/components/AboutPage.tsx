@@ -32,7 +32,8 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
           </h1>
           <p className="mt-5 text-base sm:text-lg text-[#4E5B53] leading-relaxed">
             AI Freelance Kit is an independent library written and maintained by{' '}
-            <span className="font-semibold text-[#151D18]">Zhiwar Darogar</span>. Every guide on
+            <span className="font-semibold text-[#151D18]">Zhiwar Darogar</span>, who is based in
+            Sofia, Bulgaria. Every guide on
             this site documents a real freelance bottleneck—pitching, quoting, pushing back on
             scope, or collecting late invoices—and the exact prompts tested against it.
           </p>

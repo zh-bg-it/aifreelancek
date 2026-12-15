@@ -117,7 +117,10 @@ export function AuthorPage({ lang, onNavigate }: AuthorPageProps) {
           <p className="text-sm font-medium text-[#4E5B53] mb-4">
             {fa
               ? "توسعه‌دهنده ارشد وب، متخصص سئو و اتوماسیون و پرامپت هوش مصنوعی — بنیان‌گذار و ویراستار AI Freelance Kit"
-              : "Lead Web Developer, SEO & AI Automation & Prompt Specialist — Founder & Editor, AI Freelance Kit"}
+              : "Lead Web Developer, SEO & AI Automation & Prompt Specialist, Founder & Editor, AI Freelance Kit"}
+          </p>
+          <p className="text-sm text-[#4E5B53] mb-4">
+            {fa ? "مستقر در صوفیه، بلغارستان." : "Based in Sofia, Bulgaria."}
           </p>
           <h1
             className="font-editorial text-3xl sm:text-5xl font-medium tracking-tight text-[#151D18] leading-[1.15]"
