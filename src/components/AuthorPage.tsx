@@ -116,7 +116,7 @@ export function AuthorPage({ lang, onNavigate }: AuthorPageProps) {
           </p>
           <p className="text-sm font-medium text-[#4E5B53] mb-4">
             {fa
-              ? "توسعه دهنده ارشد وب، متخصص سئو و اتوماسیون و پرامپت هوش مصنوعی — بنیان گذار و ویراستار AI Freelance Kit"
+              ? "توسعه دهنده ارشد وب، متخصص سئو و اتوماسیون و پرامپت هوش مصنوعی، بنیان گذار و ویراستار AI Freelance Kit"
               : "Lead Web Developer, SEO & AI Automation & Prompt Specialist, Founder & Editor, AI Freelance Kit"}
           </p>
           <p className="text-sm text-[#4E5B53] mb-4">
@@ -132,7 +132,7 @@ export function AuthorPage({ lang, onNavigate }: AuthorPageProps) {
           </h1>
           <p className="mt-5 text-base sm:text-lg text-[#4E5B53] leading-relaxed">
             {fa
-              ? "ژیوار دروگر توسعه دهنده ارشد وب، متخصص سئو و اتوماسیون و پرامپت هوش مصنوعی پشت پلتفرم هایی است که برای جستجو های اصلی فارسی شان رتبه یک گوگل را دارند — GoldenEstate.am نتیجه اول اجاره خانه و آپارتمان در ارمنستان و ایروان است و در AI Overview گوگل منبع است. از صوفیه بلغارستان پلتفرم های چند زبانه بازار ارمنستان را از اول تا آخر خودش می سازد و اداره می کند و AI Freelance Kit را برای انتشار سیستم های پرامپتی که روی کار واقعی مشتری تست می کند بنیان گذاشته است. هیچ ادعایی بدون مدرک نیست: هر رتبه ای اینجا عبارت و تاریخش را دارد."
+              ? "ژیوار دروگر توسعه دهنده ارشد وب، متخصص سئو و اتوماسیون و پرامپت هوش مصنوعی پشت پلتفرم هایی است که برای جستجو های اصلی فارسی شان رتبه یک گوگل را دارند. GoldenEstate.am نتیجه اول اجاره خانه و آپارتمان در ارمنستان و ایروان است و در AI Overview گوگل منبع است. از صوفیه بلغارستان پلتفرم های چند زبانه بازار ارمنستان را از اول تا آخر خودش می سازد و اداره می کند و AI Freelance Kit را برای انتشار سیستم های پرامپتی که روی کار واقعی مشتری تست می کند بنیان گذاشته است. هیچ ادعایی بدون مدرک نیست: هر رتبه ای اینجا عبارت و تاریخش را دارد."
               : "Zhiwar Darogar is the lead web developer, SEO and AI automation & prompt specialist behind platforms that rank #1 on Google for their core Persian searches — GoldenEstate.am holds the top result for renting a home or apartment in Armenia and Yerevan, and is cited in Google's AI Overview. Based in Sofia, Bulgaria, he builds and runs multilingual platforms for the Armenian market end to end, and founded AI Freelance Kit to publish the prompt systems he tests on real client work. No claims without evidence: every ranking here names its query and date."}
           </p>
         </header>
@@ -145,8 +145,7 @@ export function AuthorPage({ lang, onNavigate }: AuthorPageProps) {
                 مصنوعی، مستقر در صوفیه بلغارستان.
               </p>
               <p>
-                کار روزانه ام ساخت و اداره پلتفرم های وب چند زبانه برای بازار ارمنستان است —
-                املاک، آگهی و پرتال های اجتماعی به ارمنی، انگلیسی، روسی و فارسی. همه کار را خودم انجام می دهم: طراحی، توسعه، سئوی فنی و محتوایی و سیستم های
+                کار روزانه ام ساخت و اداره پلتفرم های وب چند زبانه برای بازار ارمنستان است: املاک، آگهی و پرتال های اجتماعی به ارمنی، انگلیسی، روسی و فارسی. همه کار را خودم انجام می دهم: طراحی، توسعه، سئوی فنی و محتوایی و سیستم های
                 پرامپت هوش مصنوعی پشت محتوا و اتوماسیون مشتری.
               </p>
               <p>
