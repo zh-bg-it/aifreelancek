@@ -15,7 +15,7 @@ import { GlossaryPage } from './components/GlossaryPage';
 import { AboutPage } from './components/AboutPage';
 import { AuthorPage } from './components/AuthorPage';
 import { LegalPage } from './components/LegalPage';
-import { TorontoVisibilityArticle, TorontoVisibilityLanding } from './components/TorontoVisibilityPages';
+import { BestLawyerArticle, TorontoVisibilityArticle, TorontoVisibilityLanding } from './components/TorontoVisibilityPages';
 
 function upsertMeta(attr: 'name' | 'property', key: string, content: string): void {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`);
@@ -158,6 +158,8 @@ export default function App({ initialPath }: AppProps) {
         {route.type === 'toronto-visibility' && <TorontoVisibilityLanding lang={route.lang} />}
 
         {route.type === 'toronto-visibility-article' && <TorontoVisibilityArticle lang={route.lang} />}
+
+        {route.type === 'best-lawyer-article' && <BestLawyerArticle lang={route.lang} />}
       </main>
 
       {route.type !== 'toronto-visibility' && <SiteFooter onNavigate={navigate} />}
