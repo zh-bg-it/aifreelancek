@@ -52,7 +52,7 @@ export function EditorialFaqSection({ onNavigate }: NavigationProps) {
 
             <div className="pt-2 space-y-2">
               <p className="text-sm font-semibold text-[#151D18]">
-                Zhiwar Darogar — Editor, AI Freelance Kit
+                Zhiwar Darogar, Editor, AI Freelance Kit. Based in Sofia, Bulgaria.
               </p>
               <p className="text-sm text-[#4E5B53] leading-relaxed">
                 Independent writer and builder documenting the exact prompts, pricing structures,
@@ -196,7 +196,7 @@ export function SiteFooter({ onNavigate }: NavigationProps) {
                   onClick={linkClick('/author/zhiwar-darogar/')}
                   className="text-[#C4D1C8] hover:text-[#FFFFFF] transition-colors"
                 >
-                  Author: Zhiwar Darogar
+                  Author: Zhiwar Darogar, Sofia, Bulgaria
                 </a>
               </li>
             </ul>
@@ -218,7 +218,7 @@ export function SiteFooter({ onNavigate }: NavigationProps) {
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#899E90]">
-          <p>© 2026 AI Freelance Kit · Independent field manual by Zhiwar Darogar</p>
+          <p>© 2026 AI Freelance Kit · Independent field manual by Zhiwar Darogar, based in Sofia, Bulgaria</p>
           <div className="flex items-center gap-4">
             <a
               href="/privacy-policy/"

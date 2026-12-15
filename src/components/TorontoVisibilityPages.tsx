@@ -68,7 +68,7 @@ export function TorontoVisibilityLanding({ lang = 'en' }: { lang?: 'en' | 'fa' }
         <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#2E6645]">Proof, with query and date</p>
         <h2 className="font-editorial mt-3 text-3xl font-medium sm:text-4xl">Native Persian search work, not generic GEO.</h2>
         <p className="mt-5 max-w-[820px] leading-relaxed text-[#4E5B53]">
-          I am <a className="font-semibold text-[#143625] underline underline-offset-4" href="/author/zhiwar-darogar/">Zhiwar Darogar</a>, lead web developer, SEO and AI automation &amp; prompt specialist. GoldenEstate.am ranked #1 organically on Google for «اجاره خانه در ارمنستان», «اجاره آپارتمان در ارمنستان» and «اجاره آپارتمان در ایروان» (#1 and #2 on the Yerevan query), and was cited in Google&apos;s AI Overview for the rent and buy queries, checked 2026-12-12. That is the same craft applied here: how Persian buyers actually ask, what the result page rewards, and which page signals must change.
+          I am <a className="font-semibold text-[#143625] underline underline-offset-4" href="/author/zhiwar-darogar/">Zhiwar Darogar</a>, a lead web developer, SEO and AI automation &amp; prompt specialist based in Sofia, Bulgaria. GoldenEstate.am ranked #1 organically on Google for «اجاره خانه در ارمنستان», «اجاره آپارتمان در ارمنستان» and «اجاره آپارتمان در ایروان» (#1 and #2 on the Yerevan query), and was cited in Google&apos;s AI Overview for the rent and buy queries, checked 2026-12-12. That is the same craft applied here: how Persian buyers actually ask, what the result page rewards, and which page signals must change.
         </p>
         <p className="mt-4"><a className="font-semibold text-[#143625] underline underline-offset-4" href="/how-persian-speaking-clients-find-toronto-immigration-lawyers/">Read how Persian-speaking clients find Toronto immigration lawyers →</a></p>
       </section>
@@ -144,7 +144,7 @@ export function TorontoVisibilityArticle({ lang = 'en' }: { lang?: 'en' | 'fa' }
         <h1 className="font-editorial mt-4 text-4xl font-medium leading-[1.12] tracking-tight sm:text-5xl" style={{ textWrap: 'balance' }}>
           How Persian-speaking clients find Toronto immigration lawyers in Google and AI answers
         </h1>
-        <p className="mt-5 text-sm text-[#4E5B53]">By <a className="font-semibold text-[#143625] underline underline-offset-4" href="/author/zhiwar-darogar/">Zhiwar Darogar</a> · Lead Web Developer, SEO &amp; AI Automation &amp; Prompt Specialist · Updated 2026-12-14</p>
+        <p className="mt-5 text-sm text-[#4E5B53]">By <a className="font-semibold text-[#143625] underline underline-offset-4" href="/author/zhiwar-darogar/">Zhiwar Darogar</a> · Lead Web Developer, SEO &amp; AI Automation &amp; Prompt Specialist · Sofia, Bulgaria · Updated 2026-12-14</p>
 
         <div className="mt-9 space-y-5 text-base leading-[1.8] text-[#36423B]">
           <p>A Persian-speaking client in the GTA rarely starts with your firm name. They start with the problem: a refused visitor visa, a work permit, sponsorship, or a parent who needs help in Persian. Increasingly, that first question goes to Google or an AI assistant, and the answer names a short list of practices.</p>
@@ -235,7 +235,7 @@ function TorontoVisibilityLandingFa() {
         <p className="text-sm font-bold text-[#2E6645]">حرفم را با مدرک می‌زنم</p>
         <h2 className="font-editorial mt-3 text-3xl font-medium leading-[1.5] sm:text-4xl">من فارسی را از انگلیسی ترجمه نمی‌کنم؛ با همین زبان کار می‌کنم</h2>
         <p className="mt-5 max-w-[820px] leading-[2] text-[#4E5B53]">
-          من <a className="font-semibold text-[#143625] underline underline-offset-4" href="/fa/author/zhiwar-darogar/">ژیوار دروگر</a> هستم. وب‌سایت می‌سازم و روی سئو و کارهای هوش مصنوعی کار می‌کنم. سایت GoldenEstate.am با جستجوهای «اجاره خانه در ارمنستان»، «اجاره آپارتمان در ارمنستان» و «اجاره آپارتمان در ایروان» در گوگل اول شد؛ در جستجوی ایروان هم نتیجه اول و دوم مال همین سایت بود. گوگل در جواب هوش مصنوعی خودش هم از این سایت نام برد. این‌ها را ۱۲ دسامبر ۲۰۲۶ بررسی کردم. اینجا هم همان کار را می‌کنم: اول می‌بینم مشتری فارسی‌زبان واقعاً چه می‌نویسد، بعد سایت را طوری درست می‌کنم که جواب روشنی به همان سؤال بدهد.
+          من <a className="font-semibold text-[#143625] underline underline-offset-4" href="/fa/author/zhiwar-darogar/">ژیوار دروگر</a> هستم و در صوفیه بلغارستان مستقر هستم. وب‌سایت می‌سازم و روی سئو و کارهای هوش مصنوعی کار می‌کنم. سایت GoldenEstate.am با جستجوهای «اجاره خانه در ارمنستان»، «اجاره آپارتمان در ارمنستان» و «اجاره آپارتمان در ایروان» در گوگل اول شد؛ در جستجوی ایروان هم نتیجه اول و دوم مال همین سایت بود. گوگل در جواب هوش مصنوعی خودش هم از این سایت نام برد. این‌ها را ۱۲ دسامبر ۲۰۲۶ بررسی کردم. اینجا هم همان کار را می‌کنم: اول می‌بینم مشتری فارسی‌زبان واقعاً چه می‌نویسد، بعد سایت را طوری درست می‌کنم که جواب روشنی به همان سؤال بدهد.
         </p>
         <p className="mt-4"><a className="font-semibold text-[#143625] underline underline-offset-4" href="/fa/how-persian-speaking-clients-find-toronto-immigration-lawyers/">مشتری فارسی‌زبان وکیلش را چطور پیدا می‌کند؟ ←</a></p>
       </section>
@@ -307,7 +307,7 @@ function TorontoVisibilityArticleFa() {
         <h1 className="font-editorial mt-4 text-4xl font-medium leading-[1.5] sm:text-5xl">
           کسی که می‌نویسد «مهاجرت به کانادا»، وکیلش را چطور پیدا می‌کند؟
         </h1>
-        <p className="mt-5 text-sm leading-[1.9] text-[#4E5B53]">نوشته <a className="font-semibold text-[#143625] underline underline-offset-4" href="/fa/author/zhiwar-darogar/">ژیوار دروگر</a> · وب‌سایت، سئو و هوش مصنوعی · ۱۴ دسامبر ۲۰۲۶</p>
+        <p className="mt-5 text-sm leading-[1.9] text-[#4E5B53]">نوشته <a className="font-semibold text-[#143625] underline underline-offset-4" href="/fa/author/zhiwar-darogar/">ژیوار دروگر</a> · وب‌سایت، سئو و هوش مصنوعی · صوفیه، بلغارستان · ۱۴ دسامبر ۲۰۲۶</p>
         <div className="mt-9 space-y-5 text-base leading-[2] text-[#36423B]">
           <p>مشتری فارسی‌زبان معمولاً اسم دفتر شما را جستجو نمی‌کند. اول مشکلش را می‌نویسد: «مهاجرت به کانادا»، «پناهندگی در کانادا»، ویزایش رد شده یا می‌خواهد پدر و مادرش را بیاورد. این روزها همین سؤال را از گوگل یا هوش مصنوعی می‌پرسد و جواب، اسم چند دفتر را می‌آورد.</p>
           <p>اگر سایت شما فارسی ندارد و فقط به انگلیسی نوشته‌اید که فارسی حرف می‌زنید، گوگل و هوش مصنوعی چیز زیادی درباره شما نمی‌دانند. دفترتان شاید خیلی هم خوب باشد، ولی مشتری اسم شما را نمی‌بیند و به یک نفر دیگر زنگ می‌زند.</p>
@@ -358,7 +358,7 @@ export function BestLawyerArticle({ lang = 'en' }: { lang?: 'en' | 'fa' }) {
       <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#2E6645]">Toronto immigration marketing · Search data</p>
       <p className="mt-3 text-sm"><a className="font-semibold underline underline-offset-4" href="/fa/best-immigration-lawyer-toronto-persian-clients/">نسخه فارسی</a></p>
       <h1 className="font-editorial mt-4 text-4xl font-medium leading-[1.12] tracking-tight sm:text-5xl" style={{ textWrap: 'balance' }}>Best immigration lawyer in Toronto: what Persian-speaking clients actually search</h1>
-      <p className="mt-5 text-sm text-[#4E5B53]">By <a className="font-semibold text-[#143625] underline underline-offset-4" href="/author/zhiwar-darogar/">Zhiwar Darogar</a> · Lead Web Developer, SEO &amp; AI Automation &amp; Prompt Specialist · 2026-12-15</p>
+      <p className="mt-5 text-sm text-[#4E5B53]">By <a className="font-semibold text-[#143625] underline underline-offset-4" href="/author/zhiwar-darogar/">Zhiwar Darogar</a> · Lead Web Developer, SEO &amp; AI Automation &amp; Prompt Specialist · Sofia, Bulgaria · 2026-12-15</p>
       <img src="/images/toronto-best-lawyer-search-cover.svg" alt="Best immigration lawyer in Toronto: Persian-speaking clients searching مهاجرت به کانادا and ویزای کانادا on a phone with Toronto skyline" className="mt-8 w-full rounded-3xl border border-[#E3E0D7]" />
       <div className="mt-9 space-y-5 text-base leading-[1.8] text-[#36423B]">
         <p>“Best immigration lawyer in Toronto” is a rising search, up 40% worldwide in Google Trends over the past 12 months, checked 2026-12-15. Inside Canada, “Toronto immigration lawyer” is the dominant term. But Persian-speaking clients rarely start there. They start with the problem, in Persian.</p>
@@ -410,7 +410,7 @@ function BestLawyerArticleFa() {
       <p className="text-sm font-bold text-[#2E6645]">برای وکیل‌ها و مشاوران مهاجرت تورنتو · بر اساس جستجوهای واقعی</p>
       <p className="mt-3 text-sm"><a className="font-semibold underline underline-offset-4" href="/best-immigration-lawyer-toronto-persian-clients/">English version</a></p>
       <h1 className="font-editorial mt-4 text-4xl font-medium leading-[1.5] sm:text-5xl">بهترین وکیل مهاجرت در تورنتو؛ مشتری فارسی‌زبان واقعاً چه چیزی جستجو می‌کند؟</h1>
-      <p className="mt-5 text-sm leading-[1.9] text-[#4E5B53]">نوشته <a className="font-semibold text-[#143625] underline underline-offset-4" href="/fa/author/zhiwar-darogar/">ژیوار دروگر</a> · وب‌سایت، سئو و هوش مصنوعی · ۱۵ دسامبر ۲۰۲۶</p>
+      <p className="mt-5 text-sm leading-[1.9] text-[#4E5B53]">نوشته <a className="font-semibold text-[#143625] underline underline-offset-4" href="/fa/author/zhiwar-darogar/">ژیوار دروگر</a> · وب‌سایت، سئو و هوش مصنوعی · صوفیه، بلغارستان · ۱۵ دسامبر ۲۰۲۶</p>
       <img src="/images/toronto-best-lawyer-search-cover.svg" alt="بهترین وکیل مهاجرت در تورنتو؛ مشتری فارسی‌زبان در حال جستجوی مهاجرت به کانادا و ویزای کانادا با موبایل و نمای تورنتو" className="mt-8 w-full rounded-3xl border border-[#E3E0D7]" />
       <div className="mt-9 space-y-5 text-base leading-[2] text-[#36423B]">
         <p>جستجوی «بهترین وکیل مهاجرت در تورنتو» به انگلیسی در یک سال گذشته ۴۰ درصد رشد کرده؛ این را ۱۵ دسامبر ۲۰۲۶ در گوگل ترندز دیدم. داخل کانادا مردم بیشتر به انگلیسی جستجو می‌کنند. اما مشتری فارسی‌زبان معمولاً از اینجا شروع نمی‌کند. اول مشکلش را به فارسی می‌نویسد.</p>
