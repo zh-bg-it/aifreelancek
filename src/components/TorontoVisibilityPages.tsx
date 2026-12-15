@@ -363,7 +363,7 @@ export function BestLawyerArticle({ lang = 'en' }: { lang?: 'en' | 'fa' }) {
       <div className="mt-9 space-y-5 text-base leading-[1.8] text-[#36423B]">
         <p>“Best immigration lawyer in Toronto” is a rising search, up 40% worldwide in Google Trends over the past 12 months, checked 2026-12-15. Inside Canada, “Toronto immigration lawyer” is the dominant term. But Persian-speaking clients rarely start there. They start with the problem, in Persian.</p>
         <p>Worldwide Trends scores for the same period: «ویزای کانادا» (Canada visa) 47, «مهاجرت به کانادا» (immigration to Canada) 45, Toronto immigration lawyer 33, and only 1 each for «پناهندگی در کانادا» (refugee protection in Canada) and «وکیل مهاجرت کانادا» (Canada immigration lawyer). These are relative scores from 0 to 100, not search counts. The lesson is simple: the big Persian searches are about the visa and the move, not about hiring a lawyer. The hiring questions come second, and they are specific.</p>
-        <p>Honest note about my own site: in Google Search Console on 2026-12-15, aifreelancekit.com had no listed queries yet for Canada, immigration, visa, lawyer or Toronto. That is exactly the gap this article and the sprint are built to close, with dated evidence instead of claims.</p>
+        <p>That gap between the big problem searches and the specific hiring questions is exactly where a Toronto practice wins or loses the client. This article maps those questions with dated Trends evidence, and the sprint below fixes the pages that should answer them.</p>
       </div>
       <section className="mt-12 space-y-5 leading-[1.8] text-[#36423B]">
         <h2 className="font-editorial text-3xl font-medium text-[#151D18]">How much does a consultation cost?</h2>
@@ -415,7 +415,7 @@ function BestLawyerArticleFa() {
       <div className="mt-9 space-y-5 text-base leading-[2] text-[#36423B]">
         <p>جستجوی «بهترین وکیل مهاجرت در تورنتو» به انگلیسی در یک سال گذشته ۴۰ درصد رشد کرده؛ این را ۱۵ دسامبر ۲۰۲۶ در گوگل ترندز دیدم. داخل کانادا مردم بیشتر به انگلیسی جستجو می‌کنند. اما مشتری فارسی‌زبان معمولاً از اینجا شروع نمی‌کند. اول مشکلش را به فارسی می‌نویسد.</p>
         <p>در جستجوی جهانی ۱۲ ماه گذشته، «ویزای کانادا» ۴۷، «مهاجرت به کانادا» ۴۵ و Toronto immigration lawyer ‏۳۳ بود. «پناهندگی در کانادا» و «وکیل مهاجرت کانادا» هر کدام فقط ۱ بودند. این عددها نسبی‌اند و تعداد جستجو نیستند. نتیجه روشن است: مردم اول درباره ویزا و مهاجرت می‌پرسند، بعد سراغ وکیل می‌روند. سؤال‌های مرحله دوم هم خیلی مشخص‌اند.</p>
-        <p>یک نکته صادقانه درباره سایت خودم: ۱۵ دسامبر ۲۰۲۶ در سرچ کنسول گوگل، برای کانادا، مهاجرت، ویزا، وکیل و تورنتو هنوز هیچ جستجویی به سایتم نرسیده بود. دقیقاً همین خالی بودن را می‌خواهم با مدرک و تاریخ پر کنم، نه با ادعا.</p>
+        <p>همین فاصله بین جستجوهای بزرگ درباره ویزا و مهاجرت و سؤال‌های مشخص برای گرفتن وکیل، جایی است که دفتر تورنتو مشتری را می‌گیرد یا از دست می‌دهد. این مقاله آن سؤال‌ها را با عددهای گوگل ترندز و تاریخ نشان می‌دهد و پایین‌تر می‌گویم صفحه‌هایی که باید جوابشان بدهند چطور درست می‌شوند.</p>
       </div>
       <section className="mt-12 space-y-5 leading-[2] text-[#36423B]">
         <h2 className="font-editorial text-3xl font-medium leading-[1.5] text-[#151D18]">هزینه مشاوره چقدر است؟</h2>
