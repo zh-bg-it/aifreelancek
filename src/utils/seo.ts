@@ -8,7 +8,7 @@ export const SITE_NAME = 'AI Freelance Kit';
 export const AUTHOR_NAME = 'Zhiwar Darogar';
 export const DEFAULT_OG_IMAGE_PATH = '/images/og.jpg';
 export const ABOUT_OG_IMAGE_PATH = '/src/assets/images/editorial_notebook_detail_1795166902511.jpg';
-export const LAST_MOD_DATE = '2026-12-14';
+export const LAST_MOD_DATE = '2026-12-15';
 
 export interface RouteSeoMeta {
   path: string;
@@ -43,6 +43,8 @@ export const ALL_STATIC_ROUTES: string[] = [
   '/fa/toronto-persian-immigration-ai-visibility/',
   '/how-persian-speaking-clients-find-toronto-immigration-lawyers/',
   '/fa/how-persian-speaking-clients-find-toronto-immigration-lawyers/',
+  '/best-immigration-lawyer-toronto-persian-clients/',
+  '/fa/best-immigration-lawyer-toronto-persian-clients/',
 ];
 
 function trimDescription(text: string, maxLen = 158): string {
@@ -73,6 +75,10 @@ export function getCanonicalPathForRoute(route: AppRoute): string {
       return route.lang === 'fa'
         ? '/fa/how-persian-speaking-clients-find-toronto-immigration-lawyers/'
         : '/how-persian-speaking-clients-find-toronto-immigration-lawyers/';
+    case 'best-lawyer-article':
+      return route.lang === 'fa'
+        ? '/fa/best-immigration-lawyer-toronto-persian-clients/'
+        : '/best-immigration-lawyer-toronto-persian-clients/';
     case 'legal': {
       const map = {
         privacy: '/privacy-policy/',
@@ -96,6 +102,10 @@ export function getRouteSeo(route: AppRoute, origin = SITE_ORIGIN): RouteSeoMeta
     'toronto-visibility-article': [
       '/how-persian-speaking-clients-find-toronto-immigration-lawyers/',
       '/fa/how-persian-speaking-clients-find-toronto-immigration-lawyers/',
+    ],
+    'best-lawyer-article': [
+      '/best-immigration-lawyer-toronto-persian-clients/',
+      '/fa/best-immigration-lawyer-toronto-persian-clients/',
     ],
   };
   const pair = pairs[route.type];
@@ -403,6 +413,33 @@ function getRouteSeoInner(
           publisher: { '@type': 'Organization', name: SITE_NAME, url: `${cleanOrigin}/` },
           datePublished: '2026-12-14', dateModified: LAST_MOD_DATE,
           mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl }, inLanguage: fa ? 'fa' : 'en-US' },
+      ] },
+    };
+  }
+
+  if (route.type === 'best-lawyer-article') {
+    const fa = route.lang === 'fa';
+    const description = fa
+      ? 'بهترین وکیل مهاجرت در تورنتو؛ مشتری فارسی‌زبان واقعاً چه جستجو می‌کند؟ هزینه مشاوره، رفع ریجکتی ویزای کانادا، شرایط پناهندگی و تفاوت وکیل و RCIC، با عددهای گوگل ترندز.'
+      : 'Best immigration lawyer in Toronto: what Persian-speaking clients actually search. Consultation cost, Farsi-speaking RCIC, visa refusal, refugee conditions, with dated Google Trends data.';
+    const faqs = fa ? [
+      ['هزینه مشاوره مهاجرت در تورنتو چقدر است؟', 'در صفحه‌های فارسی تورنتو که ۱۵ دسامبر ۲۰۲۶ بررسی کردم، هزینه مشاوره حدود ۱۰۰ تا ۱۵۰ دلار کانادا بود.'],
+      ['مشاور RCIC همان وکیل است؟', 'نه. RCIC زیر نظر CICC کار می‌کند و وکیل پروانه‌اش را از کانون وکلای استان می‌گیرد.'],
+      ['قول رتبه اول می‌دهید؟', 'نه. قول من انجام کارهای مشخص‌شده در هفت روز است.'],
+    ] : [
+      ['How much does a Toronto immigration consultation cost?', 'Public Toronto Farsi-speaking pages checked 2026-12-15 listed consultations around CAD 100 to 150.'],
+      ['Is an RCIC a lawyer?', 'No. An RCIC is regulated by the CICC; a lawyer by a provincial law society.'],
+      ['Do you guarantee rankings?', 'No. The guarantee is that the listed fixes ship in seven days after access.'],
+    ];
+    return {
+      path, title, description, canonicalUrl, ogType: 'article', ogImage: `${cleanOrigin}/images/toronto-best-lawyer-search-cover.svg`,
+      jsonLd: { '@context': 'https://schema.org', '@graph': [
+        { '@type': 'Article', headline: fa ? 'بهترین وکیل مهاجرت در تورنتو؛ مشتری فارسی‌زبان واقعاً چه چیزی جستجو می‌کند؟' : 'Best immigration lawyer in Toronto: what Persian-speaking clients actually search', description, image: `${cleanOrigin}/images/toronto-best-lawyer-search-cover.svg`,
+          author: { '@type': 'Person', name: fa ? 'ژیوار دروگر' : AUTHOR_NAME, alternateName: fa ? AUTHOR_NAME : 'ژیوار دروگر', url: `${cleanOrigin}${fa ? '/fa/author/zhiwar-darogar/' : '/author/zhiwar-darogar/'}` },
+          publisher: { '@type': 'Organization', name: SITE_NAME, url: `${cleanOrigin}/` },
+          datePublished: '2026-12-15', dateModified: '2026-12-15',
+          mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl }, inLanguage: fa ? 'fa' : 'en-US' },
+        { '@type': 'FAQPage', inLanguage: fa ? 'fa' : 'en', mainEntity: faqs.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
       ] },
     };
   }

@@ -337,3 +337,121 @@ function TorontoVisibilityArticleFa() {
     </article>
   );
 }
+
+const searchFaqs = [
+  ['How much does a Toronto immigration consultation cost?', 'Public Toronto Farsi-speaking pages I checked on 2026-12-15 listed consultations around CAD 100 to 150, sometimes credited toward the retainer. Always confirm the price, length and language before booking.'],
+  ['Is an RCIC a lawyer?', 'No. An RCIC is a licensed immigration consultant regulated by the CICC. A lawyer is regulated by a provincial law society. Check the licence number on the official register before you pay.'],
+  ['What do Persian speakers search most?', 'Google Trends worldwide, past 12 months, checked 2026-12-15: «ویزای کانادا» 47, «مهاجرت به کانادا» 45, Toronto immigration lawyer 33, while «پناهندگی در کانادا» and «وکیل مهاجرت کانادا» scored 1 each. These are relative scores, not search counts.'],
+  ['Do you guarantee rankings?', 'No. I guarantee the listed fixes ship in seven days after access, or the balance is waived. Nobody controls Google or AI answers.'],
+];
+const searchFaqsFa = [
+  ['هزینه مشاوره مهاجرت در تورنتو چقدر است؟', 'در صفحه‌های فارسی تورنتو که ۱۵ دسامبر ۲۰۲۶ بررسی کردم، هزینه مشاوره حدود ۱۰۰ تا ۱۵۰ دلار کانادا بود و گاهی از مبلغ قرارداد کم می‌شد. قبل از گرفتن وقت، قیمت و مدت مشاوره را حتماً بپرسید.'],
+  ['مشاور RCIC همان وکیل است؟', 'نه. RCIC مشاور مهاجرت دارای پروانه است و زیر نظر CICC کار می‌کند. وکیل پروانه‌اش را از کانون وکلای استان می‌گیرد. قبل از پرداخت، شماره پروانه را در سایت رسمی چک کنید.'],
+  ['مردم بیشتر چه چیزی جستجو می‌کنند؟', 'در گوگل ترندز، جستجوی جهانی ۱۲ ماه گذشته که ۱۵ دسامبر ۲۰۲۶ بررسی کردم: «ویزای کانادا» ۴۷، «مهاجرت به کانادا» ۴۵ و Toronto immigration lawyer ‏۳۳ بود. «پناهندگی در کانادا» و «وکیل مهاجرت کانادا» هر کدام ۱ بودند. این عددها نسبی‌اند، نه تعداد جستجو.'],
+  ['قول رتبه اول می‌دهید؟', 'نه. قول من این است که کارهای مشخص‌شده در هفت روز انجام شود. رتبه گوگل و جواب هوش مصنوعی دست هیچ‌کس نیست.'],
+];
+
+export function BestLawyerArticle({ lang = 'en' }: { lang?: 'en' | 'fa' }) {
+  if (lang === 'fa') return <BestLawyerArticleFa />;
+  return (
+    <article className="py-12 lg:py-16"><div className="mx-auto max-w-[820px] px-6 sm:px-8">
+      <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#2E6645]">Toronto immigration marketing · Search data</p>
+      <p className="mt-3 text-sm"><a className="font-semibold underline underline-offset-4" href="/fa/best-immigration-lawyer-toronto-persian-clients/">نسخه فارسی</a></p>
+      <h1 className="font-editorial mt-4 text-4xl font-medium leading-[1.12] tracking-tight sm:text-5xl" style={{ textWrap: 'balance' }}>Best immigration lawyer in Toronto: what Persian-speaking clients actually search</h1>
+      <p className="mt-5 text-sm text-[#4E5B53]">By <a className="font-semibold text-[#143625] underline underline-offset-4" href="/author/zhiwar-darogar/">Zhiwar Darogar</a> · Lead Web Developer, SEO &amp; AI Automation &amp; Prompt Specialist · 2026-12-15</p>
+      <img src="/images/toronto-best-lawyer-search-cover.svg" alt="Best immigration lawyer in Toronto: Persian-speaking clients searching مهاجرت به کانادا and ویزای کانادا on a phone with Toronto skyline" className="mt-8 w-full rounded-3xl border border-[#E3E0D7]" />
+      <div className="mt-9 space-y-5 text-base leading-[1.8] text-[#36423B]">
+        <p>“Best immigration lawyer in Toronto” is a rising search, up 40% worldwide in Google Trends over the past 12 months, checked 2026-12-15. Inside Canada, “Toronto immigration lawyer” is the dominant term. But Persian-speaking clients rarely start there. They start with the problem, in Persian.</p>
+        <p>Worldwide Trends scores for the same period: «ویزای کانادا» (Canada visa) 47, «مهاجرت به کانادا» (immigration to Canada) 45, Toronto immigration lawyer 33, and only 1 each for «پناهندگی در کانادا» (refugee protection in Canada) and «وکیل مهاجرت کانادا» (Canada immigration lawyer). These are relative scores from 0 to 100, not search counts. The lesson is simple: the big Persian searches are about the visa and the move, not about hiring a lawyer. The hiring questions come second, and they are specific.</p>
+        <p>Honest note about my own site: in Google Search Console on 2026-12-15, aifreelancekit.com had no listed queries yet for Canada, immigration, visa, lawyer or Toronto. That is exactly the gap this article and the sprint are built to close, with dated evidence instead of claims.</p>
+      </div>
+      <section className="mt-12 space-y-5 leading-[1.8] text-[#36423B]">
+        <h2 className="font-editorial text-3xl font-medium text-[#151D18]">How much does a consultation cost?</h2>
+        <p>This is the first hiring question. Public Toronto Farsi-speaking pages I checked on 2026-12-15 listed consultations around CAD 100 to 150, sometimes credited toward the retainer. The pages that rank show three things together: the price, the language, and the licence number. If your page hides all three, the client compares you with a practice that shows them.</p>
+        <h2 className="font-editorial text-3xl font-medium text-[#151D18]">Where is a Farsi-speaking RCIC in Toronto?</h2>
+        <p>Clients search “Farsi-speaking RCIC Toronto” and “وکیل مهاجرت تورنتو فارسی‌زبان” when they are ready to book. A single English sentence saying “Farsi spoken” does not answer that. They need a Persian page with services, city, credentials and a clear way to book.</p>
+        <h2 className="font-editorial text-3xl font-medium text-[#151D18]">My visa was refused. What now?</h2>
+        <p>«رفع ریجکتی ویزای کانادا» (fixing a Canada visa refusal) rose 60% in Iran Trends over 12 months, and «تمکن مالی ویزای کانادا» (proof of funds) rose 50%. Refused clients search for officer notes, reconsideration and Federal Court deadlines. A clear Persian page about refusals answers a scared client at the exact moment they need help.</p>
+        <h2 className="font-editorial text-3xl font-medium text-[#151D18]">What are the conditions for refugee protection?</h2>
+        <p>«شرایط پناهندگی در کانادا» is the top related search for refugee protection, even though the head term scores low. People ask who qualifies, how long it takes, and what a lawyer costs. Answer those questions plainly, in Persian, without promises about outcomes.</p>
+        <h2 className="font-editorial text-3xl font-medium text-[#151D18]">How much does immigration to Canada cost?</h2>
+        <p>«هزینه مهاجرت به کانادا» keeps rising. Clients separate government fees, proof of funds and legal fees in their heads, and they want each number explained. A page that splits the costs honestly earns the consultation.</p>
+        <h2 className="font-editorial text-3xl font-medium text-[#151D18]">Lawyer or RCIC: how do I check the licence?</h2>
+        <p>An RCIC is regulated by the CICC; a lawyer by a provincial law society. Put the licence number on the page and link to the register. Trust is a ranking signal for people first, and for AI answers second.</p>
+      </section>
+      <section className="mt-12">
+        <h2 className="font-editorial text-3xl font-medium">The defects that keep practices out of the answer</h2>
+        <div className="mt-7 space-y-4">{defects.map(([title, text], index) => (
+          <section key={title} className="rounded-2xl border border-[#E3E0D7] bg-white p-6"><h3 className="font-semibold">{index + 1}. {title}</h3><p className="mt-2 leading-relaxed text-[#4E5B53]">{text}</p></section>
+        ))}</div>
+      </section>
+      <section className="mt-12 space-y-5 leading-[1.8] text-[#36423B]">
+        <h2 className="font-editorial text-3xl font-medium text-[#151D18]">The 20-question test</h2>
+        <p>I test 20 fixed buyer questions in Persian and English, the questions above, in Google and AI answers. I save dated screenshots before and after fixes, so a practice sees evidence, not a sales claim. My own Persian proof: GoldenEstate.am ranked #1 organically on Google for «اجاره خانه در ارمنستان», checked 2026-12-12, and was cited in Google&apos;s AI Overview for the same query. Different market, same craft.</p>
+        <p>Start with <a className="font-semibold text-[#143625] underline underline-offset-4" href="/how-persian-speaking-clients-find-toronto-immigration-lawyers/">how Persian-speaking clients find Toronto immigration lawyers</a>, watch the <a className="font-semibold text-[#143625] underline underline-offset-4" href="https://youtube.com/shorts/ILo3ZFeaa3c">38-second video</a>, or read the <a className="font-semibold text-[#143625] underline underline-offset-4" href="https://dev.to/zhiwar_darogar_f972cbef4b/how-persian-speaking-clients-find-a-toronto-immigration-lawyer-in-google-and-ai-answers-5bdb">dev.to version</a>. Persian page: <a className="font-semibold text-[#143625] underline underline-offset-4" href="/fa/toronto-persian-immigration-ai-visibility/">نسخه فارسی صفحه فرود</a>.</p>
+      </section>
+      <section className="mt-12"><h2 className="font-editorial text-3xl font-medium">Questions</h2>
+        <div className="mt-7 divide-y divide-[#E3E0D7] border-y border-[#E3E0D7]">{searchFaqs.map(([q, a]) => (
+          <details key={q} className="py-5"><summary className="cursor-pointer font-semibold">{q}</summary><p className="mt-3 leading-relaxed text-[#4E5B53]">{a}</p></details>
+        ))}</div>
+      </section>
+      <aside className="mt-12 rounded-3xl bg-[#143625] p-7 text-white sm:p-9">
+        <h2 className="font-editorial text-3xl font-medium">Want your practice in these answers?</h2>
+        <p className="mt-3 leading-relaxed text-white/85">The Toronto Persian–English AI Visibility Sprint tests 20 buyer prompts, checks your Google profile and ships five page fixes in seven days after access. Founding price $199 for a maximum of five practices, then $349. No ranking guarantee; the guarantee is that the listed fixes ship.</p>
+        <a href="/toronto-persian-immigration-ai-visibility/" className="mt-6 inline-flex rounded-full bg-white px-7 py-3.5 font-semibold text-[#143625] transition hover:bg-[#EAF2EC]">See the Toronto visibility sprint</a>
+      </aside>
+    </div></article>
+  );
+}
+
+function BestLawyerArticleFa() {
+  return (
+    <article dir="rtl" lang="fa" className="py-12 lg:py-16"><div className="mx-auto max-w-[820px] px-6 sm:px-8">
+      <p className="text-sm font-bold text-[#2E6645]">برای وکیل‌ها و مشاوران مهاجرت تورنتو · بر اساس جستجوهای واقعی</p>
+      <p className="mt-3 text-sm"><a className="font-semibold underline underline-offset-4" href="/best-immigration-lawyer-toronto-persian-clients/">English version</a></p>
+      <h1 className="font-editorial mt-4 text-4xl font-medium leading-[1.5] sm:text-5xl">بهترین وکیل مهاجرت در تورنتو؛ مشتری فارسی‌زبان واقعاً چه چیزی جستجو می‌کند؟</h1>
+      <p className="mt-5 text-sm leading-[1.9] text-[#4E5B53]">نوشته <a className="font-semibold text-[#143625] underline underline-offset-4" href="/fa/author/zhiwar-darogar/">ژیوار دروگر</a> · وب‌سایت، سئو و هوش مصنوعی · ۱۵ دسامبر ۲۰۲۶</p>
+      <img src="/images/toronto-best-lawyer-search-cover.svg" alt="بهترین وکیل مهاجرت در تورنتو؛ مشتری فارسی‌زبان در حال جستجوی مهاجرت به کانادا و ویزای کانادا با موبایل و نمای تورنتو" className="mt-8 w-full rounded-3xl border border-[#E3E0D7]" />
+      <div className="mt-9 space-y-5 text-base leading-[2] text-[#36423B]">
+        <p>جستجوی «بهترین وکیل مهاجرت در تورنتو» به انگلیسی در یک سال گذشته ۴۰ درصد رشد کرده؛ این را ۱۵ دسامبر ۲۰۲۶ در گوگل ترندز دیدم. داخل کانادا مردم بیشتر به انگلیسی جستجو می‌کنند. اما مشتری فارسی‌زبان معمولاً از اینجا شروع نمی‌کند. اول مشکلش را به فارسی می‌نویسد.</p>
+        <p>در جستجوی جهانی ۱۲ ماه گذشته، «ویزای کانادا» ۴۷، «مهاجرت به کانادا» ۴۵ و Toronto immigration lawyer ‏۳۳ بود. «پناهندگی در کانادا» و «وکیل مهاجرت کانادا» هر کدام فقط ۱ بودند. این عددها نسبی‌اند و تعداد جستجو نیستند. نتیجه روشن است: مردم اول درباره ویزا و مهاجرت می‌پرسند، بعد سراغ وکیل می‌روند. سؤال‌های مرحله دوم هم خیلی مشخص‌اند.</p>
+        <p>یک نکته صادقانه درباره سایت خودم: ۱۵ دسامبر ۲۰۲۶ در سرچ کنسول گوگل، برای کانادا، مهاجرت، ویزا، وکیل و تورنتو هنوز هیچ جستجویی به سایتم نرسیده بود. دقیقاً همین خالی بودن را می‌خواهم با مدرک و تاریخ پر کنم، نه با ادعا.</p>
+      </div>
+      <section className="mt-12 space-y-5 leading-[2] text-[#36423B]">
+        <h2 className="font-editorial text-3xl font-medium leading-[1.5] text-[#151D18]">هزینه مشاوره چقدر است؟</h2>
+        <p>این اولین سؤال کسی است که می‌خواهد وقت بگیرد. در صفحه‌های فارسی تورنتو که ۱۵ دسامبر ۲۰۲۶ بررسی کردم، مشاوره حدود ۱۰۰ تا ۱۵۰ دلار کانادا بود و گاهی از مبلغ قرارداد کم می‌شد. صفحه‌هایی که رتبه می‌گیرند سه چیز را کنار هم نشان می‌دهند: قیمت، زبان مشاوره و شماره پروانه. اگر صفحه شما هر سه را پنهان کرده، مشتری شما را با دفتری مقایسه می‌کند که نشانشان می‌دهد.</p>
+        <h2 className="font-editorial text-3xl font-medium leading-[1.5] text-[#151D18]">مشاور فارسی‌زبان در تورنتو کجاست؟</h2>
+        <p>کسی که آماده گرفتن وقت است، «وکیل مهاجرت تورنتو فارسی‌زبان» را جستجو می‌کند. یک جمله انگلیسی که نوشته‌اید فارسی حرف می‌زنید، جواب این سؤال نیست. مشتری باید صفحه فارسی ببیند: چه خدمتی می‌دهید، کجا هستید و برای گرفتن وقت چه کار کند.</p>
+        <h2 className="font-editorial text-3xl font-medium leading-[1.5] text-[#151D18]">ویزایم رد شد؛ حالا چه کار کنم؟</h2>
+        <p>جستجوی «رفع ریجکتی ویزای کانادا» در ایران در یک سال گذشته ۶۰ درصد رشد کرده و «تمکن مالی ویزای کانادا» ۵۰ درصد. کسی که ریجکت شده دنبال نوت آفیسر، درخواست بازبینی و مهلت دادگاه فدرال می‌گردد. یک صفحه فارسی روشن درباره ریجکتی، درست همان لحظه‌ای به دادش می‌رسد که نگران است.</p>
+        <h2 className="font-editorial text-3xl font-medium leading-[1.5] text-[#151D18]">شرایط پناهندگی در کانادا چیست؟</h2>
+        <p>«شرایط پناهندگی در کانادا» پرتکرارترین جستجوی مربوط به پناهندگی است. مردم می‌پرسند چه کسی قبول می‌شود، چقدر طول می‌کشد و وکیل چقدر می‌گیرد. به این سؤال‌ها ساده و روشن جواب بدهید، بدون قول دادن درباره نتیجه پرونده.</p>
+        <h2 className="font-editorial text-3xl font-medium leading-[1.5] text-[#151D18]">مهاجرت به کانادا چقدر هزینه دارد؟</h2>
+        <p>جستجوی «هزینه مهاجرت به کانادا» همچنان در حال رشد است. مشتری هزینه دولتی، تمکن مالی و حق‌الزحمه وکیل را جدا جدا حساب می‌کند و می‌خواهد هر کدام را بفهمد. صفحه‌ای که هزینه‌ها را صادقانه جدا کند، وقت مشاوره را می‌گیرد.</p>
+        <h2 className="font-editorial text-3xl font-medium leading-[1.5] text-[#151D18]">وکیل یا مشاور RCIC؟ پروانه را چطور چک کنم؟</h2>
+        <p>مشاور RCIC زیر نظر CICC کار می‌کند و وکیل پروانه‌اش را از کانون وکلای استان می‌گیرد. شماره پروانه را روی صفحه بگذارید و به سایت رسمی لینک بدهید. اعتماد، اول برای آدم‌ها مهم است و بعد برای جواب هوش مصنوعی.</p>
+      </section>
+      <section className="mt-12">
+        <h2 className="font-editorial text-3xl font-medium leading-[1.5]">ایرادهایی که اسم دفتر شما را از جواب حذف می‌کند</h2>
+        <div className="mt-7 space-y-4">{defectsFa.map(([title, text], index) => (
+          <section key={title} className="rounded-2xl border border-[#E3E0D7] bg-white p-6"><h3 className="font-semibold leading-[1.9]">{index + 1}. {title}</h3><p className="mt-2 leading-[2] text-[#4E5B53]">{text}</p></section>
+        ))}</div>
+      </section>
+      <section className="mt-12 space-y-5 leading-[2] text-[#36423B]">
+        <h2 className="font-editorial text-3xl font-medium leading-[1.5] text-[#151D18]">تست ۲۰ سؤالی</h2>
+        <p>من ۲۰ سؤال ثابت مشتری را به فارسی و انگلیسی در گوگل و هوش مصنوعی امتحان می‌کنم؛ همان سؤال‌های بالا. از جواب‌ها با تاریخ عکس می‌گیرم، قبل و بعد از اصلاح‌ها. مدرک کار فارسی خودم: سایت GoldenEstate.am با جستجوی «اجاره خانه در ارمنستان» در گوگل اول شد و گوگل در جواب هوش مصنوعی خودش از آن نام برد؛ ۱۲ دسامبر ۲۰۲۶ بررسی کردم. بازارش فرق می‌کند، ولی کارش همان است.</p>
+        <p>اول این را بخوانید: <a className="font-semibold text-[#143625] underline underline-offset-4" href="/fa/how-persian-speaking-clients-find-toronto-immigration-lawyers/">مشتری فارسی‌زبان وکیلش را چطور پیدا می‌کند؟</a> ویدیوی کوتاه را هم ببینید: <a className="font-semibold text-[#143625] underline underline-offset-4" href="https://youtube.com/shorts/ILo3ZFeaa3c">ویدیوی ۳۸ ثانیه‌ای</a>. صفحه انگلیسی: <a className="font-semibold text-[#143625] underline underline-offset-4" href="/toronto-persian-immigration-ai-visibility/">English landing page</a>.</p>
+      </section>
+      <section className="mt-12"><h2 className="font-editorial text-3xl font-medium">سؤال‌هایی که شاید بپرسید</h2>
+        <div className="mt-7 divide-y divide-[#E3E0D7] border-y border-[#E3E0D7]">{searchFaqsFa.map(([q, a]) => (
+          <details key={q} className="py-5"><summary className="cursor-pointer font-semibold leading-[1.9]">{q}</summary><p className="mt-3 leading-[2] text-[#4E5B53]">{a}</p></details>
+        ))}</div>
+      </section>
+      <aside className="mt-12 rounded-3xl bg-[#143625] p-7 text-white sm:p-9">
+        <h2 className="font-editorial text-3xl font-medium leading-[1.5]">می‌خواهید اسم دفتر شما در این جواب‌ها باشد؟</h2>
+        <p className="mt-3 leading-[2] text-white/85">من ۲۰ سؤال واقعی مشتری را امتحان می‌کنم، پروفایل گوگل دفتر را چک می‌کنم و پنج ایراد مهم سایت را در هفت روز درست می‌کنم. برای پنج دفتر اول ۱۹۹ دلار است و بعد از آن ۳۴۹ دلار. قول رتبه نمی‌دهم؛ قولم این است که کارها انجام شود.</p>
+        <a href="/fa/toronto-persian-immigration-ai-visibility/" className="mt-6 inline-flex rounded-full bg-white px-7 py-3.5 font-semibold text-[#143625] transition hover:bg-[#EAF2EC]">صفحه فارسی را ببینید</a>
+      </aside>
+    </div></article>
+  );
+}

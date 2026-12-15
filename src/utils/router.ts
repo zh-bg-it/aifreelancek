@@ -8,7 +8,8 @@ export type AppRoute =
   | { type: 'author'; lang: 'en' | 'fa' }
   | { type: 'legal'; page: 'privacy' | 'terms' | 'disclosure' }
   | { type: 'toronto-visibility'; lang: 'en' | 'fa' }
-  | { type: 'toronto-visibility-article'; lang: 'en' | 'fa' };
+  | { type: 'toronto-visibility-article'; lang: 'en' | 'fa' }
+  | { type: 'best-lawyer-article'; lang: 'en' | 'fa' };
 
 export function normalizePath(pathname: string): string {
   const clean = pathname.split('?')[0].split('#')[0].trim().toLowerCase();
@@ -55,6 +56,14 @@ export function resolveRoute(pathname: string): AppRoute {
     return { type: 'toronto-visibility-article', lang: 'fa' };
   }
 
+  if (path === '/best-immigration-lawyer-toronto-persian-clients/') {
+    return { type: 'best-lawyer-article', lang: 'en' };
+  }
+
+  if (path === '/fa/best-immigration-lawyer-toronto-persian-clients/') {
+    return { type: 'best-lawyer-article', lang: 'fa' };
+  }
+
   if (path === '/privacy-policy/' || path === '/privacy/') {
     return { type: 'legal', page: 'privacy' };
   }
@@ -97,6 +106,10 @@ export function getPageTitle(route: AppRoute): string {
       return route.lang === 'fa'
         ? 'مهاجرت به کانادا؛ مشتری وکیلش را چطور پیدا می‌کند؟ | AI Freelance Kit'
         : 'How Persian-Speaking Clients Find Toronto Immigration Lawyers | AI Freelance Kit';
+    case 'best-lawyer-article':
+      return route.lang === 'fa'
+        ? 'بهترین وکیل مهاجرت در تورنتو؛ مشتری فارسی‌زبان چه جستجو می‌کند؟ | AI Freelance Kit'
+        : 'Best Immigration Lawyer in Toronto: What Persian-Speaking Clients Search | AI Freelance Kit';
     case 'legal': {
       const names = {
         privacy: 'Privacy Policy',
