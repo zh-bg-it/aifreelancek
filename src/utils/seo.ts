@@ -390,7 +390,7 @@ function getRouteSeoInner(
           audience: { '@type': 'Audience', audienceType: fa ? 'وکیل های مهاجرت و مشاوران RCIC' : 'Immigration lawyers and RCIC consultants' },
           offers: { '@type': 'Offer', price: '199', priceCurrency: 'USD', availability: 'https://schema.org/LimitedAvailability', url: canonicalUrl } },
         { '@type': 'FAQPage', inLanguage: fa ? 'fa' : 'en', mainEntity: fa ? [
-          { '@type': 'Question', name: 'قول می دهید در گوگل اول شویم یا هوش مصنوعی اسم ما را بیاورد؟', acceptedAnswer: { '@type': 'Answer', text: 'نه. قول من این است که کارهای مشخص شده در هفت روز انجام شود؛ اگر نشد، بقیه پول را نمی پردازید.' } },
+          { '@type': 'Question', name: 'قول می دهید در گوگل اول شویم یا هوش مصنوعی اسم ما را بیاورد؟', acceptedAnswer: { '@type': 'Answer', text: 'نه. قول من این است که کار های مشخص شده در هفت روز انجام شود؛ اگر نشد، بقیه پول را نمی پردازید.' } },
           { '@type': 'Question', name: 'قیمت چقدر است؟', acceptedAnswer: { '@type': 'Answer', text: 'برای پنج دفتر اول ۱۹۹ دلار است و بعد از آن ۳۴۹ دلار. نصف مبلغ را اول می پردازید.' } },
         ] : [
           { '@type': 'Question', name: 'Do you guarantee rankings or AI recommendations?', acceptedAnswer: { '@type': 'Answer', text: 'No. The guarantee is that the listed fixes are shipped within seven days after access and deposit, or the balance is waived.' } },
@@ -403,7 +403,7 @@ function getRouteSeoInner(
   if (route.type === 'toronto-visibility-article') {
     const fa = route.lang === 'fa';
     const description = fa
-      ? 'کسی که در گوگل می نویسد مهاجرت به کانادا یا پناهندگی در کانادا، وکیلش را چطور پیدا می کند؟ شش ایراد رایج در سایت دفترهای مهاجرت تورنتو.'
+      ? 'کسی که در گوگل می نویسد مهاجرت به کانادا یا پناهندگی در کانادا، وکیلش را چطور پیدا می کند؟ شش ایراد رایج در سایت دفتر های مهاجرت تورنتو.'
       : 'How Persian-speaking clients find Toronto immigration lawyers in Google and AI answers, and six visibility defects that keep Farsi-speaking practices out of the answer.';
     return {
       path, title, description, canonicalUrl, ogType: 'article', ogImage: defaultImage,
@@ -420,12 +420,12 @@ function getRouteSeoInner(
   if (route.type === 'best-lawyer-article') {
     const fa = route.lang === 'fa';
     const description = fa
-      ? 'به ترین وکیل مهاجرت در تورنتو؛ مشتری فارسی زبان واقعاً چه جستجو می کند؟ هزینه مشاوره، رفع ریجکتی ویزای کانادا، شرایط پناهندگی و تفاوت وکیل و RCIC، با عددهای گوگل ترندز.'
+      ? 'به ترین وکیل مهاجرت در تورنتو؛ مشتری فارسی زبان واقعاً چه جستجو می کند؟ هزینه مشاوره، رفع ریجکتی ویزای کانادا، شرایط پناهندگی و تفاوت وکیل و RCIC، با عدد های گوگل ترندز.'
       : 'Best immigration lawyer in Toronto: what Persian-speaking clients actually search. Consultation cost, Farsi-speaking RCIC, visa refusal, refugee conditions, with dated Google Trends data.';
     const faqs = fa ? [
       ['هزینه مشاوره مهاجرت در تورنتو چقدر است؟', 'در صفحه های فارسی تورنتو که ۱۵ دسامبر ۲۰۲۶ بررسی کردم، هزینه مشاوره حدود ۱۰۰ تا ۱۵۰ دلار کانادا بود.'],
       ['مشاور RCIC همان وکیل است؟', 'نه. RCIC زیر نظر CICC کار می کند و وکیل پروانه اش را از کانون وکلای استان می گیرد.'],
-      ['قول رتبه اول می دهید؟', 'نه. قول من انجام کارهای مشخص شده در هفت روز است.'],
+      ['قول رتبه اول می دهید؟', 'نه. قول من انجام کار های مشخص شده در هفت روز است.'],
     ] : [
       ['How much does a Toronto immigration consultation cost?', 'Public Toronto Farsi-speaking pages checked 2026-12-15 listed consultations around CAD 100 to 150.'],
       ['Is an RCIC a lawyer?', 'No. An RCIC is regulated by the CICC; a lawyer by a provincial law society.'],
