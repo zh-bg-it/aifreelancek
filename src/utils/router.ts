@@ -96,19 +96,19 @@ export function getPageTitle(route: AppRoute): string {
       return 'About & Editorial Method | AI Freelance Kit';
     case 'author':
       return route.lang === 'fa'
-        ? 'ژیوار دروگر | توسعه‌دهنده ارشد وب، متخصص سئو و اتوماسیون و پرامپت هوش مصنوعی'
+        ? 'ژیوار دروگر | توسعه دهنده ارشد وب، متخصص سئو و اتوماسیون و پرامپت هوش مصنوعی'
         : 'Zhiwar Darogar | Lead Web Developer, SEO & AI Automation & Prompt Specialist';
     case 'toronto-visibility':
       return route.lang === 'fa'
-        ? 'مهاجرت به کانادا؛ مشتری فارسی‌زبان اسم دفتر شما را پیدا می‌کند؟ | AI Freelance Kit'
+        ? 'مهاجرت به کانادا؛ مشتری فارسی زبان اسم دفتر شما را پیدا می کند؟ | AI Freelance Kit'
         : 'Persian AI Visibility for Toronto Immigration Lawyers & RCICs | AI Freelance Kit';
     case 'toronto-visibility-article':
       return route.lang === 'fa'
-        ? 'مهاجرت به کانادا؛ مشتری وکیلش را چطور پیدا می‌کند؟ | AI Freelance Kit'
+        ? 'مهاجرت به کانادا؛ مشتری وکیلش را چطور پیدا می کند؟ | AI Freelance Kit'
         : 'How Persian-Speaking Clients Find Toronto Immigration Lawyers | AI Freelance Kit';
     case 'best-lawyer-article':
       return route.lang === 'fa'
-        ? 'بهترین وکیل مهاجرت در تورنتو؛ مشتری فارسی‌زبان چه جستجو می‌کند؟ | AI Freelance Kit'
+        ? 'به ترین وکیل مهاجرت در تورنتو؛ مشتری فارسی زبان چه جستجو می کند؟ | AI Freelance Kit'
         : 'Best Immigration Lawyer in Toronto: What Persian-Speaking Clients Search | AI Freelance Kit';
     case 'legal': {
       const names = {
