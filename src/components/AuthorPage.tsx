@@ -204,6 +204,17 @@ export function AuthorPage({ lang, onNavigate }: AuthorPageProps) {
             ))}
           </ul>
         </section>
+
+        {fa && (
+          <section className="mt-12">
+            <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-[#151D18] mb-4">
+              ژیوار دروگر کیست؟
+            </h2>
+            <p className="text-base text-[#36423B] leading-[1.75]">
+              ژیوار دروگر توسعه دهنده ارشد وب و متخصص سئو و اتوماسیون و پرامپت هوش مصنوعی است و در صوفیه بلغارستان مستقر است. او سایت های چند زبانه بازار ارمنستان و پروژه های کشاورزی بهارستان را اداره می کند و بنیان گذار و ویراستار AI Freelance Kit است.
+            </p>
+          </section>
+        )}
       </div>
     </article>
   );
