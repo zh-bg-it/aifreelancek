@@ -235,6 +235,36 @@ export function SiteFooter({ onNavigate }: NavigationProps) {
             >
               Start with proposals
             </a>
+            <ul className="space-y-2 pt-2 text-sm">
+              <li>
+                <a
+                  href="/toronto-persian-immigration-ai-visibility/"
+                  onClick={linkClick('/toronto-persian-immigration-ai-visibility/')}
+                  className="text-[#C4D1C8] hover:text-[#FFFFFF] transition-colors"
+                >
+                  Toronto Persian AI Visibility Sprint
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/best-immigration-lawyer-toronto-persian-clients/"
+                  onClick={linkClick('/best-immigration-lawyer-toronto-persian-clients/')}
+                  className="text-[#C4D1C8] hover:text-[#FFFFFF] transition-colors"
+                >
+                  Best immigration lawyer in Toronto: Persian searches
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/fa/best-immigration-lawyer-toronto-persian-clients/"
+                  onClick={linkClick('/fa/best-immigration-lawyer-toronto-persian-clients/')}
+                  className="text-[#C4D1C8] hover:text-[#FFFFFF] transition-colors"
+                  lang="fa"
+                >
+                  بهترین وکیل مهاجرت در تورنتو
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 

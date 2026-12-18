@@ -30,6 +30,16 @@ export function TorontoVisibilityLanding({ lang = 'en' }: { lang?: 'en' | 'fa' }
   if (lang === 'fa') return <TorontoVisibilityLandingFa />;
   return (
     <article className="bg-[#F8F7F4] text-[#151D18]">
+      <header className="border-b border-[#E3E0D7]">
+        <div className="mx-auto flex max-w-[980px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-4 sm:px-8">
+          <a href="/" className="font-editorial text-lg font-semibold text-[#151D18]">AI Freelance Kit</a>
+          <nav aria-label="Toronto visibility" className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium text-[#36423B]">
+            <a className="hover:text-[#143625]" href="/how-persian-speaking-clients-find-toronto-immigration-lawyers/">How clients find Toronto lawyers</a>
+            <a className="hover:text-[#143625]" href="/best-immigration-lawyer-toronto-persian-clients/">Best lawyer: Persian searches</a>
+            <a className="hover:text-[#143625]" href="/author/zhiwar-darogar/">About the author</a>
+          </nav>
+        </div>
+      </header>
       <section className="mx-auto max-w-[980px] px-6 pb-16 pt-14 sm:px-8 lg:pb-24 lg:pt-20">
         <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#2E6645]">Toronto / GTA · Immigration lawyers &amp; RCICs</p>
         <p className="mt-3 text-sm"><a className="font-semibold underline underline-offset-4" href="/fa/toronto-persian-immigration-ai-visibility/">نسخه فارسی</a></p>
@@ -48,6 +58,7 @@ export function TorontoVisibilityLanding({ lang = 'en' }: { lang?: 'en' | 'fa' }
             <div key={item} className="rounded-2xl border border-[#E3E0D7] bg-white px-5 py-4 font-semibold">{item}</div>
           ))}
         </div>
+        <img src="/images/toronto-best-lawyer-search-cover.svg" alt="Persian-speaking clients searching مهاجرت به کانادا and ویزای کانادا for a Toronto immigration lawyer" className="mt-10 w-full rounded-3xl border border-[#E3E0D7]" width="1000" height="563" loading="lazy" />
       </section>
 
       <section className="bg-white py-16">
@@ -71,6 +82,7 @@ export function TorontoVisibilityLanding({ lang = 'en' }: { lang?: 'en' | 'fa' }
           I am <a className="font-semibold text-[#143625] underline underline-offset-4" href="/author/zhiwar-darogar/">Zhiwar Darogar</a>, a lead web developer, SEO and AI automation &amp; prompt specialist based in Sofia, Bulgaria. GoldenEstate.am ranked #1 organically on Google for «اجاره خانه در ارمنستان», «اجاره آپارتمان در ارمنستان» and «اجاره آپارتمان در ایروان» (#1 and #2 on the Yerevan query), and was cited in Google&apos;s AI Overview for the rent and buy queries, checked 2026-12-12. That is the same craft applied here: how Persian buyers actually ask, what the result page rewards, and which page signals must change.
         </p>
         <p className="mt-4"><a className="font-semibold text-[#143625] underline underline-offset-4" href="/how-persian-speaking-clients-find-toronto-immigration-lawyers/">Read how Persian-speaking clients find Toronto immigration lawyers →</a></p>
+        <p className="mt-2"><a className="font-semibold text-[#143625] underline underline-offset-4" href="/best-immigration-lawyer-toronto-persian-clients/">See what Persian-speaking clients actually search for a Toronto immigration lawyer →</a></p>
       </section>
 
       <section className="bg-[#143625] py-16 text-white">
@@ -121,6 +133,17 @@ export function TorontoVisibilityLanding({ lang = 'en' }: { lang?: 'en' | 'fa' }
           <div className="mt-7"><CtaButton /></div>
         </div>
       </section>
+      <footer className="border-t border-[#E3E0D7] py-8">
+        <div className="mx-auto flex max-w-[980px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 text-sm text-[#4E5B53] sm:px-8">
+          <p>© 2026 AI Freelance Kit · Zhiwar Darogar, Sofia, Bulgaria</p>
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-1 font-medium">
+            <a className="hover:text-[#143625]" href="/">Home</a>
+            <a className="hover:text-[#143625]" href="/about/">About</a>
+            <a className="hover:text-[#143625]" href="/privacy-policy/">Privacy</a>
+            <a className="hover:text-[#143625]" href="/terms/">Terms</a>
+          </nav>
+        </div>
+      </footer>
     </article>
   );
 }
@@ -147,7 +170,7 @@ export function TorontoVisibilityArticle({ lang = 'en' }: { lang?: 'en' | 'fa' }
         <p className="mt-5 text-sm text-[#4E5B53]">By <a className="font-semibold text-[#143625] underline underline-offset-4" href="/author/zhiwar-darogar/">Zhiwar Darogar</a> · Lead Web Developer, SEO &amp; AI Automation &amp; Prompt Specialist · Sofia, Bulgaria · Updated 2026-12-14</p>
 
         <div className="mt-9 space-y-5 text-base leading-[1.8] text-[#36423B]">
-          <p>A Persian-speaking client in the GTA rarely starts with your firm name. They start with the problem: a refused visitor visa, a work permit, sponsorship, or a parent who needs help in Persian. Increasingly, that first question goes to Google or an AI assistant, and the answer names a short list of practices.</p>
+          <p>A Persian-speaking client in the GTA rarely starts with your firm name. They start with the problem: a refused visitor visa, a work permit, sponsorship, or a parent who needs help in Persian. Increasingly, that first question goes to Google or an AI assistant, and the answer names a short list of practices. Whether the client needs an immigration lawyer or a licensed RCIC, the practice named first gets the call.</p>
           <p>If your website only mentions Farsi in English, the answer has very little to work with. The practice may be excellent and still be invisible at the exact moment the client chooses who to call.</p>
         </div>
 
@@ -166,6 +189,7 @@ export function TorontoVisibilityArticle({ lang = 'en' }: { lang?: 'en' | 'fa' }
         <section className="mt-12 space-y-5 leading-[1.8] text-[#36423B]">
           <h2 className="font-editorial text-3xl font-medium text-[#151D18]">Test the questions clients actually ask</h2>
           <p>Use fixed Persian and English prompts, record the date and engine, and save screenshots. Ask who can help with the service in Toronto, who speaks Persian, and which practice the answer recommends. Repeat the same wording after fixes. That turns AI visibility from a sales claim into dated evidence.</p>
+          <p>Start from <a className="font-semibold text-[#143625] underline underline-offset-4" href="/best-immigration-lawyer-toronto-persian-clients/">the questions Persian-speaking clients actually search</a> when they are ready to hire, then run those exact questions through Google and AI.</p>
           <p>This is the method behind my own Persian ranking proof: GoldenEstate.am ranked #1 organically on Google for «اجاره خانه در ارمنستان», «اجاره آپارتمان در ارمنستان» and «اجاره آپارتمان در ایروان» (#1 and #2 on the Yerevan query), and was cited in Google&apos;s AI Overview for the rent and buy queries, checked 2026-12-12. Different market, same lesson: Persian intent needs Persian pages, clean language signals and proof tied to exact queries.</p>
         </section>
 
@@ -199,6 +223,16 @@ const faqsFa = [
 function TorontoVisibilityLandingFa() {
   return (
     <article dir="rtl" lang="fa" className="bg-[#F8F7F4] text-[#151D18]">
+      <header className="border-b border-[#E3E0D7]">
+        <div className="mx-auto flex max-w-[980px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-4 sm:px-8">
+          <a href="/" className="font-editorial text-lg font-semibold text-[#151D18]">AI Freelance Kit</a>
+          <nav aria-label="دیده شدن در تورنتو" className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium text-[#36423B]">
+            <a className="hover:text-[#143625]" href="/fa/how-persian-speaking-clients-find-toronto-immigration-lawyers/">مشتری وکیلش را چطور پیدا می کند؟</a>
+            <a className="hover:text-[#143625]" href="/fa/best-immigration-lawyer-toronto-persian-clients/">بهترین وکیل مهاجرت در تورنتو</a>
+            <a className="hover:text-[#143625]" href="/fa/author/zhiwar-darogar/">درباره نویسنده</a>
+          </nav>
+        </div>
+      </header>
       <section className="mx-auto max-w-[980px] px-6 pb-16 pt-14 sm:px-8 lg:pb-24 lg:pt-20">
         <p className="text-sm font-bold text-[#2E6645]">تورنتو و اطرافش · وکیل و مشاور مهاجرت</p>
         <p className="mt-3 text-sm"><a className="font-semibold underline underline-offset-4" href="/toronto-persian-immigration-ai-visibility/">English version</a></p>
@@ -217,6 +251,7 @@ function TorontoVisibilityLandingFa() {
             <div key={item} className="rounded-2xl border border-[#E3E0D7] bg-white px-5 py-4 font-semibold">{item}</div>
           ))}
         </div>
+        <img src="/images/toronto-best-lawyer-search-cover.svg" alt="مشتری فارسی زبان در حال جستجوی مهاجرت به کانادا و ویزای کانادا برای پیدا کردن وکیل مهاجرت در تورنتو" className="mt-10 w-full rounded-3xl border border-[#E3E0D7]" width="1000" height="563" loading="lazy" />
       </section>
       <section className="bg-white py-16">
         <div className="mx-auto grid max-w-[980px] gap-10 px-6 sm:px-8 lg:grid-cols-2">
@@ -238,6 +273,7 @@ function TorontoVisibilityLandingFa() {
           من <a className="font-semibold text-[#143625] underline underline-offset-4" href="/fa/author/zhiwar-darogar/">ژیوار دروگر</a> هستم و در صوفیه بلغارستان مستقر هستم. وب سایت می سازم و روی سئو و کار های هوش مصنوعی کار می کنم. سایت GoldenEstate.am با جستجو های «اجاره خانه در ارمنستان»، «اجاره آپارتمان در ارمنستان» و «اجاره آپارتمان در ایروان» در گوگل اول شد؛ در جستجوی ایروان هم نتیجه اول و دوم مال همین سایت بود. گوگل در جواب هوش مصنوعی خودش هم از این سایت نام برد. این ها را ۱۲ دسامبر ۲۰۲۶ بررسی کردم. اینجا هم همان کار را می کنم: اول می بینم مشتری فارسی زبان واقعاً چه می نویسد، بعد سایت را طوری درست می کنم که جواب روشنی به همان سؤال بدهد.
         </p>
         <p className="mt-4"><a className="font-semibold text-[#143625] underline underline-offset-4" href="/fa/how-persian-speaking-clients-find-toronto-immigration-lawyers/">مشتری فارسی زبان وکیلش را چطور پیدا می کند؟ ←</a></p>
+        <p className="mt-2"><a className="font-semibold text-[#143625] underline underline-offset-4" href="/fa/best-immigration-lawyer-toronto-persian-clients/">ببینید مشتری فارسی زبان واقعاً چه چیزی برای وکیل مهاجرت تورنتو جستجو می کند ←</a></p>
       </section>
       <section className="bg-[#143625] py-16 text-white">
         <div className="mx-auto max-w-[980px] px-6 sm:px-8">
@@ -285,6 +321,17 @@ function TorontoVisibilityLandingFa() {
           <div className="mt-7"><CtaButton label="رزرو جای شروع" /></div>
         </div>
       </section>
+      <footer className="border-t border-[#E3E0D7] py-8">
+        <div className="mx-auto flex max-w-[980px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 text-sm text-[#4E5B53] sm:px-8">
+          <p>© ۲۰۲۶ AI Freelance Kit · ژیوار دروگر، صوفیه، بلغارستان</p>
+          <nav aria-label="پاصفحه" className="flex flex-wrap gap-x-5 gap-y-1 font-medium">
+            <a className="hover:text-[#143625]" href="/">خانه</a>
+            <a className="hover:text-[#143625]" href="/about/">درباره ما</a>
+            <a className="hover:text-[#143625]" href="/privacy-policy/">حریم خصوصی</a>
+            <a className="hover:text-[#143625]" href="/terms/">قوانین</a>
+          </nav>
+        </div>
+      </footer>
     </article>
   );
 }
@@ -326,6 +373,7 @@ function TorontoVisibilityArticleFa() {
         <section className="mt-12 space-y-5 leading-[2] text-[#36423B]">
           <h2 className="font-editorial text-3xl font-medium leading-[1.5] text-[#151D18]">همان سؤال هایی را بپرسید که مشتری می پرسد</h2>
           <p>یک فهرست ثابت از سؤال های فارسی و انگلیسی داشته باشید. مثلاً بپرسید برای «مهاجرت به کانادا» در تورنتو چه کسی فارسی حرف می زند، یا برای «پناهندگی در کانادا» کدام وکیل خوب است. تاریخ را بنویسید و از جواب عکس بگیرید. بعد از درست کردن سایت، دقیقاً همان سؤال ها را دوباره بپرسید. آن وقت معلوم می شود چه چیزی واقعاً عوض شده.</p>
+          <p>از <a className="font-semibold text-[#143625] underline underline-offset-4" href="/fa/best-immigration-lawyer-toronto-persian-clients/">سؤال هایی که مشتری فارسی زبان واقعاً برای گرفتن وکیل جستجو می کند</a> شروع کنید، بعد عین همان سؤال ها را در گوگل و هوش مصنوعی بپرسید.</p>
           <p>من خودم همین طور کار می کنم. سایت GoldenEstate.am با جستجو های «اجاره خانه در ارمنستان»، «اجاره آپارتمان در ارمنستان» و «اجاره آپارتمان در ایروان» در گوگل اول شد و در جستجوی ایروان نتیجه اول و دوم هم مال همین سایت بود. گوگل در جواب هوش مصنوعی خودش هم از آن نام برد. این ها را ۱۲ دسامبر ۲۰۲۶ بررسی کردم. کار شما با اجاره خانه فرق دارد، ولی اصل ماجرا یکی است: مشتری به فارسی می پرسد، پس سایت شما هم باید به فارسی جواب روشنی داشته باشد.</p>
         </section>
         <aside className="mt-12 rounded-3xl bg-[#143625] p-7 text-white sm:p-9">

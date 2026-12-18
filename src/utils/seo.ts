@@ -387,9 +387,9 @@ function getRouteSeoInner(
 
   if (route.type === 'toronto-visibility') {
     const fa = route.lang === 'fa';
-    const description = fa
-      ? 'برای وکیل ها و مشاوران مهاجرت تورنتو: ۲۰ سؤال واقعی مشتری درباره مهاجرت به کانادا و پناهندگی در کانادا را به فارسی و انگلیسی امتحان می کنم و پنج ایراد مهم سایت را در هفت روز درست می کنم. برای پنج دفتر اول ۱۹۹ دلار.'
-      : 'Seven-day Persian-English AI visibility sprint for Toronto/GTA immigration lawyers and RCICs: 20 buyer prompts, dated evidence, Google profile check and five shipped fixes. $199 founding.';
+    const description = trimDescription(fa
+      ? 'برای وکیل و مشاور مهاجرت تورنتو: ۲۰ سؤال واقعی مشتری را به فارسی و انگلیسی امتحان می کنم و پنج ایراد مهم سایت را در ۷ روز درست می کنم. ۱۹۹ دلار برای پنج دفتر اول.'
+      : '7-day Persian-English AI visibility sprint for Toronto immigration lawyers and RCICs: 20 buyer prompts, dated evidence, 5 shipped fixes. $199 founding.');
     return {
       path, title, description, canonicalUrl, ogType: 'website', ogImage: defaultImage,
       jsonLd: { '@context': 'https://schema.org', '@graph': [
@@ -405,32 +405,41 @@ function getRouteSeoInner(
           { '@type': 'Question', name: 'Do you guarantee rankings or AI recommendations?', acceptedAnswer: { '@type': 'Answer', text: 'No. The guarantee is that the listed fixes are shipped within seven days after access and deposit, or the balance is waived.' } },
           { '@type': 'Question', name: 'What is the price?', acceptedAnswer: { '@type': 'Answer', text: '$199 founding price for a maximum of five practices, then $349. A 50% deposit reserves a spot.' } },
         ] },
+        { '@type': 'BreadcrumbList', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: fa ? 'خانه' : 'Home', item: `${cleanOrigin}/` },
+          { '@type': 'ListItem', position: 2, name: fa ? 'دیده شدن در جستجوهای فارسی تورنتو' : 'Toronto Persian AI Visibility Sprint', item: canonicalUrl },
+        ] },
       ] },
     };
   }
 
   if (route.type === 'toronto-visibility-article') {
     const fa = route.lang === 'fa';
-    const description = fa
+    const description = trimDescription(fa
       ? 'کسی که در گوگل می نویسد مهاجرت به کانادا یا پناهندگی در کانادا، وکیلش را چطور پیدا می کند؟ شش ایراد رایج در سایت دفتر های مهاجرت تورنتو.'
-      : 'How Persian-speaking clients find Toronto immigration lawyers in Google and AI answers, and six visibility defects that keep Farsi-speaking practices out of the answer.';
+      : 'How Persian-speaking clients find Toronto immigration lawyers and RCICs in Google and AI answers, and the six defects that keep Farsi-speaking practices invisible.');
     return {
       path, title, description, canonicalUrl, ogType: 'article', ogImage: defaultImage,
       jsonLd: { '@context': 'https://schema.org', '@graph': [
         { '@type': 'Article', headline: fa ? 'کسی که می نویسد مهاجرت به کانادا، وکیلش را چطور پیدا می کند؟' : 'How Persian-speaking clients find Toronto immigration lawyers in Google and AI answers', description, image: defaultImage,
           author: { '@type': 'Person', name: fa ? 'ژیوار دروگر' : AUTHOR_NAME, alternateName: fa ? AUTHOR_NAME : 'ژیوار دروگر', url: `${cleanOrigin}${fa ? '/fa/author/zhiwar-darogar/' : '/author/zhiwar-darogar/'}` },
           publisher: { '@type': 'Organization', name: SITE_NAME, url: `${cleanOrigin}/` },
-          datePublished: '2026-12-14', dateModified: LAST_MOD_DATE,
+          datePublished: '2026-12-14', dateModified: '2026-12-18',
           mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl }, inLanguage: fa ? 'fa' : 'en-US' },
+        { '@type': 'BreadcrumbList', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: fa ? 'خانه' : 'Home', item: `${cleanOrigin}/` },
+          { '@type': 'ListItem', position: 2, name: fa ? 'دیده شدن در جستجوهای فارسی تورنتو' : 'Toronto Persian AI Visibility Sprint', item: `${cleanOrigin}${fa ? '/fa/toronto-persian-immigration-ai-visibility/' : '/toronto-persian-immigration-ai-visibility/'}` },
+          { '@type': 'ListItem', position: 3, name: fa ? 'مشتری وکیلش را چطور پیدا می کند؟' : 'How Persian Clients Find a Toronto Lawyer', item: canonicalUrl },
+        ] },
       ] },
     };
   }
 
   if (route.type === 'best-lawyer-article') {
     const fa = route.lang === 'fa';
-    const description = fa
-      ? 'به ترین وکیل مهاجرت در تورنتو؛ مشتری فارسی زبان واقعاً چه جستجو می کند؟ هزینه مشاوره، رفع ریجکتی ویزای کانادا، شرایط پناهندگی و تفاوت وکیل و RCIC، با عدد های گوگل ترندز.'
-      : 'Best immigration lawyer in Toronto: what Persian-speaking clients actually search. Consultation cost, Farsi-speaking RCIC, visa refusal, refugee conditions, with dated Google Trends data.';
+    const description = trimDescription(fa
+      ? 'بهترین وکیل مهاجرت در تورنتو؛ مشتری فارسی زبان چه جستجو می کند؟ هزینه مشاوره، ریجکتی ویزا، پناهندگی و تفاوت وکیل و RCIC، با داده گوگل ترندز.'
+      : 'What Persian-speaking clients search for a Toronto immigration lawyer: consultation cost, Farsi-speaking RCICs, visa refusals and refugee rules. Dated Trends data.');
     const faqs = fa ? [
       ['هزینه مشاوره مهاجرت در تورنتو چقدر است؟', 'در صفحه های فارسی تورنتو که ۱۵ دسامبر ۲۰۲۶ بررسی کردم، هزینه مشاوره حدود ۱۰۰ تا ۱۵۰ دلار کانادا بود.'],
       ['مشاور RCIC همان وکیل است؟', 'نه. RCIC زیر نظر CICC کار می کند و وکیل پروانه اش را از کانون وکلای استان می گیرد.'],
@@ -446,8 +455,13 @@ function getRouteSeoInner(
         { '@type': 'Article', headline: fa ? 'به ترین وکیل مهاجرت در تورنتو؛ مشتری فارسی زبان واقعاً چه چیزی جستجو می کند؟' : 'Best immigration lawyer in Toronto: what Persian-speaking clients actually search', description, image: `${cleanOrigin}/images/toronto-best-lawyer-search-cover.svg`,
           author: { '@type': 'Person', name: fa ? 'ژیوار دروگر' : AUTHOR_NAME, alternateName: fa ? AUTHOR_NAME : 'ژیوار دروگر', url: `${cleanOrigin}${fa ? '/fa/author/zhiwar-darogar/' : '/author/zhiwar-darogar/'}` },
           publisher: { '@type': 'Organization', name: SITE_NAME, url: `${cleanOrigin}/` },
-          datePublished: '2026-12-15', dateModified: '2026-12-15',
+          datePublished: '2026-12-15', dateModified: '2026-12-18',
           mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl }, inLanguage: fa ? 'fa' : 'en-US' },
+        { '@type': 'BreadcrumbList', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: fa ? 'خانه' : 'Home', item: `${cleanOrigin}/` },
+          { '@type': 'ListItem', position: 2, name: fa ? 'دیده شدن در جستجوهای فارسی تورنتو' : 'Toronto Persian AI Visibility Sprint', item: `${cleanOrigin}${fa ? '/fa/toronto-persian-immigration-ai-visibility/' : '/toronto-persian-immigration-ai-visibility/'}` },
+          { '@type': 'ListItem', position: 3, name: fa ? 'بهترین وکیل مهاجرت در تورنتو' : 'Best Immigration Lawyer in Toronto', item: canonicalUrl },
+        ] },
         { '@type': 'FAQPage', inLanguage: fa ? 'fa' : 'en', mainEntity: faqs.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
       ] },
     };

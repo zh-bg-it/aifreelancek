@@ -100,16 +100,16 @@ export function getPageTitle(route: AppRoute): string {
         : 'Zhiwar Darogar | Lead Web Developer, SEO & AI Automation & Prompt Specialist';
     case 'toronto-visibility':
       return route.lang === 'fa'
-        ? 'مهاجرت به کانادا؛ مشتری فارسی زبان اسم دفتر شما را پیدا می کند؟ | AI Freelance Kit'
-        : 'Persian AI Visibility for Toronto Immigration Lawyers & RCICs | AI Freelance Kit';
+        ? 'مهاجرت به کانادا؛ دیده شدن دفتر مهاجرت تورنتو | AI Freelance Kit'
+        : 'Persian AI Visibility for Toronto Lawyers | AI Freelance Kit';
     case 'toronto-visibility-article':
       return route.lang === 'fa'
         ? 'مهاجرت به کانادا؛ مشتری وکیلش را چطور پیدا می کند؟ | AI Freelance Kit'
-        : 'How Persian-Speaking Clients Find Toronto Immigration Lawyers | AI Freelance Kit';
+        : 'How Persian Clients Find a Toronto Lawyer | AI Freelance Kit';
     case 'best-lawyer-article':
       return route.lang === 'fa'
-        ? 'به ترین وکیل مهاجرت در تورنتو؛ مشتری فارسی زبان چه جستجو می کند؟ | AI Freelance Kit'
-        : 'Best Immigration Lawyer in Toronto: What Persian-Speaking Clients Search | AI Freelance Kit';
+        ? 'بهترین وکیل مهاجرت در تورنتو؛ مشتری فارسی زبان چه جستجو می کند؟'
+        : 'Best Immigration Lawyer in Toronto | AI Freelance Kit';
     case 'legal': {
       const names = {
         privacy: 'Privacy Policy',
