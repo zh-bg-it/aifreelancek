@@ -95,6 +95,18 @@ export const GUIDE_ARTICLES: Record<string, GuideArticleDetail> = {
           'Edit this draft so it reads like a calm, experienced solo freelancer writing a plain email to a founder. Cut total word count by 35%. Remove exclamation marks, hype adjectives, and throat-clearing openings.\n\nDRAFT:\n[paste draft here]',
       },
     ],
+    relatedGuides: [
+      {
+        slug: '/jasper-vs-copy-ai-vs-chatgpt-for-freelancers/',
+        anchor: 'Copy.ai vs ChatGPT for Freelancers',
+        note: 'Which tool fits proposal drafts and which fits client emails.',
+      },
+      {
+        slug: '/ai-prompts-for-unpaid-invoices/',
+        anchor: 'AI Prompts for Unpaid Invoices',
+        note: 'Calm follow up emails when an invoice is late.',
+      },
+    ],
     fieldChecklist: [
       'Audit the brief for hidden scope risks before promising a timeline.',
       'Never send raw model output—swap in at least one concrete observation from the client’s actual product.',
@@ -198,6 +210,13 @@ export const GUIDE_ARTICLES: Record<string, GuideArticleDetail> = {
         whenToUse: 'Use whenever a draft or proposal template feels bloated or overly formal.',
         prompt:
           'Rewrite this draft proposal to half its current word count. Preserve every concrete deliverable, date, and number. Delete all mission statements, buzzwords, and generic reassurance.\n\nDRAFT:\n[paste draft]',
+      },
+    ],
+    relatedGuides: [
+      {
+        slug: '/jasper-vs-copy-ai-vs-chatgpt-for-freelancers/',
+        anchor: 'Copy.ai vs ChatGPT for Freelancers',
+        note: 'A plain look at the tools behind the drafts.',
       },
     ],
     fieldChecklist: [
@@ -424,6 +443,18 @@ export const GUIDE_ARTICLES: Record<string, GuideArticleDetail> = {
           'Write a polite, firm 3-sentence email declining a free test project. Explain that I do not do unpaid spec work, and offer a small paid-pilot option ($[pilot fee], credited toward the full project if we move forward). Under 75 words.',
       },
     ],
+    relatedGuides: [
+      {
+        slug: '/ai-prompts-for-unpaid-invoices/',
+        anchor: 'AI Prompts for Unpaid Invoices',
+        note: 'Keep the same calm tone when payment is late.',
+      },
+      {
+        slug: '/jasper-vs-copy-ai-vs-chatgpt-for-freelancers/',
+        anchor: 'Copy.ai vs ChatGPT for Freelancers',
+        note: 'Draft the reply, then edit it in your own voice.',
+      },
+    ],
     fieldChecklist: [
       'Pause 30 minutes before replying to price pushback so tone stays completely matter-of-fact.',
       'Never negotiate against yourself—wait for a concrete budget number before proposing a lighter scope.',
@@ -460,6 +491,13 @@ export const GUIDE_ARTICLES: Record<string, GuideArticleDetail> = {
         whenToUse: 'Send after two unanswered follow-ups to trigger an honest reply or cleanly move on.',
         prompt:
           'Write a 2-sentence close-the-loop email for a prospect who hasn’t replied in 14 days about [project]. Tell them I’ll assume timing shifted and close their slot for this month—and they can reply anytime if it comes back up. Warm, zero passive-aggression, under 45 words.',
+      },
+    ],
+    relatedGuides: [
+      {
+        slug: '/ai-prompts-for-unpaid-invoices/',
+        anchor: 'AI Prompts for Unpaid Invoices',
+        note: 'When the follow up is about money, not the project.',
       },
     ],
     fieldChecklist: [
@@ -675,6 +713,18 @@ export const GUIDE_ARTICLES: Record<string, GuideArticleDetail> = {
         whenToUse: 'Match a client’s existing editorial style before drafting articles or landing copy.',
         prompt:
           'Before writing, analyze the 2 client writing samples below for average sentence length, formality, and words they avoid. Then draft [deliverable] matching that exact cadence. Ban marketing clichés.\n\nCLIENT SAMPLES:\n[paste 2 short paragraphs]\n\nBRIEF:\n[paste outline]',
+      },
+    ],
+    relatedGuides: [
+      {
+        slug: '/best-ai-tools-for-freelancers/',
+        anchor: 'Best AI Tools for Freelancers',
+        note: 'The wider short list for solo client work.',
+      },
+      {
+        slug: '/ai-prompts-for-freelance-proposal-writing/',
+        anchor: 'AI Prompts for Freelance Proposal Writing',
+        note: 'Use the winning tool on a real proposal.',
       },
     ],
     fieldChecklist: [
