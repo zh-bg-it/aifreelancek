@@ -35,6 +35,16 @@ RedirectMatch 301 ^/category/prompts/client-communication/feed/?$ /ai-prompts-fo
 RedirectMatch 301 ^/category/prompts/discovery-call/feed/?$ /ai-prompts-for-discovery-call/
 RedirectMatch 301 ^/category/(prompts|guides|uncategorized)/feed/?$ /
 RedirectMatch 301 ^/(.+)/feed/?$ /$1/
+# Old blog/tools URLs still getting Search Console impressions (2026-12-19)
+RedirectMatch 301 ^/blog/best-ai-tools-for-freelancers/?$ /best-ai-tools-for-freelancers/
+RedirectMatch 301 ^/tools/ai-proposal-writer/?$ /ai-prompts-for-freelance-proposal-writing/
+RedirectMatch 301 ^/blog/best-ai-proposal-generators/?$ /best-ai-proposal-generators/
+RedirectMatch 301 ^/blog/copy-ai-vs-chatgpt-for-freelancers/?$ /jasper-vs-copy-ai-vs-chatgpt-for-freelancers/
+RedirectMatch 301 ^/blog/upwork-cover-letter-examples/?$ /ai-prompts-for-upwork-cover-letter/
+RedirectMatch 301 ^/blog/how-to-write-a-freelance-proposal/?$ /ai-prompts-for-freelance-proposal-writing/
+RedirectMatch 301 ^/tools/freelance-invoice-generator/?$ /ai-prompts-for-unpaid-invoices/
+RedirectMatch 301 ^/tools/upwork-proposal-generator/?$ /ai-prompts-for-upwork-cover-letter/
+RedirectMatch 301 ^/blog/cold-email-templates-for-freelancers/?$ /ai-prompts-for-client-follow-up/
 # Gone for good: Complianz template CSS and the old WP REST API
 RedirectMatch 410 ^/wp-content/uploads/complianz/.*$
 RedirectMatch 410 ^/wp-json/.*$
