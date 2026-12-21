@@ -165,7 +165,7 @@ export default function App({ initialPath }: AppProps) {
         {route.type === 'best-lawyer-article' && <BestLawyerArticle lang={route.lang} />}
       </main>
 
-      {route.type !== 'toronto-visibility' && <SiteFooter onNavigate={navigate} />}
+      {route.type !== 'toronto-visibility' && route.type !== 'portfolio' && <SiteFooter onNavigate={navigate} />}
     </div>
   );
 }
