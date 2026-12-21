@@ -6,6 +6,21 @@ const evidence = [
   { query: "لوازم آزمایشگاهی در سنندج", meaning: "Laboratory supplies in Sanandaj", result: "Baharestangro.ir appeared on the first page and was named first among Sanandaj suppliers in Google AI Overview.", date: "Checked 2026-12-12" },
 ];
 
+const screenshots = [
+  ["goldenestate-6-month-performance", "Six month Search Console performance", "GoldenEstate.am in Google Search Console, 15 June to 14 December 2026: 10.3K clicks, 173K impressions, 6% average CTR and 8.6 average position."],
+  ["goldenestate-3-month-performance", "Recent three month performance", "The recent three months show 4.65K clicks, 70.4K impressions, 6.6% average CTR and 9.1 average position."],
+  ["goldenestate-top-queries", "Top ranking queries", "Buyer intent Persian queries at position 1.0, with 52.8% and 61.3% CTR on the two site search terms at the top of the table."],
+  ["goldenestate-top-pages", "Top performing landing pages", "Persian, English and Armenian category pages lead the traffic, with strong CTR on commercial and rental pages."],
+  ["goldenestate-insights-content", "Search Console Insights, last 28 days", "Insights recorded 1.25K clicks and 19.3K impressions in 28 days, with the Persian home and rental pages trending up."],
+  ["goldenestate-insights-top-queries", "Top queries leading to the site", "The top queries are Persian home buying and renting searches, led by the site search terms."],
+  ["goldenestate-insights-trending-queries", "Trending up queries", "Trending Persian queries gained clicks from a previous base of zero in the Insights comparison."],
+  ["goldenestate-generative-ai-features", "Generative AI search features", "In Google generative AI features the site earned 149 clicks from 1.64K impressions at 9.1% average CTR."],
+  ["goldenestate-generative-ai-pages", "Pages cited in AI search", "Rental, business and Persian home pages are among the pages surfaced in generative AI search."],
+  ["goldenestate-core-web-vitals", "Core Web Vitals on mobile", "Mobile Core Web Vitals show 1,350 good URLs, with zero poor and zero needing improvement."],
+  ["goldenestate-page-indexing", "Page indexing at scale", "Search Console shows about 16K indexed pages across the multilingual property site."],
+  ["goldenestate-indexing-reasons", "Indexing reasons in detail", "The detailed indexing report separates canonical alternates, redirects and old URLs from real errors, so fixes stay targeted."],
+];
+
 const sites = [
   ["GoldenEstate.am", "https://goldenestate.am", "I build and run the multilingual real estate platform, its listing pages, technical SEO, Persian content and automation. At the December 2026 check it carried about 1,034 sale listings and 914 rental listings."],
   ["GoldenSite.am", "https://www.goldensite.am", "I lead web development and write the main SEO and web design guides. I also build the prompt systems used for content and customer work."],
@@ -45,6 +60,25 @@ export function PortfolioPage({ onNavigate }: { onNavigate: (path: string, hash?
               </figure>
             ))}
           </div>
+        </section>
+
+        <section className="mt-14">
+          <h2 className="font-editorial text-3xl font-medium text-[#151D18]">GoldenEstate.am Search Console screenshots</h2>
+          <p className="mt-4 text-[#4E5B53] leading-relaxed">These are the actual screenshots from my GoldenEstate.am and GoldenSite.am SEO report, prepared on 17 December 2026. I run the site end to end, so the numbers below are the result of the same work described on this page: technical SEO, Persian landing pages, internal links, structured data and steady content fixes. Tap any screenshot to open it full size.</p>
+          <div className="mt-7 grid gap-4 sm:grid-cols-2">
+            {screenshots.map(([file, title, caption]) => (
+              <figure key={file} className="bg-white border border-[#E3E0D7] rounded-xl p-4 shadow-sm">
+                <a href={`/images/portfolio/${file}.svg`} target="_blank" rel="noopener noreferrer">
+                  <img src={`/images/portfolio/${file}.svg`} alt={`${title}. ${caption}`} loading="lazy" className="w-full rounded-lg border border-[#E3E0D7]" />
+                </a>
+                <figcaption className="mt-4">
+                  <span className="block font-semibold text-[#151D18]">{title}</span>
+                  <span className="mt-1 block text-sm leading-relaxed text-[#4E5B53]">{caption}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="mt-6 leading-relaxed text-[#36423B]">The same report covered a full technical audit of GoldenSite.am: all 212 multilingual URLs returned 200 OK, broken internal links and missing meta descriptions were fixed to zero, canonical, heading and JSON-LD errors were cleared, and average server response improved from 379 ms to 200 ms.</p>
         </section>
 
         <section className="mt-14">
