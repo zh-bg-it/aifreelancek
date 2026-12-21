@@ -1,0 +1,87 @@
+const evidence = [
+  { query: "اجاره خانه در ارمنستان", meaning: "Renting a home in Armenia", result: "GoldenEstate.am ranked #1 organically and was cited as a source in Google AI Overview.", date: "Checked 2026-12-12" },
+  { query: "اجاره آپارتمان در ارمنستان", meaning: "Renting an apartment in Armenia", result: "GoldenEstate.am ranked #1 organically.", date: "Checked 2026-12-12" },
+  { query: "اجاره آپارتمان در ایروان", meaning: "Renting an apartment in Yerevan", result: "GoldenEstate.am held positions #1 and #2.", date: "Checked 2026-12-12" },
+  { query: "خرید خانه در ارمنستان", meaning: "Buying a home in Armenia", result: "GoldenEstate.am was cited in Google AI Overview. I do not claim organic #1 for this query.", date: "Checked 2026-12-12" },
+  { query: "لوازم آزمایشگاهی در سنندج", meaning: "Laboratory supplies in Sanandaj", result: "Baharestangro.ir appeared on the first page and was named first among Sanandaj suppliers in Google AI Overview.", date: "Checked 2026-12-12" },
+];
+
+const sites = [
+  ["GoldenEstate.am", "https://goldenestate.am", "I build and run the multilingual real estate platform, its listing pages, technical SEO, Persian content and automation. At the December 2026 check it carried about 1,034 sale listings and 914 rental listings."],
+  ["GoldenSite.am", "https://www.goldensite.am", "I lead web development and write the main SEO and web design guides. I also build the prompt systems used for content and customer work."],
+  ["Govazdner.am", "https://govazdner.am", "I work on the classifieds marketplace end to end, from page structure and design to SEO and prompt systems."],
+  ["Iranian.am", "https://iranian.am", "I build the Persian community and classifieds portal, with its content structure, design and SEO."],
+  ["Baharestangro.ir", "https://baharestangro.ir", "I run the company site for laboratory, medical and agriculture products, including product pages, Persian content, prices and SEO."],
+  ["AI Freelance Kit", "https://aifreelancekit.com", "I founded and edit this site. I built 19 guides, the Prompt Workbench and the rate calculator, and I write the prompt systems from real work."],
+];
+
+const tools = ["WordPress", "HTML", "CSS", "JavaScript", "PHP", "MySQL", "Python", "GA4", "Google Search Console", "Ahrefs", "SEMrush", "Screaming Frog", "Elementor", "Claude Code", "Codex", "n8n", "LLM APIs", "MCP", "AI agents", "REST APIs", "Git and GitHub", "SQL"];
+
+export function PortfolioPage({ onNavigate }: { onNavigate: (path: string, hash?: string) => void }) {
+  return (
+    <article className="py-12 lg:py-16">
+      <div className="max-w-[920px] mx-auto px-6 sm:px-8">
+        <button type="button" onClick={() => onNavigate("/author/zhiwar-darogar/")} className="text-xs font-semibold text-[#143625] underline underline-offset-4">About me</button>
+        <header className="mt-8 pb-10 border-b border-[#E3E0D7]">
+          <p className="text-xs font-semibold text-[#2E6645] mb-3">Zhiwar Darogar</p>
+          <h1 className="font-editorial text-4xl sm:text-6xl font-medium tracking-tight text-[#151D18] leading-[1.08]">My portfolio, with the evidence beside it</h1>
+          <p className="mt-6 text-lg text-[#4E5B53] leading-relaxed">I am a lead web developer, SEO and AI automation and prompt specialist. I build live websites, fix their search structure, write the pages people actually search for, and connect the work to simple automation. This page shows the sites, the exact searches, the dates and the tools. I keep each claim tied to something you can open or check.</p>
+          <p className="mt-4 text-base text-[#4E5B53] leading-relaxed">I have owned technical SEO on a site with more than 500 pages for over two years. I have built five to ten SEO automations that still run, and I secured five to seven media placements through my own pitching in the last twelve months.</p>
+        </header>
+
+        <section className="mt-12">
+          <h2 className="font-editorial text-3xl font-medium text-[#151D18]">Ranking evidence</h2>
+          <p className="mt-4 text-[#4E5B53] leading-relaxed">These cards explain what the owner screenshots showed on 2026-12-12. Rankings can move by place, device and date, so I give the exact Persian query and the check date with every result. I do not turn an AI Overview mention into an organic ranking claim.</p>
+          <div className="mt-7 grid gap-4 sm:grid-cols-2">
+            {evidence.map((item) => (
+              <figure key={item.query} className="bg-white border border-[#E3E0D7] rounded-xl p-5 shadow-sm">
+                <figcaption className="text-xs font-semibold uppercase tracking-wide text-[#2E6645]">Screenshot evidence summary</figcaption>
+                <p dir="rtl" lang="fa" className="mt-4 text-xl font-semibold text-[#151D18]">{item.query}</p>
+                <p className="mt-1 text-sm text-[#4E5B53]">{item.meaning}</p>
+                <div className="mt-5 rounded-lg bg-[#F8F7F4] border border-[#E3E0D7] p-4">
+                  <p className="text-sm leading-relaxed text-[#36423B]">{item.result}</p>
+                  <p className="mt-3 text-xs font-semibold text-[#2E6645]">{item.date}</p>
+                </div>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-14">
+          <h2 className="font-editorial text-3xl font-medium text-[#151D18]">Sites I build and run</h2>
+          <p className="mt-4 text-[#4E5B53] leading-relaxed">My work on these sites goes past advice. I design pages, build features, fix technical problems, plan keywords, write or shape content, and keep the systems running.</p>
+          <div className="mt-7 space-y-4">
+            {sites.map(([name, url, text]) => (
+              <section key={name} className="bg-white border border-[#E3E0D7] rounded-xl p-5">
+                <a href={url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#143625] underline underline-offset-4">{name}</a>
+                <p className="mt-2 leading-relaxed text-[#36423B]">{text}</p>
+              </section>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-14">
+          <h2 className="font-editorial text-3xl font-medium text-[#151D18]">How I work</h2>
+          <div className="mt-6 space-y-5 leading-[1.8] text-[#36423B]">
+            <p>I start with the search itself. I check the words buyers use, the pages Google already rewards, and the answer an AI system can read without guessing. Then I fix the page that should win that search. That can mean a clearer title, a real service page in the buyer language, stronger internal links, cleaner schema, a visible phone route, or removing duplicate pages that split trust.</p>
+            <p>After the page work, I connect the repeat jobs. I write scripts and automations that call APIs, move data, prepare content and check pages. The point is simple. A small team should not spend every day on work a reliable system can do.</p>
+            <p>I also write. My guides on this site show how I turn real client problems into clear steps, prompts and checks. You can read the work before you hire me.</p>
+          </div>
+        </section>
+
+        <section className="mt-14">
+          <h2 className="font-editorial text-3xl font-medium text-[#151D18]">Tools I use</h2>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {tools.map((tool) => <li key={tool} className="rounded-full border border-[#D8D3C6] bg-white px-3 py-1.5 text-sm text-[#36423B]">{tool}</li>)}
+          </ul>
+        </section>
+
+        <section className="mt-14 rounded-xl bg-[#143625] p-6 text-white">
+          <h2 className="font-editorial text-3xl font-medium">Want this work on your site?</h2>
+          <p className="mt-3 leading-relaxed text-white/85">Send me your site and the search you want to win. I will look at the page, the keyword and the evidence before I suggest a fix.</p>
+          <a href="mailto:zhiwar@aifreelancekit.com" className="mt-5 inline-block rounded-full bg-white px-5 py-2.5 font-semibold text-[#143625]">zhiwar@aifreelancekit.com</a>
+        </section>
+      </div>
+    </article>
+  );
+}

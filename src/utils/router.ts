@@ -6,6 +6,7 @@ export type AppRoute =
   | { type: 'glossary' }
   | { type: 'about' }
   | { type: 'author'; lang: 'en' | 'fa' }
+  | { type: 'portfolio' }
   | { type: 'legal'; page: 'privacy' | 'terms' | 'disclosure' }
   | { type: 'toronto-visibility'; lang: 'en' | 'fa' }
   | { type: 'toronto-visibility-article'; lang: 'en' | 'fa' }
@@ -38,6 +39,10 @@ export function resolveRoute(pathname: string): AppRoute {
 
   if (path === '/fa/author/zhiwar-darogar/') {
     return { type: 'author', lang: 'fa' };
+  }
+
+  if (path === '/portfolio/') {
+    return { type: 'portfolio' };
   }
 
   if (path === '/toronto-persian-immigration-ai-visibility/') {
@@ -94,6 +99,8 @@ export function getPageTitle(route: AppRoute): string {
       return 'AI Glossary for Freelancers | AI Freelance Kit';
     case 'about':
       return 'About & Editorial Method | AI Freelance Kit';
+    case 'portfolio':
+      return 'Portfolio | Zhiwar Darogar';
     case 'author':
       return route.lang === 'fa'
         ? 'ژیوار دروگر | توسعه دهنده ارشد وب، متخصص سئو و اتوماسیون و پرامپت هوش مصنوعی'

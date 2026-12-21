@@ -36,6 +36,7 @@ export const ALL_STATIC_ROUTES: string[] = [
   '/about/',
   '/author/zhiwar-darogar/',
   '/fa/author/zhiwar-darogar/',
+  '/portfolio/',
   '/privacy-policy/',
   '/terms/',
   '/disclosure/',
@@ -67,6 +68,8 @@ export function getCanonicalPathForRoute(route: AppRoute): string {
       return '/about/';
     case 'author':
       return route.lang === 'fa' ? '/fa/author/zhiwar-darogar/' : '/author/zhiwar-darogar/';
+    case 'portfolio':
+      return '/portfolio/';
     case 'toronto-visibility':
       return route.lang === 'fa'
         ? '/fa/toronto-persian-immigration-ai-visibility/'
@@ -390,6 +393,25 @@ function getRouteSeoInner(
           },
         ],
       },
+    };
+  }
+
+  if (route.type === 'portfolio') {
+    const description = 'Portfolio of Zhiwar Darogar: live websites, dated Persian ranking evidence, SEO work, AI automation and the tools used on real projects.';
+    return {
+      path, title, description, canonicalUrl, ogType: 'website', ogImage: defaultImage,
+      jsonLd: { '@context': 'https://schema.org', '@graph': [
+        { '@type': 'ProfilePage', name: title, description, url: canonicalUrl, inLanguage: 'en', mainEntity: { '@id': `${cleanOrigin}/author/zhiwar-darogar/#person` } },
+        { '@type': 'Person', '@id': `${cleanOrigin}/author/zhiwar-darogar/#person`, name: AUTHOR_NAME, alternateName: 'ژیوار دروگر', url: `${cleanOrigin}/author/zhiwar-darogar/`, jobTitle: 'Lead Web Developer, SEO & AI Automation & Prompt Specialist' },
+        { '@type': 'ItemList', name: 'Websites built and run by Zhiwar Darogar', itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'GoldenEstate.am', url: 'https://goldenestate.am' },
+          { '@type': 'ListItem', position: 2, name: 'GoldenSite.am', url: 'https://www.goldensite.am' },
+          { '@type': 'ListItem', position: 3, name: 'Govazdner.am', url: 'https://govazdner.am' },
+          { '@type': 'ListItem', position: 4, name: 'Iranian.am', url: 'https://iranian.am' },
+          { '@type': 'ListItem', position: 5, name: 'Baharestangro.ir', url: 'https://baharestangro.ir' },
+          { '@type': 'ListItem', position: 6, name: 'AI Freelance Kit', url: `${cleanOrigin}/` },
+        ] },
+      ] },
     };
   }
 

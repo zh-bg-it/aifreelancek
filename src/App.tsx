@@ -14,6 +14,7 @@ import { GuideArticlePage } from './components/GuideArticlePage';
 import { GlossaryPage } from './components/GlossaryPage';
 import { AboutPage } from './components/AboutPage';
 import { AuthorPage } from './components/AuthorPage';
+import { PortfolioPage } from './components/PortfolioPage';
 import { LegalPage } from './components/LegalPage';
 import { BestLawyerArticle, TorontoVisibilityArticle, TorontoVisibilityLanding } from './components/TorontoVisibilityPages';
 
@@ -152,6 +153,8 @@ export default function App({ initialPath }: AppProps) {
         {route.type === 'about' && <AboutPage onNavigate={navigate} />}
 
         {route.type === 'author' && <AuthorPage lang={route.lang} onNavigate={navigate} />}
+
+        {route.type === 'portfolio' && <PortfolioPage onNavigate={navigate} />}
 
         {route.type === 'legal' && <LegalPage page={route.page} onNavigate={navigate} />}
 
