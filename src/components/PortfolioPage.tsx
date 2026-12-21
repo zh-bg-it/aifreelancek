@@ -7,18 +7,18 @@ const evidence = [
 ];
 
 const screenshots = [
-  ["goldenestate-6-month-performance", "Six month Search Console performance", "GoldenEstate.am in Google Search Console, 15 June to 14 December 2026: 10.3K clicks, 173K impressions, 6% average CTR and 8.6 average position."],
-  ["goldenestate-3-month-performance", "Recent three month performance", "The recent three months show 4.65K clicks, 70.4K impressions, 6.6% average CTR and 9.1 average position."],
-  ["goldenestate-top-queries", "Top ranking queries", "Buyer intent Persian queries at position 1.0, with 52.8% and 61.3% CTR on the two site search terms at the top of the table."],
-  ["goldenestate-top-pages", "Top performing landing pages", "Persian, English and Armenian category pages lead the traffic, with strong CTR on commercial and rental pages."],
-  ["goldenestate-insights-content", "Search Console Insights, last 28 days", "Insights recorded 1.25K clicks and 19.3K impressions in 28 days, with the Persian home and rental pages trending up."],
-  ["goldenestate-insights-top-queries", "Top queries leading to the site", "The top queries are Persian home buying and renting searches, led by the site search terms."],
-  ["goldenestate-insights-trending-queries", "Trending up queries", "Trending Persian queries gained clicks from a previous base of zero in the Insights comparison."],
-  ["goldenestate-generative-ai-features", "Generative AI search features", "In Google generative AI features the site earned 149 clicks from 1.64K impressions at 9.1% average CTR."],
-  ["goldenestate-generative-ai-pages", "Pages cited in AI search", "Rental, business and Persian home pages are among the pages surfaced in generative AI search."],
-  ["goldenestate-core-web-vitals", "Core Web Vitals on mobile", "Mobile Core Web Vitals show 1,350 good URLs, with zero poor and zero needing improvement."],
-  ["goldenestate-page-indexing", "Page indexing at scale", "Search Console shows about 16K indexed pages across the multilingual property site."],
-  ["goldenestate-indexing-reasons", "Indexing reasons in detail", "The detailed indexing report separates canonical alternates, redirects and old URLs from real errors, so fixes stay targeted."],
+  ["search-console-blurred-01", "Six month Search Console performance", "GoldenEstate.am in Google Search Console, 15 June to 14 December 2026: 10.3K clicks, 173K impressions, 6% average CTR and 8.6 average position."],
+  ["search-console-blurred-02", "Recent three month performance", "The recent three months show 4.65K clicks, 70.4K impressions, 6.6% average CTR and 9.1 average position."],
+  ["search-console-blurred-03", "Top ranking queries", "Buyer intent Persian queries at position 1.0, with 52.8% and 61.3% CTR on the two site search terms at the top of the table."],
+  ["search-console-blurred-04", "Top performing landing pages", "Persian, English and Armenian category pages lead the traffic, with strong CTR on commercial and rental pages."],
+  ["search-console-blurred-05", "Search Console Insights, last 28 days", "Insights recorded 1.25K clicks and 19.3K impressions in 28 days, with the Persian home and rental pages trending up."],
+  ["search-console-blurred-06", "Top queries leading to the site", "The top queries are Persian home buying and renting searches, led by the site search terms."],
+  ["search-console-blurred-07", "Trending up queries", "Trending Persian queries gained clicks from a previous base of zero in the Insights comparison."],
+  ["search-console-blurred-08", "Generative AI search features", "In Google generative AI features the site earned 149 clicks from 1.64K impressions at 9.1% average CTR."],
+  ["search-console-blurred-09", "Pages cited in AI search", "Rental, business and Persian home pages are among the pages surfaced in generative AI search."],
+  ["search-console-blurred-10", "Core Web Vitals on mobile", "Mobile Core Web Vitals show 1,350 good URLs, with zero poor and zero needing improvement."],
+  ["search-console-blurred-11", "Page indexing at scale", "Search Console shows about 16K indexed pages across the multilingual property site."],
+  ["search-console-blurred-12", "Indexing reasons in detail", "The detailed indexing report separates canonical alternates, redirects and old URLs from real errors, so fixes stay targeted."],
 ];
 
 const sites = [
