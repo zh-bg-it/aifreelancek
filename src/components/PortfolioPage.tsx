@@ -2,7 +2,7 @@ const evidence = [
   { query: "اجاره خانه در ارمنستان", meaning: "Renting a home in Armenia", result: "GoldenEstate.am ranked #1 organically and was cited as a source in Google AI Overview.", date: "Checked 2026-12-12" },
   { query: "اجاره آپارتمان در ارمنستان", meaning: "Renting an apartment in Armenia", result: "GoldenEstate.am ranked #1 organically.", date: "Checked 2026-12-12" },
   { query: "اجاره آپارتمان در ایروان", meaning: "Renting an apartment in Yerevan", result: "GoldenEstate.am held positions #1 and #2.", date: "Checked 2026-12-12" },
-  { query: "خرید خانه در ارمنستان", meaning: "Buying a home in Armenia", result: "GoldenEstate.am was cited in Google AI Overview. I do not claim organic #1 for this query.", date: "Checked 2026-12-12" },
+  { query: "خرید خانه در ارمنستان", meaning: "Buying a home in Armenia", result: "GoldenEstate.am ranked #2 organically and was cited as a source in Google AI Overview.", date: "Checked 2026-12-21" },
   { query: "لوازم آزمایشگاهی در سنندج", meaning: "Laboratory supplies in Sanandaj", result: "Baharestangro.ir appeared on the first page and was named first among Sanandaj suppliers in Google AI Overview.", date: "Checked 2026-12-12" },
 ];
 
