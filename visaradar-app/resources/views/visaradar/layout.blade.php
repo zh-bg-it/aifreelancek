@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@yield('title', 'ویزا رادار | فرصت‌های ویزا برای ایرانی‌ها')</title>
+<meta name="description" content="@yield('meta_description', 'ویزا رادار؛ معرفی فرصت‌های ویزا برای ایرانی‌ها: بورسیه، دعوتنامه کنفرانس و سمینار و ایونت‌های بین‌المللی. معرفی فرصت‌ها رایگان است.')">
+<style>
+  :root{ --y:#ffd500; --bg:#0a0a0a; --card:#141414; --line:#2a2a2a; --txt:#f5f5f0; --mut:#9a9a8f; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font-family:Tahoma,Arial,sans-serif;line-height:1.85}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:920px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line)}
+  .hd{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+  .logo{font-weight:900;font-size:20px}
+  .logo span{color:var(--y)}
+  .hd nav{font-size:14px;color:var(--mut)}
+  .hd nav a{margin-right:18px}
+  .hd nav a:hover{color:var(--y)}
+  .hero{padding:56px 0 32px;text-align:center}
+  .hero h1{font-size:clamp(28px,5vw,44px);margin:0 0 12px;line-height:1.5}
+  .hero h1 span{color:var(--y)}
+  .hero p{color:var(--mut);max-width:560px;margin:0 auto}
+  .cats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .cats span{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--mut)}
+  .cats span.on{background:var(--y);border-color:var(--y);color:#000;font-weight:bold}
+  section{padding:22px 0}
+  h2{font-size:20px;margin:0 0 16px}
+  h2 span{color:var(--y)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:block}
+  .card:hover{border-color:var(--y)}
+  .card .cat{font-size:12px;color:var(--y);font-weight:bold}
+  .card h3{margin:8px 0 6px;font-size:17px;line-height:1.7}
+  .card p{margin:0;color:var(--mut);font-size:14px}
+  .card .meta{margin-top:12px;font-size:12px;color:#777}
+  .lead{max-width:520px;margin:10px auto 0;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--y);border-radius:14px;padding:24px}
+  .lead h2{margin-bottom:4px}
+  .lead p{color:var(--mut);font-size:13px;margin:0 0 14px}
+  label{display:block;font-size:13px;margin:12px 0 4px}
+  input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#000;color:#fff;font-size:15px}
+  input:focus{outline:2px solid var(--y)}
+  button{width:100%;margin-top:16px;background:var(--y);color:#000;border:0;padding:12px;border-radius:999px;font-weight:bold;font-size:15px;cursor:pointer}
+  .note{font-size:11px;color:#777;text-align:center;margin-top:10px}
+  .ok{background:#151500;border:1px dashed var(--y);border-radius:10px;padding:10px;margin-top:12px;font-size:13px}
+  .err{background:#200d0d;border:1px dashed #a33;border-radius:10px;padding:10px;margin-top:12px;font-size:13px;color:#f2b8b8}
+  .article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+  .article h1{font-size:26px;margin:0 0 6px;line-height:1.6}
+  .article .meta{color:var(--mut);font-size:13px;margin-bottom:18px}
+  .article h2{font-size:18px;margin:24px 0 8px;color:var(--y)}
+  .article p{color:#ddd6c8;margin:0 0 12px;white-space:pre-line}
+  .back{color:var(--y);font-size:14px}
+  footer{border-top:1px solid var(--line);margin-top:52px;padding:20px 0 30px;color:var(--mut);font-size:13px;text-align:center}
+  footer b{color:var(--txt)}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+  <a class="logo" href="{{ route('visaradar.index') }}">ویزا<span>رادار</span></a>
+  <nav>
+    <a href="{{ route('visaradar.index') }}#opps">فرصت‌ها</a>
+    <a href="{{ route('visaradar.index') }}#lead">دریافت راهنما</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+@yield('content')
+</main>
+
+<footer>
+  <div class="wrap"><b>ویزا رادار</b> — فرصت‌های ویزا برای ایرانی‌ها: بورسیه، دعوتنامه، کنفرانس، سمینار</div>
+</footer>
+</body>
+</html>
