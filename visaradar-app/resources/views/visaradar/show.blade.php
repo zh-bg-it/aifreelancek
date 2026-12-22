@@ -2,6 +2,7 @@
 
 @section('title', $opportunity['title'] . ' | ویزا رادار')
 @section('meta_description', $opportunity['summary'])
+@section('canonical', 'https://aifreelancekit.com/visaradar/opportunities/' . $opportunity['slug'] . '/')
 
 @section('content')
   <section>
@@ -35,7 +36,7 @@
     <div class="grid">
       @foreach($opportunities as $opp)
         @if($opp['slug'] !== $opportunity['slug'])
-          <a class="card" href="index.php?path=opportunities/{{ $opp['slug'] }}">
+          <a class="card" href="opportunities/{{ $opp['slug'] }}/">
             <div class="cat">{{ $opp['category'] }}</div>
             <h3>{{ $opp['title'] }}</h3>
             <p>{{ $opp['summary'] }}</p>

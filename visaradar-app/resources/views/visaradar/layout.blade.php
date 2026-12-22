@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@yield('title', 'ویزا رادار | فرصت‌های ویزا برای ایرانی‌ها')</title>
 <meta name="description" content="@yield('meta_description', 'ویزا رادار؛ معرفی فرصت‌های ویزا برای ایرانی‌ها: بورسیه، دعوتنامه کنفرانس و سمینار و ایونت‌های بین‌المللی. معرفی فرصت‌ها رایگان است.')">
+<link rel="canonical" href="@yield('canonical', 'https://aifreelancekit.com/visaradar/')">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="ویزا رادار">
+<meta property="og:title" content="@yield('title', 'ویزا رادار | فرصت‌های ویزا برای ایرانی‌ها')">
+<meta property="og:description" content="@yield('meta_description', 'ویزا رادار؛ معرفی فرصت‌های ویزا برای ایرانی‌ها: بورسیه، دعوتنامه کنفرانس و سمینار و ایونت‌های بین‌المللی. معرفی فرصت‌ها رایگان است.')">
+<meta property="og:url" content="@yield('canonical', 'https://aifreelancekit.com/visaradar/')">
 <style>
   :root{ --y:#ffd500; --bg:#0a0a0a; --card:#141414; --line:#2a2a2a; --txt:#f5f5f0; --mut:#9a9a8f; }
   *{box-sizing:border-box}
