@@ -37,7 +37,7 @@ jobs:
           REMOTE_DIR: ${{ secrets.FTP_SERVER_DIR || 'htdocs/aifreelancekit.com/' }}
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq sshpass rsync
-          sshpass -e ssh -o StrictHostKeyChecking=no -o ConnectTimeout=15 -p 22 "$SSH_USER@$SSH_HOST" "mkdir -p $REMOTE_DIR && rm -rf ${REMOTE_DIR%/}/assets/aistudio"
+          sshpass -e ssh -o StrictHostKeyChecking=no -o ConnectTimeout=15 -p 22 "$SSH_USER@$SSH_HOST" "mkdir -p $REMOTE_DIR && rm -rf ${REMOTE_DIR%/}/assets/aistudio && rm -rf ${REMOTE_DIR%/}/visaradar/index.html"
           sshpass -e rsync -rlvz --omit-dir-times --no-times --no-perms --no-owner --no-group \
             --exclude='assets/aistudio' \
             -e "ssh -o StrictHostKeyChecking=no -o ConnectTimeout=15 -p 22" \
