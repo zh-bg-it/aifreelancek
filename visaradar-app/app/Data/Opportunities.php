@@ -15,7 +15,7 @@ class Opportunities
             [
                 'slug' => 'wordcamp-europe-2027-malaga',
                 'category' => 'کنفرانس · اسپانیا',
-                'title' => 'وردکمپ اروپا ۲۰۲۷ — مالاگا',
+                'title' => 'وردکمپ اروپا ۲۰۲۷ در مالاگا',
                 'summary' => '۲۷ تا ۲۹ مه ۲۰۲۷، مالاگا اسپانیا. بلیت ارزان ۵۰ یورو تا ۱۵ مارس.',
                 'meta' => '۲۷ تا ۲۹ مه ۲۰۲۷ · مالاگا، اسپانیا · FYCMA',
                 'external_url' => 'https://europe.wordcamp.org/2027/',
