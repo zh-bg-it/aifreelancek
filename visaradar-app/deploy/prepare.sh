@@ -1,3 +1,4 @@
+# TEMP DEBUG ENABLED FOR DIAGNOSIS
 #!/usr/bin/env bash
 set -u
 REMOTE_DIR="${1:?remote dir required}"
@@ -24,6 +25,7 @@ if ! grep -q '^APP_KEY=base64:' .env 2>/dev/null; then
   fi
 fi
 mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
+sed -i 's/^APP_DEBUG=false/APP_DEBUG=true/' .env || true
 chmod -R 775 storage bootstrap/cache || true
 grep -q '^APP_KEY=base64:' .env && echo "APP_KEY present" || echo "WARNING APP_KEY still missing"
 exit 0
