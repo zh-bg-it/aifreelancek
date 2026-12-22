@@ -42,3 +42,26 @@ jobs:
             --exclude='assets/aistudio' \
             -e "ssh -o StrictHostKeyChecking=no -o ConnectTimeout=15 -p 22" \
             ./dist/ "$SSH_USER@$SSH_HOST:$REMOTE_DIR"
+
+      - name: Setup PHP for VisaRadar
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, xml, bcmath, sqlite3
+
+      - name: Install VisaRadar dependencies
+        working-directory: visaradar-app
+        run: composer install --no-dev --optimize-autoloader --no-interaction
+
+      - name: Deploy VisaRadar (Laravel) to CloudPanel subfolder
+        env:
+          SSHPASS: ${{ secrets.FTP_PASSWORD }}
+          SSH_HOST: ${{ secrets.FTP_SERVER }}
+          SSH_USER: ${{ secrets.FTP_USERNAME }}
+          REMOTE_DIR: ${{ secrets.FTP_SERVER_DIR || 'htdocs/aifreelancekit.com/' }}
+        run: |
+          sshpass -e rsync -rlvz --omit-dir-times --no-times --no-perms --no-owner --no-group \
+            --exclude='.git' --exclude='.env' --exclude='storage/logs/*.log' \
+            -e "ssh -o StrictHostKeyChecking=no -o ConnectTimeout=15 -p 22" \
+            ./visaradar-app/ "$SSH_USER@$SSH_HOST:$REMOTE_DIR/visaradar-app/"
+          sshpass -e ssh -o StrictHostKeyChecking=no -o ConnectTimeout=15 -p 22 "$SSH_USER@$SSH_HOST" "mkdir -p $REMOTE_DIR/visaradar && rm -rf $REMOTE_DIR/visaradar/index.html && cp $REMOTE_DIR/visaradar-app/deploy/front-controller.php $REMOTE_DIR/visaradar/index.php && cp $REMOTE_DIR/visaradar-app/deploy/htaccess.txt $REMOTE_DIR/visaradar/.htaccess && cd $REMOTE_DIR/visaradar-app && if [ ! -f .env ]; then cp .env.example .env; PHPBIN=$(command -v php8.2 || command -v php8.3 || command -v php); $PHPBIN artisan key:generate --force; fi && mkdir -p storage/framework/cache storage/framework/sessions storage/framework/views bootstrap/cache"
