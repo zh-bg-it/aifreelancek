@@ -9,7 +9,7 @@ define('LARAVEL_START', microtime(true));
 // Laravel request URI before handling.
 if (isset($_GET['path']) && is_string($_GET['path'])) {
     $visaPath = ltrim($_GET['path'], '/');
-    $_SERVER['REQUEST_URI'] = '/index.php/' . $visaPath;
+    $_SERVER['REQUEST_URI'] = '/visaradar/index.php/' . $visaPath;
     $_SERVER['PATH_INFO'] = '/' . $visaPath;
     unset($_GET['path']);
 }
