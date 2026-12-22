@@ -2,15 +2,15 @@
 
 @section('content')
   <section class="hero">
-    <h1>فرصت‌های ویزا<br>برای <span>ایرانی‌ها</span></h1>
-    <p>بورسیه، دعوتنامه کنفرانس و سمینار، و ایونت‌هایی که مسیر سفر قانونی را باز می‌کنند. معرفی همه فرصت‌ها رایگان است.</p>
+    <h1>فرصت های ویزا<br>برای <span>ایرانی ها</span></h1>
+    <p>کنفرانس، بورسیه و دعوت نامه. هزینه، مهلت و شرط ها روشن.</p>
     <div class="cats">
-      <span class="on">همه فرصت‌ها</span><span>بورسیه</span><span>دعوتنامه</span><span>کنفرانس</span><span>سمینار</span>
+      <span class="on">همه فرصت ها</span><span>بورسیه</span><span>دعوت نامه</span><span>کنفرانس</span><span>سمینار</span>
     </div>
   </section>
 
   <section id="opps">
-    <h2>فرصت‌های <span>جدید</span></h2>
+    <h2>فرصت های <span>جدید</span></h2>
     <div class="grid">
       @foreach($opportunities as $opp)
         <a class="card" href="opportunities/{{ $opp['slug'] }}/">

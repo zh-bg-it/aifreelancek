@@ -6,7 +6,7 @@
 
 @section('content')
   <section>
-    <a class="back" href="{{ route('visaradar.index') }}#opps">← همه فرصت‌های ویزا</a>
+    <a class="back" href="{{ route('visaradar.index') }}#opps">← همه فرصت های ویزا</a>
     <article class="article" style="margin-top:14px">
       <div style="color:var(--y);font-weight:bold;font-size:13px">{{ $opportunity['category'] }}</div>
       <h1>{{ $opportunity['title'] }}</h1>
@@ -32,7 +32,7 @@
   </section>
 
   <section>
-    <h2>فرصت‌های <span>دیگر</span></h2>
+    <h2>فرصت های <span>دیگر</span></h2>
     <div class="grid">
       @foreach($opportunities as $opp)
         @if($opp['slug'] !== $opportunity['slug'])

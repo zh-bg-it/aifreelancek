@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>@yield('title', 'ویزا رادار | فرصت‌های ویزا برای ایرانی‌ها')</title>
-<meta name="description" content="@yield('meta_description', 'ویزا رادار؛ معرفی فرصت‌های ویزا برای ایرانی‌ها: بورسیه، دعوتنامه کنفرانس و سمینار و ایونت‌های بین‌المللی. معرفی فرصت‌ها رایگان است.')">
+<title>@yield('title', 'ویزا رادار | فرصت های ویزا برای ایرانی ها')</title>
+<meta name="description" content="@yield('meta_description', 'ویزا رادار؛ معرفی فرصت های ویزا برای ایرانی ها: بورسیه، دعوتنامه کنفرانس و سمینار و ایونت های بین المللی. معرفی فرصت ها رایگان است.')">
 <link rel="canonical" href="@yield('canonical', 'https://aifreelancekit.com/visaradar/')">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fa_IR">
 <meta property="og:site_name" content="ویزا رادار">
-<meta property="og:title" content="@yield('title', 'ویزا رادار | فرصت‌های ویزا برای ایرانی‌ها')">
-<meta property="og:description" content="@yield('meta_description', 'ویزا رادار؛ معرفی فرصت‌های ویزا برای ایرانی‌ها: بورسیه، دعوتنامه کنفرانس و سمینار و ایونت‌های بین‌المللی. معرفی فرصت‌ها رایگان است.')">
+<meta property="og:title" content="@yield('title', 'ویزا رادار | فرصت های ویزا برای ایرانی ها')">
+<meta property="og:description" content="@yield('meta_description', 'ویزا رادار؛ معرفی فرصت های ویزا برای ایرانی ها: بورسیه، دعوتنامه کنفرانس و سمینار و ایونت های بین المللی. معرفی فرصت ها رایگان است.')">
 <meta property="og:url" content="@yield('canonical', 'https://aifreelancekit.com/visaradar/')">
 <style>
   :root{ --y:#ffd500; --bg:#0a0a0a; --card:#141414; --line:#2a2a2a; --txt:#f5f5f0; --mut:#9a9a8f; }
@@ -66,7 +66,7 @@
 <header><div class="wrap hd">
   <a class="logo" href="{{ route('visaradar.index') }}">ویزا<span>رادار</span></a>
   <nav>
-    <a href="{{ route('visaradar.index') }}#opps">فرصت‌ها</a>
+    <a href="{{ route('visaradar.index') }}#opps">فرصت ها</a>
     <a href="{{ route('visaradar.index') }}#lead">دریافت راهنما</a>
   </nav>
 </div></header>
@@ -76,7 +76,7 @@
 </main>
 
 <footer>
-  <div class="wrap"><b>ویزا رادار</b> — فرصت‌های ویزا برای ایرانی‌ها: بورسیه، دعوتنامه، کنفرانس، سمینار</div>
+  <div class="wrap"><b>ویزا رادار</b> — کنفرانس، بورسیه، دعوت نامه، سمینار</div>
 </footer>
 </body>
 </html>
