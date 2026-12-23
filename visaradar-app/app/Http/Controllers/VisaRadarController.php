@@ -65,8 +65,11 @@ class VisaRadarController extends Controller
             ]);
         }
 
-        return back()
-            ->with('lead_done', true)
-            ->with('status', 'درخواست شما ثبت شد. راهنمای مدارک به ایمیل شما فرستاده می شود.');
+        // No session cookie behind the front controller, so render the
+        // success state directly instead of flashing it to the session.
+        return view('visaradar.index', [
+            'opportunities' => Opportunities::all(),
+            'lead_done' => true,
+        ]);
     }
 }

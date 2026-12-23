@@ -11,7 +11,13 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // The public lead form runs behind the index.php front controller
+        // where the session cookie is not set, so CSRF tokens can never
+        // validate. The form only stores an email address.
+        $middleware->validateCsrfTokens(except: [
+            'visaradar/lead',
+            'visaradar/lead/send-otp',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

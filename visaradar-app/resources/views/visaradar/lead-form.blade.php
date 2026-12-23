@@ -1,7 +1,7 @@
-@if(session('lead_done'))
+@if(session('lead_done') || ($lead_done ?? false))
   <div class="ok">درخواست شما ثبت شد. راهنمای مدارک به ایمیل شما فرستاده می شود.</div>
 @else
-  <form class="lead" id="lead" method="post" action="{{ route('visaradar.lead.store') }}">
+  <form class="lead" id="lead" method="post" action="index.php?path=visaradar/lead">
     @csrf
     @if($opportunitySlug ?? null)
       <input type="hidden" name="opportunity_slug" value="{{ $opportunitySlug }}">
@@ -13,7 +13,7 @@
     <label for="email">ایمیل</label>
     <input id="email" name="email" type="email" placeholder="you@email.com" value="{{ old('email') }}" required>
     <label for="mobile">شماره موبایل (اختیاری)</label>
-    <input id="mobile" name="mobile" inputmode="tel" placeholder="09xxxxxxxxx" value="{{ old('mobile') }}">
+    <input id="mobile" name="mobile" inputmode="tel" pattern="09[0-9]{9}" title="شماره موبایل با 09 شروع می شود و 11 رقم است" placeholder="09xxxxxxxxx" value="{{ old('mobile') }}">
     <button type="submit">ثبت درخواست راهنما</button>
     <div class="note">صدور ویزا تضمینی نیست. راهنما فقط مدارک و مسیر درست را توضیح می دهد.</div>
   </form>
