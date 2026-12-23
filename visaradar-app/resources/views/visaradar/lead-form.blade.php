@@ -7,7 +7,7 @@
       <input type="hidden" name="opportunity_slug" value="{{ $opportunitySlug }}">
     @endif
     <h2>قدم ها و مدارک را بگیر</h2>
-    <p>ایمیل را بگذار تا قدم ها، مدارک و لینک رسمی برایت فرستاده شود. شماره موبایل اختیاری است.</p>
+    <p>ایمیل را بگذار تا قدم ها و مدارک برایت فرستاده شود. شماره موبایل اختیاری است.</p>
     @error('email')<div class="err">{{ $message }}</div>@enderror
     @error('mobile')<div class="err">{{ $message }}</div>@enderror
     <label for="email">ایمیل</label>
