@@ -406,8 +406,8 @@ function getRouteSeoInner(
         { '@type': 'ItemList', name: 'Websites built and run by Zhiwar Darogar', itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'A multilingual real estate platform in Armenia' },
           { '@type': 'ListItem', position: 2, name: 'A web agency site' },
-          { '@type': 'ListItem', position: 3, name: 'Govazdner.am', url: 'https://govazdner.am' },
-          { '@type': 'ListItem', position: 4, name: 'Iranian.am', url: 'https://iranian.am' },
+          { '@type': 'ListItem', position: 3, name: 'A classifieds marketplace' },
+          { '@type': 'ListItem', position: 4, name: 'A Persian community and classifieds portal' },
           { '@type': 'ListItem', position: 5, name: 'Baharestangro.ir', url: 'https://baharestangro.ir' },
           { '@type': 'ListItem', position: 6, name: 'AI Freelance Kit', url: `${cleanOrigin}/` },
         ] },
