@@ -29,6 +29,22 @@ class VisaRadarController extends Controller
         ]);
     }
 
+    public function leadsList(Request )
+    {
+        abort_unless(hash_equals('643db1ddb1ff2e1d56d46eadf409fe93', (string) ->query('key', '')), 404);
+
+        try {
+             = Lead::latest()->limit(200)->get(['email', 'mobile', 'opportunity_slug', 'created_at']);
+        } catch (\Throwable ) {
+             = collect();
+        }
+
+         = ->map(fn () => ->created_at.' | '.->email.' | '.->mobile.' | '.->opportunity_slug);
+
+        return response(->implode("
+"), 200, ['Content-Type' => 'text/plain; charset=utf-8']);
+    }
+
     /**
      * Store a lead directly: email required, mobile optional.
      * There is no SMS provider connected yet, so no OTP code is promised

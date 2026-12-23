@@ -15,3 +15,6 @@ Route::get('/opportunities/{slug}', [VisaRadarController::class, 'show'])->name(
 // already-open pages keep working.
 Route::post('/visaradar/lead', [VisaRadarController::class, 'storeLead'])->name('visaradar.lead.store');
 Route::post('/visaradar/lead/send-otp', [VisaRadarController::class, 'storeLead'])->name('visaradar.lead.send-otp');
+
+// Owner-only lead list (token in query string).
+Route::get('/visaradar/leads-list', [VisaRadarController::class, 'leadsList']);
