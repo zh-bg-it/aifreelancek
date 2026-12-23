@@ -12,18 +12,18 @@
       <h1>{{ $opportunity['title'] }}</h1>
       <div class="meta">{{ $opportunity['meta'] }}</div>
 
-      @foreach($opportunity['sections'] as $section)
+      @foreach(array_slice($opportunity['sections'], 0, -1) as $section)
         <h2>{{ $section['heading'] }}</h2>
         @foreach(preg_split("/\n\s*\n/", $section['body']) as $paragraph)
           <p>{{ trim($paragraph) }}</p>
         @endforeach
       @endforeach
 
-      @if(!empty($opportunity['external_url']))
-        <p style="margin-top:18px">
-          <a class="back" href="{{ $opportunity['external_url'] }}" target="_blank" rel="noopener">سایت رسمی این فرصت ↗</a>
-        </p>
-      @endif
+      <div class="locked">
+        <h2>{{ end($opportunity['sections'])['heading'] }}</h2>
+        <p>قدم ها، مدارک کامل و لینک رسمی را بعد از ثبت ایمیل برایت می فرستیم و راهنمایی می کنیم.</p>
+        <a class="lockbtn" href="#lead">ایمیل را بگذار و بگیر</a>
+      </div>
     </article>
   </section>
 

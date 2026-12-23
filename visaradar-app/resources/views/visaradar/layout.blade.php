@@ -62,6 +62,9 @@
   .article h2{font-size:18px;margin:24px 0 8px;color:var(--y)}
   .article p{color:#ddd6c8;margin:0 0 12px;white-space:pre-line}
   .back{color:var(--y);font-size:14px}
+  .locked{border:1px dashed var(--y);border-radius:14px;padding:20px;margin-top:24px;text-align:center}
+  .locked p{color:var(--mut)}
+  .lockbtn{display:inline-block;background:var(--y);color:#000;font-weight:800;border-radius:999px;padding:10px 26px;margin-top:8px}
   footer{border-top:1px solid var(--line);margin-top:52px;padding:20px 0 30px;color:var(--mut);font-size:13px;text-align:center}
   footer b{color:var(--txt)}
 </style>

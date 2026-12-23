@@ -1,13 +1,13 @@
 @if(session('lead_done') || ($lead_done ?? false))
-  <div class="ok">درخواست شما ثبت شد.</div>
+  <div class="ok">درخواست شما ثبت شد. راهنمایی برایت فرستاده می شود.</div>
 @else
   <form class="lead" id="lead" method="post" action="index.php?path=visaradar/lead">
     @csrf
     @if($opportunitySlug ?? null)
       <input type="hidden" name="opportunity_slug" value="{{ $opportunitySlug }}">
     @endif
-    <h2>فرصت های تازه را بگیر</h2>
-    <p>ایمیل را بگذار تا در فهرست فرصت های تازه باشی. شماره موبایل اختیاری است.</p>
+    <h2>قدم ها و مدارک را بگیر</h2>
+    <p>ایمیل را بگذار تا قدم ها، مدارک و لینک رسمی برایت فرستاده شود. شماره موبایل اختیاری است.</p>
     @error('email')<div class="err">{{ $message }}</div>@enderror
     @error('mobile')<div class="err">{{ $message }}</div>@enderror
     <label for="email">ایمیل</label>
