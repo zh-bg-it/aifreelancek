@@ -72,7 +72,8 @@ class VisaRadarController extends Controller
             Mail::raw(
                 "ایمیل: {$data['email']}\nموبایل: ".($data['mobile'] ?? '-')."\nفرصت: ".($data['opportunity_slug'] ?? '-'),
                 function ($message) {
-                    $message->to(env('VISARADAR_LEAD_EMAIL', 'zhiwar@aifreelancekit.com'))
+                    $message->from('noreply@aifreelancekit.com', 'VisaRadar')
+                        ->to(env('VISARADAR_LEAD_EMAIL', 'zhiwar@aifreelancekit.com'))
                         ->subject('ثبت نام جدید در ویزا رادار');
                 }
             );
