@@ -404,8 +404,8 @@ function getRouteSeoInner(
         { '@type': 'ProfilePage', name: title, description, url: canonicalUrl, inLanguage: 'en', mainEntity: { '@id': `${cleanOrigin}/author/zhiwar-darogar/#person` } },
         { '@type': 'Person', '@id': `${cleanOrigin}/author/zhiwar-darogar/#person`, name: AUTHOR_NAME, alternateName: 'ژیوار دروگر', url: `${cleanOrigin}/author/zhiwar-darogar/`, jobTitle: 'Lead Web Developer, SEO & AI Automation & Prompt Specialist' },
         { '@type': 'ItemList', name: 'Websites built and run by Zhiwar Darogar', itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'GoldenEstate.am', url: 'https://goldenestate.am' },
-          { '@type': 'ListItem', position: 2, name: 'GoldenSite.am', url: 'https://www.goldensite.am' },
+          { '@type': 'ListItem', position: 1, name: 'A multilingual real estate platform in Armenia' },
+          { '@type': 'ListItem', position: 2, name: 'A web agency site' },
           { '@type': 'ListItem', position: 3, name: 'Govazdner.am', url: 'https://govazdner.am' },
           { '@type': 'ListItem', position: 4, name: 'Iranian.am', url: 'https://iranian.am' },
           { '@type': 'ListItem', position: 5, name: 'Baharestangro.ir', url: 'https://baharestangro.ir' },
