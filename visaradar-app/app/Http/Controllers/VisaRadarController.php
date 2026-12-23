@@ -35,7 +35,7 @@ class VisaRadarController extends Controller
 
         try {
              = Lead::latest()->limit(200)->get(['email', 'mobile', 'opportunity_slug', 'created_at']);
-        } catch (\Throwable ) {
+        } catch (\Throwable $e) {
              = collect();
         }
 
