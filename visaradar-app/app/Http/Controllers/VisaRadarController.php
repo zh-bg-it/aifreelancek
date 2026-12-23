@@ -6,6 +6,7 @@ use App\Data\Opportunities;
 use App\Models\Lead;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 
 class VisaRadarController extends Controller
 {
@@ -63,6 +64,20 @@ class VisaRadarController extends Controller
                 'opportunity' => $data['opportunity_slug'] ?? null,
                 'error' => $e->getMessage(),
             ]);
+        }
+
+        // Notify the owner about every new lead by email.
+        try {
+            config(['mail.default' => 'sendmail']);
+            Mail::raw(
+                "ایمیل: {$data['email']}\nموبایل: ".($data['mobile'] ?? '-')."\nفرصت: ".($data['opportunity_slug'] ?? '-'),
+                function ($message) {
+                    $message->to(env('VISARADAR_LEAD_EMAIL', 'zhiwar@aifreelancekit.com'))
+                        ->subject('ثبت نام جدید در ویزا رادار');
+                }
+            );
+        } catch (\Throwable $e) {
+            Log::warning('VisaRadar lead email failed', ['error' => $e->getMessage()]);
         }
 
         // No session cookie behind the front controller, so render the
