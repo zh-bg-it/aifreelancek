@@ -24,8 +24,8 @@ const screenshots = [
 const sites = [
   ["A multilingual real estate platform in Armenia", "", "I build and run the platform, its listing pages, technical SEO, Persian content and automation. At the December 2026 check it carried about 1,034 sale listings and 914 rental listings."],
   ["A web agency site", "", "I lead web development and write the main SEO and web design guides. I also build the prompt systems used for content and customer work."],
-  ["Govazdner.am", "https://govazdner.am", "I work on the classifieds marketplace end to end, from page structure and design to SEO and prompt systems."],
-  ["Iranian.am", "https://iranian.am", "I build the Persian community and classifieds portal, with its content structure, design and SEO."],
+  ["A classifieds marketplace", "", "I work on the classifieds marketplace end to end, from page structure and design to SEO and prompt systems."],
+  ["A Persian community and classifieds portal", "", "I build the Persian community and classifieds portal, with its content structure, design and SEO."],
   ["Baharestangro.ir", "https://baharestangro.ir", "I run the company site for laboratory, medical and agriculture products, including product pages, Persian content, prices and SEO."],
   ["AI Freelance Kit", "https://aifreelancekit.com", "I founded and edit this site. I built 19 guides, the Prompt Workbench and the rate calculator, and I write the prompt systems from real work."],
 ];
