@@ -29,20 +29,19 @@ class VisaRadarController extends Controller
         ]);
     }
 
-    public function leadsList(Request )
+    public function leadsList(Request $request)
     {
-        abort_unless(hash_equals('643db1ddb1ff2e1d56d46eadf409fe93', (string) ->query('key', '')), 404);
+        abort_unless(hash_equals('643db1ddb1ff2e1d56d46eadf409fe93', (string) $request->query('key', '')), 404);
 
         try {
-             = Lead::latest()->limit(200)->get(['email', 'mobile', 'opportunity_slug', 'created_at']);
+            $leads = Lead::latest()->limit(200)->get(['email', 'mobile', 'opportunity_slug', 'created_at']);
         } catch (\Throwable $e) {
-             = collect();
+            $leads = collect();
         }
 
-         = ->map(fn () => ->created_at.' | '.->email.' | '.->mobile.' | '.->opportunity_slug);
+        $lines = $leads->map(fn ($l) => $l->created_at.' | '.$l->email.' | '.$l->mobile.' | '.$l->opportunity_slug);
 
-        return response(->implode("
-"), 200, ['Content-Type' => 'text/plain; charset=utf-8']);
+        return response($lines->implode(chr(10)), 200, ['Content-Type' => 'text/plain; charset=utf-8']);
     }
 
     /**
