@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@yield('title', 'ویزا رادار | کنفرانس، بورسیه، دعوت نامه، سمینار')</title>
 <meta name="description" content="@yield('meta_description', 'ویزا رادار؛ معرفی فرصت های ویزا برای ایرانی ها: کنفرانس، بورسیه و دعوت نامه. هزینه، مهلت و شرط ها روشن.')">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="canonical" href="@yield('canonical', 'https://aifreelancekit.com/visaradar/')">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fa_IR">
@@ -33,8 +34,8 @@
   .hero h1 span{color:var(--y)}
   .hero p{color:var(--mut);max-width:560px;margin:0 auto}
   .cats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-  .cats span{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--mut)}
-  .cats span.on{background:var(--y);border-color:var(--y);color:#000;font-weight:bold}
+  .cats button{width:auto;margin:0;background:none;font:inherit;border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--mut);cursor:pointer}
+  .cats button.on{background:var(--y);border-color:var(--y);color:#000;font-weight:bold}
   section{padding:22px 0}
   h2{font-size:20px;margin:0 0 16px}
   h2 span{color:var(--y)}
