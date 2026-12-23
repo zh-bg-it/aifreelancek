@@ -19,6 +19,7 @@ class Opportunities
                 'summary' => '۲۷ تا ۲۹ مه ۲۰۲۷، مالاگا اسپانیا. بلیت ارزان ۵۰ یورو تا ۱۵ مارس.',
                 'meta' => '۲۷ تا ۲۹ مه ۲۰۲۷ · مالاگا، اسپانیا · FYCMA',
                 'external_url' => 'https://europe.wordcamp.org/2027/',
+                'badge' => 'بلیت ۵۰ یورو تا ۱۵ مارس',
                 'sections' => [
                     [
                         'heading' => 'چیست؟',

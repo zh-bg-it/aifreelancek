@@ -17,6 +17,7 @@
           <div class="cat">{{ $opp['category'] }}</div>
           <h3>{{ $opp['title'] }}</h3>
           <p>{{ $opp['summary'] }}</p>
+          @if($opp['badge'] ?? null)<div class="badge">{{ $opp['badge'] }}</div>@endif
           <div class="meta">{{ $opp['meta'] }} ← ادامه مقاله</div>
         </a>
       @endforeach
