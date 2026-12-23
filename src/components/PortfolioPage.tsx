@@ -1,13 +1,13 @@
 const evidence = [
-  { query: "اجاره خانه در ارمنستان", meaning: "Renting a home in Armenia", result: "GoldenEstate.am ranked #1 organically and was cited as a source in Google AI Overview.", date: "Checked 2026-12-12" },
-  { query: "اجاره آپارتمان در ارمنستان", meaning: "Renting an apartment in Armenia", result: "GoldenEstate.am ranked #1 organically.", date: "Checked 2026-12-12" },
-  { query: "اجاره آپارتمان در ایروان", meaning: "Renting an apartment in Yerevan", result: "GoldenEstate.am held positions #1 and #2.", date: "Checked 2026-12-12" },
-  { query: "خرید خانه در ارمنستان", meaning: "Buying a home in Armenia", result: "GoldenEstate.am ranked #2 organically and was cited as a source in Google AI Overview.", date: "Checked 2026-12-21" },
+  { query: "اجاره خانه در ارمنستان", meaning: "Renting a home in Armenia", result: "The platform ranked #1 organically and was cited as a source in Google AI Overview.", date: "Checked 2026-12-12" },
+  { query: "اجاره آپارتمان در ارمنستان", meaning: "Renting an apartment in Armenia", result: "The platform ranked #1 organically.", date: "Checked 2026-12-12" },
+  { query: "اجاره آپارتمان در ایروان", meaning: "Renting an apartment in Yerevan", result: "The platform held positions #1 and #2.", date: "Checked 2026-12-12" },
+  { query: "خرید خانه در ارمنستان", meaning: "Buying a home in Armenia", result: "The platform ranked #2 organically and was cited as a source in Google AI Overview.", date: "Checked 2026-12-21" },
   { query: "لوازم آزمایشگاهی در سنندج", meaning: "Laboratory supplies in Sanandaj", result: "Baharestangro.ir appeared on the first page and was named first among Sanandaj suppliers in Google AI Overview.", date: "Checked 2026-12-12" },
 ];
 
 const screenshots = [
-  ["search-console-blurred-01", "Six month Search Console performance", "GoldenEstate.am in Google Search Console, 15 June to 14 December 2026: 10.3K clicks, 173K impressions, 6% average CTR and 8.6 average position."],
+  ["search-console-blurred-01", "Six month Search Console performance", "The real estate platform in Google Search Console, 15 June to 14 December 2026: 10.3K clicks, 173K impressions, 6% average CTR and 8.6 average position."],
   ["search-console-blurred-02", "Recent three month performance", "The recent three months show 4.65K clicks, 70.4K impressions, 6.6% average CTR and 9.1 average position."],
   ["search-console-blurred-03", "Top ranking queries", "Buyer intent Persian queries at position 1.0, with 52.8% and 61.3% CTR on the two site search terms at the top of the table."],
   ["search-console-blurred-04", "Top performing landing pages", "Persian, English and Armenian category pages lead the traffic, with strong CTR on commercial and rental pages."],
@@ -22,8 +22,8 @@ const screenshots = [
 ];
 
 const sites = [
-  ["GoldenEstate.am", "https://goldenestate.am", "I build and run the multilingual real estate platform, its listing pages, technical SEO, Persian content and automation. At the December 2026 check it carried about 1,034 sale listings and 914 rental listings."],
-  ["GoldenSite.am", "https://www.goldensite.am", "I lead web development and write the main SEO and web design guides. I also build the prompt systems used for content and customer work."],
+  ["A multilingual real estate platform in Armenia", "", "I build and run the platform, its listing pages, technical SEO, Persian content and automation. At the December 2026 check it carried about 1,034 sale listings and 914 rental listings."],
+  ["A web agency site", "", "I lead web development and write the main SEO and web design guides. I also build the prompt systems used for content and customer work."],
   ["Govazdner.am", "https://govazdner.am", "I work on the classifieds marketplace end to end, from page structure and design to SEO and prompt systems."],
   ["Iranian.am", "https://iranian.am", "I build the Persian community and classifieds portal, with its content structure, design and SEO."],
   ["Baharestangro.ir", "https://baharestangro.ir", "I run the company site for laboratory, medical and agriculture products, including product pages, Persian content, prices and SEO."],
@@ -63,8 +63,8 @@ export function PortfolioPage({ onNavigate }: { onNavigate: (path: string, hash?
         </section>
 
         <section className="mt-14">
-          <h2 className="font-editorial text-3xl font-medium text-[#151D18]">GoldenEstate.am Search Console screenshots</h2>
-          <p className="mt-4 text-[#4E5B53] leading-relaxed">These are the actual screenshots from my GoldenEstate.am and GoldenSite.am SEO report, prepared on 17 December 2026. I run the site end to end, so the numbers below are the result of the same work described on this page: technical SEO, Persian landing pages, internal links, structured data and steady content fixes. Tap any screenshot to open it full size.</p>
+          <h2 className="font-editorial text-3xl font-medium text-[#151D18]">Search Console screenshots</h2>
+          <p className="mt-4 text-[#4E5B53] leading-relaxed">These are the actual screenshots from my SEO report for the real estate platform and the web agency site, prepared on 17 December 2026. I run the site end to end, so the numbers below are the result of the same work described on this page: technical SEO, Persian landing pages, internal links, structured data and steady content fixes. Tap any screenshot to open it full size.</p>
           <div className="mt-7 grid gap-4 sm:grid-cols-2">
             {screenshots.map(([file, title, caption]) => (
               <figure key={file} className="bg-white border border-[#E3E0D7] rounded-xl p-4 shadow-sm">
@@ -78,7 +78,7 @@ export function PortfolioPage({ onNavigate }: { onNavigate: (path: string, hash?
               </figure>
             ))}
           </div>
-          <p className="mt-6 leading-relaxed text-[#36423B]">The same report covered a full technical audit of GoldenSite.am: all 212 multilingual URLs returned 200 OK, broken internal links and missing meta descriptions were fixed to zero, canonical, heading and JSON-LD errors were cleared, and average server response improved from 379 ms to 200 ms.</p>
+          <p className="mt-6 leading-relaxed text-[#36423B]">The same report covered a full technical audit of the web agency site: all 212 multilingual URLs returned 200 OK, broken internal links and missing meta descriptions were fixed to zero, canonical, heading and JSON-LD errors were cleared, and average server response improved from 379 ms to 200 ms.</p>
         </section>
 
         <section className="mt-14">
@@ -87,7 +87,7 @@ export function PortfolioPage({ onNavigate }: { onNavigate: (path: string, hash?
           <div className="mt-7 space-y-4">
             {sites.map(([name, url, text]) => (
               <section key={name} className="bg-white border border-[#E3E0D7] rounded-xl p-5">
-                <a href={url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#143625] underline underline-offset-4">{name}</a>
+                {url ? <a href={url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#143625] underline underline-offset-4">{name}</a> : <span className="font-semibold text-[#143625]">{name}</span>}
                 <p className="mt-2 leading-relaxed text-[#36423B]">{text}</p>
               </section>
             ))}
