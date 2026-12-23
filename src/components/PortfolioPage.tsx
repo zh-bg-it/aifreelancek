@@ -95,6 +95,17 @@ export function PortfolioPage({ onNavigate }: { onNavigate: (path: string, hash?
         </section>
 
         <section className="mt-14">
+          <h2 className="font-editorial text-3xl font-medium text-[#151D18]">Published writing</h2>
+          <div className="mt-7 space-y-4">
+            <section className="bg-white border border-[#E3E0D7] rounded-xl p-5">
+              <a href="https://bewrit.com/five-places-ai-quietly-enters-a-freelance-writing-project/" target="_blank" rel="noopener noreferrer" className="font-semibold text-[#143625] underline underline-offset-4">5 Places AI Quietly Enters a Freelance Writing Project</a>
+              <p className="mt-1 text-sm text-[#4E5B53]">BeWrit, 22 December 2026</p>
+              <p className="mt-2 leading-relaxed text-[#36423B]">I wrote about the five places AI enters a freelance writing project before the draft, from the client brief to the final edit, and the rule I use at each place to keep the voice mine.</p>
+            </section>
+          </div>
+        </section>
+
+        <section className="mt-14">
           <h2 className="font-editorial text-3xl font-medium text-[#151D18]">How I work</h2>
           <div className="mt-6 space-y-5 leading-[1.8] text-[#36423B]">
             <p>I start with the search itself. I check the words buyers use, the pages Google already rewards, and the answer an AI system can read without guessing. Then I fix the page that should win that search. That can mean a clearer title, a real service page in the buyer language, stronger internal links, cleaner schema, a visible phone route, or removing duplicate pages that split trust.</p>
