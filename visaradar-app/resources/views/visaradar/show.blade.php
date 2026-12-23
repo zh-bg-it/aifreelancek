@@ -12,7 +12,7 @@
       <h1>{{ $opportunity['title'] }}</h1>
       <div class="meta">{{ $opportunity['meta'] }}</div>
 
-      @foreach(array_slice($opportunity['sections'], 0, -1) as $section)
+      @foreach(array_slice($opportunity['sections'], 0, 1) as $section)
         <h2>{{ $section['heading'] }}</h2>
         @foreach(preg_split("/\n\s*\n/", $section['body']) as $paragraph)
           <p>{{ trim($paragraph) }}</p>
@@ -20,7 +20,7 @@
       @endforeach
 
       <div class="locked">
-        <h2>{{ end($opportunity['sections'])['heading'] }}</h2>
+        <h2>بقیه اش این جاست</h2>
         <p>قدم ها و مدارک کامل را بعد از ثبت ایمیل برایت می فرستیم و راهنمایی می کنیم.</p>
         <a class="lockbtn" href="#lead">ایمیل را بگذار و بگیر</a>
       </div>
