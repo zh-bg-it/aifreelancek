@@ -31,7 +31,15 @@ class VisaRadarController extends Controller
 
     public function leadsList(Request $request)
     {
-        abort_unless(hash_equals('643db1ddb1ff2e1d56d46eadf409fe93', (string) $request->query('key', '')), 404);
+        // Rotated 2026-12-25: only the SHA-256 hash of the owner token is
+        // stored here; the token itself lives outside the repo. A server
+        // env var, when set, takes precedence.
+        $provided = (string) $request->query('key', '');
+        $envToken = (string) env('VISARADAR_LEADS_TOKEN', '');
+        $ok = $envToken !== ''
+            ? hash_equals($envToken, $provided)
+            : hash_equals('647380fa3386b0857da047b3492c5d1b6800f3de294afa8d4ba631d0278583bf', hash('sha256', $provided));
+        abort_unless($ok, 404);
 
         try {
             $leads = Lead::latest()->limit(200)->get(['email', 'mobile', 'opportunity_slug', 'created_at']);
