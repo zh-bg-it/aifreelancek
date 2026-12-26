@@ -11,6 +11,9 @@ class Opportunities
      */
     public static function all(): array
     {
+        $djangoImages = require __DIR__ . '/images-djangocon-europe-2027-innsbruck.php';
+        $turkiyeImages = require __DIR__ . '/images-turkiye-scholarship-2027.php';
+
         return [
             [
                 'slug' => 'wordcamp-europe-2027-malaga',
@@ -138,6 +141,56 @@ class Opportunities
                     [
                         'heading' => 'شرط و مهلت',
                         'body' => "اول باید برای خود دوره در بریستول درخواست داده باشید. مهلت بورسیه ۱۹ مارس ۲۰۲۷ ساعت ۱۳ به وقت بریتانیا.",
+                    ],
+                ],
+            ],
+            [
+                'slug' => 'djangocon-europe-2027-innsbruck',
+                'category' => 'کنفرانس · اتریش',
+                'title' => 'جنگو کان اروپا ۲۰۲۷ در اینسبروک',
+                'summary' => '۱۷ تا ۲۱ فوریه ۲۰۲۷، اینسبروک اتریش. دعوت نامه رسمی و کمک هزینه تا ۶ ژانویه.',
+                'meta' => '۱۷ تا ۲۱ فوریه ۲۰۲۷ · اینسبروک، اتریش',
+                'external_url' => null,
+                'badge' => 'مهلت کمک هزینه ۶ ژانویه ۲۰۲۷',
+                'image' => $djangoImages['image'],
+                'image_alt' => 'شهر اینسبروک اتریش کنار رود این و جلوی کوه های آلپ',
+                'image_webp' => $djangoImages['image_webp'],
+                'image_page' => $djangoImages['image_page'],
+                'image_page_webp' => $djangoImages['image_page_webp'],
+                'image_page_alt' => 'ساختمان اصلی دانشگاه اینسبروک اتریش جلوی کوه های آلپ',
+                'sections' => [
+                    [
+                        'heading' => 'چیست؟',
+                        'body' => "کنفرانس رسمی جنگو در اروپا، پنج روز سخنرانی و کارگاه و برنامه نویسی گروهی در دانشگاه اینسبروک. بلیت دانشجو یا فرد بدون درآمد منظم از ۱۲۹ یورو شروع می شود.",
+                    ],
+                    [
+                        'heading' => 'دعوت نامه و کمک هزینه',
+                        'body' => "برای شرکت کننده بین المللی دعوت نامه رسمی داده می شود. کمک هزینه فرصت می تواند سفر و هتل و ثبت نام را پوشش دهد و مهلت آن ۶ ژانویه ۲۰۲۷ است. قبولی ویزا و کمک هزینه تضمین نمی شود.",
+                    ],
+                ],
+            ],
+            [
+                'slug' => 'turkiye-scholarship-2027',
+                'category' => 'بورسیه · ترکیه',
+                'title' => 'بورسیه دولت ترکیه ۲۰۲۷',
+                'summary' => 'کارشناسی و ارشد و دکترا با شهریه و خوابگاه و بلیت. ثبت نام ۱۰ ژانویه تا ۲۰ فوریه ۲۰۲۷.',
+                'meta' => 'ثبت نام ۱۰ ژانویه تا ۲۰ فوریه ۲۰۲۷ · ترکیه',
+                'external_url' => null,
+                'badge' => 'مهلت ۲۰ فوریه ۲۰۲۷',
+                'image' => $turkiyeImages['image'],
+                'image_alt' => 'ایاصوفیه و تنگه بسفر در استانبول ترکیه',
+                'image_webp' => $turkiyeImages['image_webp'],
+                'image_page' => $turkiyeImages['image_page'],
+                'image_page_webp' => $turkiyeImages['image_page_webp'],
+                'image_page_alt' => 'پردیس دانشگاه بوغازایچی استانبول کنار تنگه بسفر ترکیه',
+                'sections' => [
+                    [
+                        'heading' => 'چیست؟',
+                        'body' => "بورسیه دولت ترکیه برای کارشناسی و ارشد و دکترا. شهریه، خوابگاه، بیمه، کمک هزینه ماهانه، بلیت رفت و برگشت و دوره یک ساله زبان ترکی پوشش داده می شود.",
+                    ],
+                    [
+                        'heading' => 'شرط و مهلت',
+                        'body' => "ثبت نام از ۱۰ ژانویه تا ۲۰ فوریه ۲۰۲۷ است. سن کارشناسی زیر ۲۱ سال، ارشد زیر ۳۰ سال و دکترا زیر ۳۵ سال. معدل کارشناسی دست کم ۷۰ درصد و ارشد و دکترا دست کم ۷۵ درصد است.",
                     ],
                 ],
             ],
