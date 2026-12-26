@@ -13,14 +13,14 @@
 <meta property="og:title" content="@yield('title', 'ویزا رادار | کنفرانس، بورسیه، دعوت نامه، سمینار')">
 <meta property="og:description" content="@yield('meta_description', 'ویزا رادار؛ معرفی فرصت های ویزا برای ایرانی ها: کنفرانس، بورسیه و دعوت نامه. هزینه، مهلت و شرط ها روشن.')">
 <meta property="og:url" content="@yield('canonical', 'https://aifreelancekit.com/visaradar/')">
-<meta property="og:image" content="@yield('og_image', 'https://aifreelancekit.com/visaradar/index.php?path=image/wordcamp-europe-2027-malaga')">
+<meta property="og:image" content="@yield('og_image', 'https://aifreelancekit.com/visaradar/index.php?path=image/wordcamp-europe-2027-malaga&format=jpg')">
 <meta property="og:image:alt" content="@yield('og_image_alt', 'ویزا رادار، فرصت های ویزا برای ایرانی ها')">
 <meta property="og:image:width" content="1080">
 <meta property="og:image:height" content="810">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="@yield('title', 'ویزا رادار | کنفرانس، بورسیه، دعوت نامه، سمینار')">
 <meta name="twitter:description" content="@yield('meta_description', 'ویزا رادار؛ معرفی فرصت های ویزا برای ایرانی ها')">
-<meta name="twitter:image" content="@yield('og_image', 'https://aifreelancekit.com/visaradar/index.php?path=image/wordcamp-europe-2027-malaga')">
+<meta name="twitter:image" content="@yield('og_image', 'https://aifreelancekit.com/visaradar/index.php?path=image/wordcamp-europe-2027-malaga&format=jpg')">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
 <style>
