@@ -12,9 +12,9 @@ class VisaRadarController extends Controller
 {
     public function index()
     {
-        return view('visaradar.index', [
+        return response()->view('visaradar.index', [
             'opportunities' => Opportunities::all(),
-        ]);
+        ])->header('Cache-Control', 'no-cache, must-revalidate');
     }
 
     public function show(string $slug)
@@ -23,10 +23,10 @@ class VisaRadarController extends Controller
 
         abort_if($opportunity === null, 404);
 
-        return view('visaradar.show', [
+        return response()->view('visaradar.show', [
             'opportunity' => $opportunity,
             'opportunities' => Opportunities::all(),
-        ]);
+        ])->header('Cache-Control', 'no-cache, must-revalidate');
     }
 
     public function image(string $slug)

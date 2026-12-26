@@ -15,8 +15,8 @@
 <meta property="og:url" content="@yield('canonical', 'https://aifreelancekit.com/visaradar/')">
 <meta property="og:image" content="@yield('og_image', 'https://aifreelancekit.com/visaradar/index.php?path=image/wordcamp-europe-2027-malaga')">
 <meta property="og:image:alt" content="@yield('og_image_alt', 'ویزا رادار، فرصت های ویزا برای ایرانی ها')">
-<meta property="og:image:width" content="720">
-<meta property="og:image:height" content="405">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="810">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="@yield('title', 'ویزا رادار | کنفرانس، بورسیه، دعوت نامه، سمینار')">
 <meta name="twitter:description" content="@yield('meta_description', 'ویزا رادار؛ معرفی فرصت های ویزا برای ایرانی ها')">
@@ -55,8 +55,8 @@
   .card h3{margin:8px 0 6px;font-size:17px;line-height:1.7}
   .card p{margin:0;color:var(--mut);font-size:14px}
   .card .meta{margin-top:12px;font-size:12px;color:#777}
-  .cardimg{display:block;width:calc(100% + 44px);height:170px;object-fit:cover;margin:-22px -22px 16px;border-radius:16px 16px 0 0}
-  .article .cover{display:block;width:100%;height:320px;object-fit:cover;border-radius:12px;margin:0 0 20px}
+  .cardimg{display:block;width:calc(100% + 44px);height:230px;object-fit:cover;margin:-22px -22px 16px;border-radius:16px 16px 0 0}
+  .article .cover{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:0 0 20px}
   .lead{max-width:520px;margin:10px auto 0;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--y);border-radius:14px;padding:24px}
   .lead h2{margin-bottom:4px}
   .lead p{color:var(--mut);font-size:13px;margin:0 0 14px}
