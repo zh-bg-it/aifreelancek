@@ -3,8 +3,8 @@
 @section('title', $opportunity['title'] . ' | ویزا رادار')
 @section('meta_description', $opportunity['summary'])
 @section('canonical', 'https://aifreelancekit.com/visaradar/opportunities/' . $opportunity['slug'] . '/')
-@section('og_image', 'https://aifreelancekit.com/visaradar/index.php?path=image/' . $opportunity['slug'] . '&format=jpg')
-@section('og_image_alt', $opportunity['image_alt'] ?? $opportunity['title'])
+@section('og_image', 'https://aifreelancekit.com/visaradar/index.php?path=image/' . $opportunity['slug'] . '&type=page&format=jpg')
+@section('og_image_alt', $opportunity['image_page_alt'] ?? $opportunity['image_alt'] ?? $opportunity['title'])
 
 @section('content')
   <section>
@@ -13,7 +13,7 @@
       <div style="color:var(--y);font-weight:bold;font-size:13px">{{ $opportunity['category'] }}</div>
       <h1>{{ $opportunity['title'] }}</h1>
       <div class="meta">{{ $opportunity['meta'] }}</div>
-      @if($opportunity['image'] ?? null)<img class="cover" src="/visaradar/index.php?path=image/{{ $opportunity['slug'] }}&v=3" alt="{{ $opportunity['image_alt'] ?? $opportunity['title'] }}">@endif
+      @if($opportunity['image'] ?? null)<img class="cover" src="/visaradar/index.php?path=image/{{ $opportunity['slug'] }}&type=page&v=4" alt="{{ $opportunity['image_page_alt'] ?? $opportunity['image_alt'] ?? $opportunity['title'] }}">@endif
 
       @foreach(array_slice($opportunity['sections'], 0, 1) as $section)
         <h2>{{ $section['heading'] }}</h2>

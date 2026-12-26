@@ -34,14 +34,17 @@ class VisaRadarController extends Controller
         $opportunity = Opportunities::find($slug);
         abort_if($opportunity === null || empty($opportunity['image']), 404);
         // WebP inside pages for speed; JPEG only for og:image scrapers.
-        if ($request->query('format') !== 'jpg' && !empty($opportunity['image_webp'])) {
-            $data = base64_decode(substr($opportunity['image_webp'], strlen('data:image/webp;base64,')));
+        // type=page serves the different article cover photo.
+        $webpKey = $request->query('type') === 'page' ? 'image_page_webp' : 'image_webp';
+        $jpgKey = $request->query('type') === 'page' ? 'image_page' : 'image';
+        if ($request->query('format') !== 'jpg' && !empty($opportunity[$webpKey])) {
+            $data = base64_decode(substr($opportunity[$webpKey], strlen('data:image/webp;base64,')));
             return response($data, 200, [
                 'Content-Type' => 'image/webp',
                 'Cache-Control' => 'public, max-age=604800',
             ]);
         }
-        $data = base64_decode(substr($opportunity['image'], strlen('data:image/jpeg;base64,')));
+        $data = base64_decode(substr($opportunity[$jpgKey] ?? $opportunity['image'], strlen('data:image/jpeg;base64,')));
         return response($data, 200, [
             'Content-Type' => 'image/jpeg',
             'Cache-Control' => 'public, max-age=604800',
