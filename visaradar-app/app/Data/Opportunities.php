@@ -149,7 +149,7 @@ class Opportunities
                 'category' => 'همایش · اتریش',
                 'title' => 'همایش برنامه نویسی اتریش ۲۰۲۷',
                 'summary' => '۱۷ تا ۲۱ فوریه ۲۰۲۷ در اتریش. دعوت نامه رسمی و کمک هزینه تا ۶ ژانویه.',
-                'meta' => '۱۷ تا ۲۱ فوریه ۲۰۲۷ · اتریش',
+                'meta' => 'DjangoCon Europe 2027, Innsbruck, Austria · ۱۷ تا ۲۱ فوریه ۲۰۲۷',
                 'external_url' => null,
                 'badge' => 'مهلت کمک هزینه ۶ ژانویه ۲۰۲۷',
                 'image' => $djangoImages['image'],
