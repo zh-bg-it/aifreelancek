@@ -29,6 +29,17 @@ class VisaRadarController extends Controller
         ]);
     }
 
+    public function image(string $slug)
+    {
+        $opportunity = Opportunities::find($slug);
+        abort_if($opportunity === null || empty($opportunity['image']), 404);
+        $data = base64_decode(substr($opportunity['image'], strlen('data:image/jpeg;base64,')));
+        return response($data, 200, [
+            'Content-Type' => 'image/jpeg',
+            'Cache-Control' => 'public, max-age=604800',
+        ]);
+    }
+
     public function leadsList(Request $request)
     {
         // Rotated 2026-12-25: only the SHA-256 hash of the owner token is

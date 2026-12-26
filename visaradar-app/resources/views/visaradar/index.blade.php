@@ -14,6 +14,7 @@
     <div class="grid" id="oppGrid">
       @foreach($opportunities as $opp)
         <a class="card" data-category="{{ trim(explode('·', $opp['category'])[0]) }}" href="opportunities/{{ $opp['slug'] }}/">
+          @if($opp['image'] ?? null)<img class="cardimg" src="{{ $opp['image'] }}" alt="{{ $opp['image_alt'] ?? $opp['title'] }}" loading="lazy">@endif
           <div class="cat">{{ $opp['category'] }}</div>
           <h3>{{ $opp['title'] }}</h3>
           <p>{{ $opp['summary'] }}</p>

@@ -10,6 +10,10 @@ Route::get('/visaradar', [VisaRadarController::class, 'index']);
 // One article page per opportunity (every card on the landing page links here).
 Route::get('/opportunities/{slug}', [VisaRadarController::class, 'show'])->name('visaradar.article');
 
+// Opportunity photo as a real image URL for og:image and sharing.
+Route::get('/image/{slug}', [VisaRadarController::class, 'image'])->name('visaradar.image');
+Route::get('/visaradar/image/{slug}', [VisaRadarController::class, 'image']);
+
 // Lead capture: email (mobile optional). No SMS OTP until a real SMS
 // provider is connected; the old send-otp route stays as an alias so
 // already-open pages keep working.
