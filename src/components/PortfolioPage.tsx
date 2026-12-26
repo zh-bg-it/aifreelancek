@@ -41,7 +41,7 @@ export function PortfolioPage({ onNavigate }: { onNavigate: (path: string, hash?
           <p className="text-xs font-semibold text-[#2E6645] mb-3">Zhiwar Darogar</p>
           <h1 className="font-editorial text-4xl sm:text-6xl font-medium tracking-tight text-[#151D18] leading-[1.08]">My portfolio, with the evidence beside it</h1>
           <p className="mt-6 text-lg text-[#4E5B53] leading-relaxed">I am a lead web developer, SEO and AI automation and prompt specialist. I build live websites, fix their search structure, write the pages people actually search for, and connect the work to simple automation. This page shows the sites, the exact searches, the dates and the tools. I keep each claim tied to something you can open or check.</p>
-          <p className="mt-4 text-base text-[#4E5B53] leading-relaxed">I have owned technical SEO on a site with more than 500 pages for over two years. I have built five to ten SEO automations that still run, and I secured five to seven media placements through my own pitching in the last twelve months.</p>
+          <p className="mt-4 text-base text-[#4E5B53] leading-relaxed">I have owned technical SEO on a site with more than 500 pages for over two years. I built 6 live web systems and 2 custom AI skills for listing imports, WhatsApp outreach, CRM, finance, planning and content workflows, and I secured five to seven media placements through my own pitching in the last twelve months.</p>
         </header>
 
         <section className="mt-12">
@@ -79,6 +79,16 @@ export function PortfolioPage({ onNavigate }: { onNavigate: (path: string, hash?
             ))}
           </div>
           <p className="mt-6 leading-relaxed text-[#36423B]">The same report covered a full technical audit of the web agency site: all 212 multilingual URLs returned 200 OK, broken internal links and missing meta descriptions were fixed to zero, canonical, heading and JSON-LD errors were cleared, and average server response improved from 379 ms to 200 ms.</p>
+        </section>
+
+        <section className="mt-14">
+          <h2 className="font-editorial text-3xl font-medium text-[#151D18]">Recent growth work</h2>
+          <div className="mt-6 space-y-4 leading-relaxed text-[#36423B]">
+            <p>In my 25 December 2026 report, the classifieds marketplace grew clicks by 110 percent in 28 days, reached 1,613 clicks and 32,604 impressions, with about 42,800 indexed pages and 414 clicks from AI search.</p>
+            <p>I contact businesses and shops, bring them to our new platform and offer them business packages for the site. I mined 747 business pages across 15 categories and built a directory of 382 stores and 142 brands.</p>
+            <p>I ran Google Ads and Meta ad campaigns myself. I also monitored Meta, YouTube and Instagram video campaigns, checked Insights and stopped low performing ads to protect the budget.</p>
+            <p>The real estate platform reached 10,343 clicks and 127,967 impressions in 6 months, with first place rankings for our main queries, first place visibility in generative AI answers, 100 percent green Core Web Vitals and 9.1 percent CTR in AI results.</p>
+          </div>
         </section>
 
         <section className="mt-14">
