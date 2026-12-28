@@ -53,10 +53,10 @@
   .card:hover{border-color:var(--y);transform:translateY(-3px)}
   .card .cat{font-size:12px;color:var(--y);font-weight:bold}
   .card h3{margin:8px 0 6px;font-size:17px;line-height:1.7}
-  .card p{margin:0;color:var(--mut);font-size:14px}
+  .card p{margin:0;color:var(--mut);font-size:14px;text-align:right;word-spacing:normal;line-height:1.9}
   .card .meta{margin-top:12px;font-size:12px;color:#777}
-  .cardimg{display:block;width:calc(100% + 44px);height:230px;object-fit:cover;margin:-22px -22px 16px;border-radius:16px 16px 0 0}
-  .article .cover{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:0 0 20px}
+  .cardimg{display:block;width:calc(100% + 44px);max-width:none;height:230px;object-fit:cover;object-position:center;margin:-22px -22px 16px;border-radius:16px 16px 0 0}
+  .article .cover{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center;border-radius:12px;margin:0 0 20px;background:#000}
   .lead{max-width:520px;margin:10px auto 0;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--y);border-radius:14px;padding:24px}
   .lead h2{margin-bottom:4px}
   .lead p{color:var(--mut);font-size:13px;margin:0 0 14px}
@@ -71,13 +71,14 @@
   .article h1{font-size:26px;margin:0 0 6px;line-height:1.6}
   .article .meta{color:var(--mut);font-size:13px;margin-bottom:18px}
   .article h2{font-size:18px;margin:24px 0 8px;color:var(--y)}
-  .article p{color:#ddd6c8;margin:0 0 12px;white-space:pre-line}
+  .article p{color:#ddd6c8;margin:0 0 14px;white-space:pre-line;text-align:right;word-spacing:normal;letter-spacing:normal;line-height:2.05;font-size:16px}
   .back{color:var(--y);font-size:14px}
   .locked{border:1px dashed var(--y);border-radius:14px;padding:20px;margin-top:24px;text-align:center}
   .locked p{color:var(--mut)}
   .lockbtn{display:inline-block;background:var(--y);color:#000;font-weight:800;border-radius:999px;padding:10px 26px;margin-top:8px}
   footer{border-top:1px solid var(--line);margin-top:52px;padding:20px 0 30px;color:var(--mut);font-size:13px;text-align:center}
   footer b{color:var(--txt)}
+  @media (max-width:640px){.wrap{padding:0 14px}.article{padding:20px 16px}.article h1{font-size:23px}.card{padding:18px}.cardimg{width:calc(100% + 36px);margin:-18px -18px 14px;height:200px}}
 </style>
 </head>
 <body>
